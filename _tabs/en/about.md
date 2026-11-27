@@ -6,7 +6,7 @@ icon: fas fa-info-circle
 order: 4
 ---
 
-## Hi, I'm Furai
+## Hi, I'm Huiyan Furai
 
 Welcome to my personal website, where I share my studies, work, and everyday life.
 

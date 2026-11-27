@@ -110,7 +110,7 @@ GitHub Pages主要有用户或组织站点，以及项目站点两种形式。�
 
 如果目的是长期使用的个人主页，我建议先用用户站点，地址结构更简单。已有用户站点，或者只是给某个项目建立独立说明页时，可以选择项目站点。
 
-默认的`github.io`地址由仓库所有者决定，所有者可以是个人账号或组织。例如，要使用`https://huiyanfurai.github.io`，需要在自己控制的`HuiyanFurai`账号或组织下建立`huiyanfurai.github.io`仓库。仅在其他账号下创建同名仓库，或只修改`_config.yml`，不能取得这个根地址。名字含大写字母时，站点仓库名使用小写。参见[GitHub Pages站点创建说明](https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site)。
+默认的`github.io`地址由仓库所有者决定，所有者可以是个人账号或组织。例如，要使用`https://huiyan-furai.github.io`，需要在自己控制的`Huiyan-Furai`账号或组织下建立`huiyan-furai.github.io`仓库。仅在其他账号下创建同名仓库，或只修改`_config.yml`，不能取得这个根地址。名字含大写字母时，站点仓库名使用小写。参见[GitHub Pages站点创建说明](https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site)。
 
 Jekyll中的`url`表示域名部分，`baseurl`表示站点部署的子路径。它们是统一资源定位符（Uniform Resource Locator，URL）的两个不同部分。[^jekyll-config]
 
@@ -269,14 +269,14 @@ GitHub Actions是GitHub提供的工作流自动化服务。这里用它在推送
 
 ### 1. 确定仓库所有者与远程仓库
 
-如果网站已经在本地整理完成，不需要重新从Starter创建一套网站。可以直接把现有源文件上传到GitHub。下面以目标地址`https://huiyanfurai.github.io`为例，远程仓库应为`HuiyanFurai/huiyanfurai.github.io`，并且当前登录账号对它有推送权限。[GitHub的本地代码上传文档](https://docs.github.com/en/migrations/importing-source-code/using-the-command-line-to-import-source-code/adding-locally-hosted-code-to-github)说明了这条流程。
+如果网站已经在本地整理完成，不需要重新从Starter创建一套网站。可以直接把现有源文件上传到GitHub。下面以目标地址`https://huiyan-furai.github.io`为例，远程仓库应为`Huiyan-Furai/huiyan-furai.github.io`，并且当前登录账号对它有推送权限。[GitHub的本地代码上传文档](https://docs.github.com/en/migrations/importing-source-code/using-the-command-line-to-import-source-code/adding-locally-hosted-code-to-github)说明了这条流程。
 
-如果实际个人账号叫其他的，但又想保留该账号名，可以在名称可用时[创建名为HuiyanFurai的组织](https://docs.github.com/en/organizations/collaborating-with-groups-in-organizations/creating-a-new-organization-from-scratch)，再在组织下创建站点仓库，由个人账号管理。组织名的可用性与权限要在GitHub上实际确认。修改个人用户名是另一条路线，但涉及已有资料和链接，不应为了设置网站地址而未经评估直接改名。
+如果实际个人账号叫其他的，但又想保留该账号名，可以在名称可用时[创建名为Huiyan-Furai的组织](https://docs.github.com/en/organizations/collaborating-with-groups-in-organizations/creating-a-new-organization-from-scratch)，再在组织下创建站点仓库，由个人账号管理。组织名的可用性与权限要在GitHub上实际确认。修改个人用户名是另一条路线，但涉及已有资料和链接，不应为了设置网站地址而未经评估直接改名。
 
 首次上传本地项目时，在GitHub创建一个**空仓库**。若前文已经从Starter创建并克隆了仓库，则沿用已有仓库，不再新建或重复初始化。下面的设置适用于网站源文件已经在本地、准备首次上传的情况，界面操作参见GitHub的[创建仓库文档](https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-new-repository)。
 
 1. 用有权限管理目标组织的个人账号登录GitHub，点击右上角的`+ → New repository`。
-2. 将`Owner`选为`HuiyanFurai`组织，`Repository name`填写`huiyanfurai.github.io`。组织站点的仓库名必须对应组织名，仓库名中的字母使用小写。如果Owner仍是另一个名称的个人账号，仅填写这个仓库名并不能获得目标根网址，命名要求参见[创建Pages站点](https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site)。
+2. 将`Owner`选为`Huiyan-Furai`组织，`Repository name`填写`huiyan-furai.github.io`。组织站点的仓库名必须对应组织名，仓库名中的字母使用小写。如果Owner仍是另一个名称的个人账号，仅填写这个仓库名并不能获得目标根网址，命名要求参见[创建Pages站点](https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site)。
 3. `Description`按需填写，其他选项按下表设置。界面措辞可能调整，以对应选项的含义为准。
 
 | 创建页选项 | 本例设置 | 原因 |
@@ -289,18 +289,20 @@ GitHub Actions是GitHub提供的工作流自动化服务。这里用它在推送
 
 GitHub的[本地代码上传文档](https://docs.github.com/en/migrations/importing-source-code/using-the-command-line-to-import-source-code/adding-locally-hosted-code-to-github)建议，上传已有本地项目时不要预先生成README、`.gitignore`或许可证，以免引入需要合并的远程提交。这里的`No .gitignore`和`No license`只表示GitHub不额外生成文件，本地已有的`.gitignore`、`LICENSE`及原作者声明仍应保留并随源文件上传。
 
-最后，核对Owner、仓库名和上述选项，点击`Create repository`。创建后应进入空仓库的`Quick setup`页面，仓库完整名称应为`HuiyanFurai/huiyanfurai.github.io`。选择HTTPS方式，供后文连接远程仓库使用。
+最后，核对Owner、仓库名和上述选项，点击`Create repository`。创建后应进入空仓库的`Quick setup`页面，仓库完整名称应为`Huiyan-Furai/huiyan-furai.github.io`。选择HTTPS方式，供后文连接远程仓库使用。
 
 如果创建后已经出现README等文件或提交记录，先核对是否选择了已有仓库或启用了初始化选项。远程已有提交时应先检查内容和历史，不使用强制推送覆盖。此时只是创建了远程仓库，还需完成后文的本地提交、推送和Pages部署。
 
 确认所有者后，先在本地`_config.yml`中设置：
 
 ```yaml
-url: "https://huiyanfurai.github.io"
+url: "https://huiyan-furai.github.io"
 baseurl: ""
 ```
 
-这只是生成链接时使用的目标地址，并不会替你创建账号、组织或远程仓库。配置中的GitHub个人资料链接也不必与托管组织同名，可以继续指向作者实际使用的个人账号。
+网站显示名称与托管标识分开设置。本例中，角色名和网站标题使用带空格的`Huiyan Furai`，GitHub组织标识使用`Huiyan-Furai`，站点仓库名和默认域名使用`huiyan-furai.github.io`。`title`和`social.name`可以填写`Huiyan Furai`，不会改变默认域名。
+
+这里的`url`只是生成链接时使用的目标地址，并不会替你创建账号、组织或远程仓库。配置中的GitHub个人资料链接也不必与托管组织同名，可以继续指向作者实际使用的个人账号。
 
 ### 2. 检查本地仓库并创建首次提交
 
@@ -322,7 +324,7 @@ git init -b main
 设置提交署名。下面的邮箱必须替换为自己的提交邮箱，可以使用GitHub提供的隐私邮箱。此处不使用`--global`，只配置当前仓库；提交署名不是登录凭据，也不决定Pages域名。认证方式见[GitHub的Git设置文档](https://docs.github.com/en/get-started/git-basics/set-up-git)。
 
 ```powershell
-git config user.name "xxxx"
+git config user.name "Huiyan Furai"
 git config user.email "替换为你的提交邮箱"
 ```
 
@@ -360,11 +362,16 @@ git remote -v
 仅在没有名为`origin`的远程时添加下面的地址。它要求前面对应的账号或组织仓库已经创建，并且你有写入权限：
 
 ```powershell
-git remote add origin https://github.com/HuiyanFurai/huiyanfurai.github.io.git
+git remote add origin https://github.com/Huiyan-Furai/huiyan-furai.github.io.git
 git remote -v
 ```
 
-如果已有`origin`，先确认是否就是目标仓库。只有确定需要切换，才使用`git remote set-url origin`更新地址，不要重复添加同名远程。
+如果已有`origin`，先确认是否就是目标仓库。仓库重命名后，或确认需要切换到本例地址时，更新已有远程，不要重复添加同名远程：
+
+```powershell
+git remote set-url origin https://github.com/Huiyan-Furai/huiyan-furai.github.io.git
+git remote -v
+```
 
 在本地分支为`main`的前提下首次推送：
 

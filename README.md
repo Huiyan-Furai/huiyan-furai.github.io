@@ -24,8 +24,8 @@ bundle exec jekyll serve
 - `_data/share.yml`：文章分享选项。
 - `assets/img/`：图片资源，头像放在 `avatars/`，联系二维码放在 `contact/`，文章配图按文章分目录放在 `posts/`。
 
-目前主站名称、介绍、社交账号仍是 Starter 占位内容，请在正式发布前替换。
-目标地址已设为 `https://huiyanfurai.github.io`，`baseurl` 留空；发布前须确认拥有对应的 `HuiyanFurai` 账号或组织，并在其下创建 `huiyanfurai.github.io` 仓库。仅修改配置不会取得该地址。
+网站显示名称和作者署名统一为`Huiyan Furai`，GitHub个人账号保留为`QiaokunLiu`。
+站点地址为`https://huiyan-furai.github.io`，`baseurl`留空，对应组织标识`Huiyan-Furai`和仓库`Huiyan-Furai/huiyan-furai.github.io`。显示名称中的空格不用于GitHub标识、仓库名或域名。
 未配置本地静态资源子模块，暂时使用主题默认的 CDN 资源。
 
 ## 文章与附件编号
@@ -37,7 +37,7 @@ bundle exec jekyll serve
 位置：主头像/名称/简介下方、导航菜单上方。采用原主题的圆形头像、标题字重、
 灰色斜体简介和侧栏配色，不使用独立卡片底色、边框或分隔线。
 副账号头像为 40×40，位于名称和简介左侧。
-当前只显示一个名为“Chirpy”的副账号，头像路径留空，不使用默认头像图片。
+当前显示名为“Furai”的QQ副账号，头像路径为`/assets/img/avatars/furai.jpg`。
 
 编辑 `_data/accounts.yml`，例如：
 
