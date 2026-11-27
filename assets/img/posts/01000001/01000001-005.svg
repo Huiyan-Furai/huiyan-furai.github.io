@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="760" viewBox="0 0 1120 760" role="img" aria-labelledby="title description">
+<title id="title">Learning signals and combinations</title>
+<desc id="description">Four panels illustrate labels, unlabeled samples, self-constructed targets and reward. Two lower chains illustrate self-supervised pretraining followed by supervised fine-tuning, and supervised learning followed by reinforcement learning.</desc>
+<defs>
+<marker id="arrow-neutral" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#617180"/></marker>
+<marker id="arrow-blue" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#39769e"/></marker>
+<marker id="arrow-orange" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#b77b35"/></marker>
+<marker id="arrow-green" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#41856c"/></marker>
+<marker id="arrow-purple" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#7a67a5"/></marker>
+<marker id="arrow-red" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#b75d67"/></marker>
+</defs>
+<rect width="1120" height="760" fill="#ffffff"/>
+<g font-family="Arial, Helvetica, sans-serif" fill="#263445">
+<text x="45" y="48" font-size="27" text-anchor="start" font-weight="700" fill="#263445">a.</text>
+<text x="85" y="48" font-size="25" text-anchor="start" font-weight="500" fill="#263445">Labels</text>
+<text x="590" y="48" font-size="27" text-anchor="start" font-weight="700" fill="#263445">b.</text>
+<text x="630" y="48" font-size="25" text-anchor="start" font-weight="500" fill="#263445">Unlabeled data</text>
+<rect x="76" y="79" width="55" height="28" fill="#e7f0f7" stroke="#39769e" stroke-width="1.8"/>
+<text x="103" y="100" font-size="19" text-anchor="middle" fill="#263445">x1</text>
+<path d="M148 94L191 94" stroke="#617180" stroke-width="2.3" fill="none" marker-end="url(#arrow-neutral)" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="230" y="101" font-size="21" text-anchor="middle" fill="#263445">Cat</text>
+<rect x="76" y="123" width="55" height="28" fill="#e7f0f7" stroke="#39769e" stroke-width="1.8"/>
+<text x="103" y="144" font-size="19" text-anchor="middle" fill="#263445">x2</text>
+<path d="M148 138L191 138" stroke="#617180" stroke-width="2.3" fill="none" marker-end="url(#arrow-neutral)" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="230" y="145" font-size="21" text-anchor="middle" fill="#263445">Dog</text>
+<rect x="76" y="167" width="55" height="28" fill="#e7f0f7" stroke="#39769e" stroke-width="1.8"/>
+<text x="103" y="188" font-size="19" text-anchor="middle" fill="#263445">x3</text>
+<path d="M148 182L191 182" stroke="#617180" stroke-width="2.3" fill="none" marker-end="url(#arrow-neutral)" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="230" y="189" font-size="21" text-anchor="middle" fill="#263445">Cat</text>
+<circle cx="647.0" cy="104.0" r="7" fill="#899aa8" stroke="#ffffff" stroke-width="1"/>
+<circle cx="692.0" cy="88.0" r="7" fill="#899aa8" stroke="#ffffff" stroke-width="1"/>
+<circle cx="715.0" cy="129.0" r="7" fill="#899aa8" stroke="#ffffff" stroke-width="1"/>
+<circle cx="650.0" cy="157.0" r="7" fill="#899aa8" stroke="#ffffff" stroke-width="1"/>
+<circle cx="683.0" cy="177.0" r="7" fill="#899aa8" stroke="#ffffff" stroke-width="1"/>
+<circle cx="732.0" cy="185.0" r="7" fill="#899aa8" stroke="#ffffff" stroke-width="1"/>
+<circle cx="775.0" cy="130.0" r="7" fill="#899aa8" stroke="#ffffff" stroke-width="1"/>
+<circle cx="797.0" cy="173.0" r="7" fill="#899aa8" stroke="#ffffff" stroke-width="1"/>
+<text x="892" y="141" font-size="22" text-anchor="middle" fill="#263445">Structure</text>
+<text x="892" y="171" font-size="20" text-anchor="middle" fill="#263445">without labels</text>
+<text x="45" y="291" font-size="27" text-anchor="start" font-weight="700" fill="#263445">c.</text>
+<text x="85" y="291" font-size="25" text-anchor="start" font-weight="500" fill="#263445">Constructed targets</text>
+<rect x="76" y="326" width="108" height="46" fill="#e7f0f7" stroke="#39769e" stroke-width="1.8"/>
+<text x="130" y="357" font-size="17" text-anchor="middle" fill="#263445">A [mask] runs</text>
+<path d="M201 349L249 349" stroke="#617180" stroke-width="2.3" fill="none" marker-end="url(#arrow-neutral)" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="312" y="357" font-size="25" text-anchor="middle" font-weight="600" fill="#263445">pony</text>
+<text x="244" y="412" font-size="20" text-anchor="middle" fill="#263445">Target comes from the original data</text>
+<text x="590" y="291" font-size="27" text-anchor="start" font-weight="700" fill="#263445">d.</text>
+<text x="630" y="291" font-size="25" text-anchor="start" font-weight="500" fill="#263445">Reward</text>
+<circle cx="659.0" cy="349.0" r="28" fill="#e7f0f7" stroke="#39769e" stroke-width="2"/>
+<text x="659" y="357" font-size="27" text-anchor="middle" fill="#263445">π</text>
+<path d="M706 349L765 349" stroke="#617180" stroke-width="2.3" fill="none" marker-end="url(#arrow-neutral)" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="787" y="325" width="83" height="48" fill="#f5f7f8" stroke="#617180" stroke-width="1.8"/>
+<text x="829" y="356" font-size="22" text-anchor="middle" fill="#263445">Act</text>
+<path d="M888 349L938 349" stroke="#b77b35" stroke-width="2.3" fill="none" marker-end="url(#arrow-orange)" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="988" y="357" font-size="29" text-anchor="middle" font-weight="600" fill="#263445">+1</text>
+<text x="822" y="412" font-size="20" text-anchor="middle" fill="#263445">Feedback after interaction</text>
+<text x="45" y="506" font-size="27" text-anchor="start" font-weight="700" fill="#263445">e.</text>
+<text x="85" y="506" font-size="25" text-anchor="start" font-weight="500" fill="#263445">Staged combinations</text>
+<rect x="75" y="546" width="390" height="60" fill="#f0ebf7" stroke="#7a67a5" stroke-width="1.8"/>
+<text x="270" y="584" font-size="23" text-anchor="middle" fill="#263445">Self-supervised pretraining</text>
+<path d="M487 576L583 576" stroke="#617180" stroke-width="2.3" fill="none" marker-end="url(#arrow-neutral)" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="608" y="546" width="390" height="60" fill="#e7f0f7" stroke="#39769e" stroke-width="1.8"/>
+<text x="803" y="584" font-size="23" text-anchor="middle" fill="#263445">Supervised fine-tuning</text>
+<rect x="75" y="647" width="390" height="60" fill="#e7f0f7" stroke="#39769e" stroke-width="1.8"/>
+<text x="270" y="685" font-size="23" text-anchor="middle" fill="#263445">Supervised learning</text>
+<path d="M487 677L583 677" stroke="#617180" stroke-width="2.3" fill="none" marker-end="url(#arrow-neutral)" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="608" y="647" width="390" height="60" fill="#fcf0df" stroke="#b77b35" stroke-width="1.8"/>
+<text x="803" y="685" font-size="23" text-anchor="middle" fill="#263445">Reinforcement learning</text>
+</g>
+</svg>

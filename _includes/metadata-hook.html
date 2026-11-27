@@ -1,0 +1,5 @@
+{% include language-url.html %}
+{% if alternate_url and page.layout != 'category' and page.layout != 'tag' %}
+  <link rel="alternate" hreflang="{{ site.lang }}" href="{{ page.url | absolute_url }}">
+  <link rel="alternate" hreflang="{{ alternate_lang }}" href="{{ site.url }}{{ alternate_url }}">
+{% endif %}

@@ -1,0 +1,52 @@
+# Allocation groups: 01-09 professional, 11-19 life, 21-29 non-professional.
+# Classify by the article's main purpose. Display categories/tags are independent.
+# Increase last_sequence when allocating an ID; never decrease it after deletion.
+"01":
+  name: "专业理论知识学习"
+  description: "计算机、数学及相关专业领域的概念、原理、算法、论文和课程学习。"
+  # 01000003 and 01000004 were retired when tool posts moved to category 02.
+  last_sequence: 4
+"02":
+  name: "专业工具安装与使用学习"
+  description: "服务于编程、科研和专业学习的软件、开发环境、绘图工具的安装、配置与使用。"
+  last_sequence: 4
+"03":
+  name: "专业观点与思考"
+  description: "围绕技术路线、研究方法、专业学习和行业问题展开的个人分析与判断。"
+  last_sequence: 0
+"04":
+  name: "专业项目实践与复盘"
+  description: "以实际开发、实验或项目为主线，记录方案、实现、排错、结果及复盘。"
+  last_sequence: 0
+"11":
+  name: "马圈生活分享"
+  description: "小马同好活动、展会、交流、收藏及相关个人经历。知识整理和作品分析按主要目的归入21或23。"
+  last_sequence: 0
+"12":
+  name: "推理游戏生活分享"
+  description: "海龟汤、剧本杀及其他推理游戏的参与记录与体验，包含剧透时在文章中明确提示。"
+  last_sequence: 0
+"13":
+  name: "电子游戏生活分享"
+  description: "电子游戏游玩记录、联机经历、活动和个人体验。知识整理、工具教程和论述分别归入21、22或23。"
+  last_sequence: 0
+"14":
+  name: "日常生活与出行分享"
+  description: "校园日常、旅行、普通聚会及不属于上述兴趣类别的个人经历。"
+  last_sequence: 0
+"21":
+  name: "非专业知识学习"
+  description: "专业范围之外的知识整理，如马文化、叙事、推理方法、游戏机制和其他兴趣知识。"
+  last_sequence: 0
+"22":
+  name: "非专业工具安装与使用学习"
+  description: "面向日常生活或兴趣活动的软件、设备和工具的安装、设置与使用。"
+  last_sequence: 0
+"23":
+  name: "非专业观点与思考"
+  description: "围绕生活、文化、作品、社群、推理游戏或电子游戏展开的观点和反思。"
+  last_sequence: 0
+"24":
+  name: "非专业创作与实践"
+  description: "同人创作、谜题设计、兴趣制作等非专业项目的创作过程和复盘。"
+  last_sequence: 0

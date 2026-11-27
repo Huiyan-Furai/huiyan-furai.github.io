@@ -1,0 +1,19 @@
+{%- assign alternate_url = nil -%}
+{%- assign alternate_path = page.alternate_url -%}
+{%- assign alternate_lang = 'en' -%}
+{%- assign alternate_base = site.language_root | append: '/en' -%}
+{%- if site.lang == 'en' -%}
+  {%- assign alternate_lang = 'zh-CN' -%}
+  {%- assign alternate_base = site.language_root -%}
+{%- endif -%}
+{%- unless page.lang -%}
+  {%- assign alternate_path = page.url -%}
+  {%- case page.layout -%}
+    {%- when 'home' -%}{%- assign alternate_path = '/' -%}
+    {%- when 'category' -%}{%- assign alternate_path = '/categories/' -%}
+    {%- when 'tag' -%}{%- assign alternate_path = '/tags/' -%}
+  {%- endcase -%}
+{%- endunless -%}
+{%- if alternate_path -%}
+  {%- assign alternate_url = alternate_base | append: alternate_path -%}
+{%- endif -%}

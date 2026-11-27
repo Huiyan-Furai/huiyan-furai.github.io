@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="590" viewBox="0 0 1120 590" role="img" aria-labelledby="title description">
+<title id="title">Neural network training cycle</title>
+<desc id="description">Forward data flow connects input, a parameterized model, predictions and loss, with targets also feeding the loss. Backpropagation computes gradients; an SGD optimizer then updates the model parameters.</desc>
+<defs>
+<marker id="arrow-neutral" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#617180"/></marker>
+<marker id="arrow-blue" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#39769e"/></marker>
+<marker id="arrow-orange" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#b77b35"/></marker>
+<marker id="arrow-green" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#41856c"/></marker>
+<marker id="arrow-purple" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#7a67a5"/></marker>
+<marker id="arrow-red" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#b75d67"/></marker>
+</defs>
+<rect width="1120" height="590" fill="#ffffff"/>
+<g font-family="Arial, Helvetica, sans-serif" fill="#263445">
+<rect x="80" y="171" width="56" height="28" fill="#e7f0f7" stroke="#39769e" stroke-width="1.8"/>
+<text x="108" y="191" font-size="19" text-anchor="middle" fill="#263445">0.2</text>
+<rect x="80" y="205" width="56" height="28" fill="#e7f0f7" stroke="#39769e" stroke-width="1.8"/>
+<text x="108" y="225" font-size="19" text-anchor="middle" fill="#263445">0.7</text>
+<rect x="80" y="239" width="56" height="28" fill="#e7f0f7" stroke="#39769e" stroke-width="1.8"/>
+<text x="108" y="259" font-size="19" text-anchor="middle" fill="#263445">0.4</text>
+<rect x="528" y="171" width="56" height="28" fill="#e7f0f7" stroke="#39769e" stroke-width="1.8"/>
+<text x="556" y="191" font-size="19" text-anchor="middle" fill="#263445">0.8</text>
+<rect x="528" y="205" width="56" height="28" fill="#e7f0f7" stroke="#39769e" stroke-width="1.8"/>
+<text x="556" y="225" font-size="19" text-anchor="middle" fill="#263445">0.2</text>
+<text x="108" y="316" font-size="23" text-anchor="middle" fill="#263445">Input x</text>
+<path d="M155 217L236 217" stroke="#39769e" stroke-width="2.3" fill="none" marker-end="url(#arrow-blue)" stroke-linejoin="round" stroke-linecap="round"/>
+<g id="parameterized-model">
+<path d="M281.25 179.5L335.0 160.75" stroke="#a2b7c9" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M281.25 179.5L335.0 198.25" stroke="#a2b7c9" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M281.25 179.5L335.0 235.75" stroke="#a2b7c9" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M281.25 179.5L335.0 273.25" stroke="#a2b7c9" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M281.25 217.0L335.0 160.75" stroke="#a2b7c9" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M281.25 217.0L335.0 198.25" stroke="#a2b7c9" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M281.25 217.0L335.0 235.75" stroke="#a2b7c9" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M281.25 217.0L335.0 273.25" stroke="#a2b7c9" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M281.25 254.5L335.0 160.75" stroke="#a2b7c9" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M281.25 254.5L335.0 198.25" stroke="#a2b7c9" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M281.25 254.5L335.0 235.75" stroke="#a2b7c9" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M281.25 254.5L335.0 273.25" stroke="#a2b7c9" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M335.0 160.75L388.75 192.0" stroke="#a2b7c9" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M335.0 160.75L388.75 242.0" stroke="#a2b7c9" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M335.0 198.25L388.75 192.0" stroke="#a2b7c9" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M335.0 198.25L388.75 242.0" stroke="#a2b7c9" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M335.0 235.75L388.75 192.0" stroke="#a2b7c9" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M335.0 235.75L388.75 242.0" stroke="#a2b7c9" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M335.0 273.25L388.75 192.0" stroke="#a2b7c9" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M335.0 273.25L388.75 242.0" stroke="#a2b7c9" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="281.25" cy="179.5" r="8.75" fill="#e7f0f7" stroke="#39769e" stroke-width="1.8"/>
+<circle cx="281.25" cy="217.0" r="8.75" fill="#e7f0f7" stroke="#39769e" stroke-width="1.8"/>
+<circle cx="281.25" cy="254.5" r="8.75" fill="#e7f0f7" stroke="#39769e" stroke-width="1.8"/>
+<circle cx="335.0" cy="160.75" r="8.75" fill="#e7f0f7" stroke="#39769e" stroke-width="1.8"/>
+<circle cx="335.0" cy="198.25" r="8.75" fill="#e7f0f7" stroke="#39769e" stroke-width="1.8"/>
+<circle cx="335.0" cy="235.75" r="8.75" fill="#e7f0f7" stroke="#39769e" stroke-width="1.8"/>
+<circle cx="335.0" cy="273.25" r="8.75" fill="#e7f0f7" stroke="#39769e" stroke-width="1.8"/>
+<circle cx="388.75" cy="192.0" r="8.75" fill="#e7f0f7" stroke="#39769e" stroke-width="1.8"/>
+<circle cx="388.75" cy="242.0" r="8.75" fill="#e7f0f7" stroke="#39769e" stroke-width="1.8"/>
+</g>
+<text x="335" y="316" font-size="23" text-anchor="middle" fill="#263445">Model fθ</text>
+<path d="M411 217L505 217" stroke="#39769e" stroke-width="2.3" fill="none" marker-end="url(#arrow-blue)" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="556" y="316" font-size="23" text-anchor="middle" fill="#263445">Prediction ŷ</text>
+<path d="M609 217L696 217" stroke="#39769e" stroke-width="2.3" fill="none" marker-end="url(#arrow-blue)" stroke-linejoin="round" stroke-linecap="round"/>
+<ellipse cx="787" cy="217" rx="71" ry="51" fill="#fcf0df" stroke="#b77b35" stroke-width="2"/>
+<text x="787" y="225" font-size="25" text-anchor="middle" fill="#263445">L(ŷ, y)</text>
+<text x="903" y="266" font-size="23" text-anchor="middle" fill="#263445">Loss</text>
+<rect x="733" y="64" width="108" height="44" fill="#f5f7f8" stroke="#617180" stroke-width="1.8"/>
+<text x="787" y="93" font-size="22" text-anchor="middle" fill="#263445">Target y</text>
+<path d="M787 118L787 157" stroke="#39769e" stroke-width="2.3" fill="none" marker-end="url(#arrow-blue)" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M787 276V398H639" stroke="#7a67a5" stroke-width="2.3" fill="none" stroke-dasharray="8 5" marker-end="url(#arrow-purple)" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="405" y="357" width="230" height="86" fill="#f0ebf7" stroke="#7a67a5" stroke-width="1.8"/>
+<text x="520" y="390" font-size="24" text-anchor="middle" font-weight="600" fill="#263445">Backpropagation</text>
+<text x="520" y="421" font-size="23" text-anchor="middle" fill="#263445">Compute ∇θL</text>
+<path d="M393 400L313 400" stroke="#7a67a5" stroke-width="2.3" fill="none" stroke-dasharray="8 5" marker-end="url(#arrow-purple)" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="93" y="357" width="216" height="86" fill="#e8f2ec" stroke="#41856c" stroke-width="1.8"/>
+<text x="201" y="390" font-size="24" text-anchor="middle" font-weight="600" fill="#263445">Optimizer</text>
+<text x="201" y="421" font-size="22" text-anchor="middle" fill="#263445">SGD update</text>
+<path d="M201 444V490H45V120H335V148" stroke="#41856c" stroke-width="2.3" fill="none" marker-end="url(#arrow-green)" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="545" y="502" font-size="26" text-anchor="middle" fill="#263445">θ ← θ − η∇θL</text>
+<text x="553" y="47" font-size="23" text-anchor="middle" fill="#263445">Forward computation</text>
+<text x="1000" y="367" font-size="21" text-anchor="middle" fill="#263445">One batch</text>
+<text x="1000" y="397" font-size="21" text-anchor="middle" fill="#263445">Repeat</text>
+<path d="M75 552H130" stroke="#39769e" stroke-width="2.3" fill="none" marker-end="url(#arrow-blue)" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="146" y="559" font-size="19" text-anchor="start" fill="#263445">Data flow</text>
+<path d="M358 552H413" stroke="#7a67a5" stroke-width="2.3" fill="none" stroke-dasharray="8 5" marker-end="url(#arrow-purple)" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="429" y="559" font-size="19" text-anchor="start" fill="#263445">Gradients</text>
+<path d="M690 552H745" stroke="#41856c" stroke-width="2.3" fill="none" marker-end="url(#arrow-green)" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="761" y="559" font-size="19" text-anchor="start" fill="#263445">Parameter update</text>
+</g>
+</svg>

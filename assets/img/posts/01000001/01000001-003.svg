@@ -1,0 +1,398 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   width="1040"
+   height="1180"
+   viewBox="0 0 1040 1180"
+   role="img"
+   aria-labelledby="workflow-title workflow-description"
+   version="1.1"
+   id="svg13"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <title
+     id="workflow-title">Machine learning workflow</title>
+  <desc
+     id="workflow-description">Define the problem, prepare data, and design a train-validation-test split. Training data are used for preprocessing and model fitting. Validation data support model comparison and error analysis, with iteration back to data preparation or model design. After selection, the frozen pipeline is evaluated on independent test data, then used and monitored. Blue solid lines denote training, orange dashed lines validation, green dotted lines testing, and gray dashed arrows development iteration.</desc>
+  <defs
+     id="defs4">
+    <marker
+       id="arrow-neutral"
+       markerWidth="10"
+       markerHeight="10"
+       refX="9"
+       refY="5"
+       orient="auto"
+       markerUnits="userSpaceOnUse">
+      <path
+         d="M0 0L10 5L0 10Z"
+         fill="#52616e"
+         id="path1" />
+    </marker>
+    <marker
+       id="arrow-training"
+       markerWidth="10"
+       markerHeight="10"
+       refX="9"
+       refY="5"
+       orient="auto"
+       markerUnits="userSpaceOnUse">
+      <path
+         d="M0 0L10 5L0 10Z"
+         fill="#3a739e"
+         id="path2" />
+    </marker>
+    <marker
+       id="arrow-validation"
+       markerWidth="10"
+       markerHeight="10"
+       refX="9"
+       refY="5"
+       orient="auto"
+       markerUnits="userSpaceOnUse">
+      <path
+         d="M0 0L10 5L0 10Z"
+         fill="#b57432"
+         id="path3" />
+    </marker>
+    <marker
+       id="arrow-testing"
+       markerWidth="10"
+       markerHeight="10"
+       refX="9"
+       refY="5"
+       orient="auto"
+       markerUnits="userSpaceOnUse">
+      <path
+         d="M0 0L10 5L0 10Z"
+         fill="#438269"
+         id="path4" />
+    </marker>
+  </defs>
+  <rect
+     id="background"
+     x="0"
+     y="0"
+     width="1040"
+     height="1180"
+     fill="#ffffff" />
+  <g
+     id="flow-connectors"
+     fill="none"
+     stroke-width="2.7"
+     stroke-linejoin="round">
+    <g
+       id="neutral-flow"
+       stroke="#52616e"
+       marker-end="url(#arrow-neutral)">
+      <path
+         id="problem-to-data"
+         d="M580 122V156" />
+      <path
+         id="data-to-split"
+         d="M580 256V298" />
+      <path
+         id="selected-pipeline-to-test"
+         d="M580 838V926" />
+      <path
+         id="test-to-use"
+         d="M580 1018V1066" />
+    </g>
+    <g
+       id="training-flow"
+       stroke="#3a739e"
+       marker-end="url(#arrow-training)">
+      <path
+         id="training-data-to-design"
+         d="M435 393V438H580V466" />
+      <path
+         id="design-to-fit"
+         d="M580 550V596" />
+      <path
+         id="fitted-pipeline-to-validation"
+         d="M580 688V736" />
+    </g>
+    <path
+       id="validation-data-to-validation"
+       d="M580 393V424H870V789H814"
+       stroke="#b57432"
+       stroke-dasharray="10 6"
+       marker-end="url(#arrow-validation)" />
+    <path
+       id="held-out-data-to-test"
+       d="M725 393V410H930V974H814"
+       stroke="#438269"
+       stroke-dasharray="2 7"
+       stroke-linecap="round"
+       marker-end="url(#arrow-testing)" />
+    <g
+       id="development-iteration"
+       stroke="#77838e"
+       stroke-dasharray="8 5"
+       marker-end="url(#arrow-neutral)">
+      <path
+         id="analysis-to-data"
+         d="M350 789H100V207H346" />
+      <path
+         id="analysis-to-model-design"
+         d="M230 789V510H346" />
+    </g>
+    <circle
+       id="iteration-junction"
+       cx="230"
+       cy="789"
+       r="4.5"
+       fill="#77838e"
+       stroke="none" />
+  </g>
+  <g
+     id="workflow-nodes"
+     fill="#263445"
+     font-family="Arial, Helvetica, sans-serif"
+     text-anchor="middle">
+    <g
+       id="problem-definition">
+      <rect
+         x="350"
+         y="50"
+         width="460"
+         height="72"
+         rx="36"
+         fill="#f1f4f6"
+         stroke="#7d8a95"
+         stroke-width="2"
+         id="rect4" />
+      <text
+         id="problem-label"
+         x="580"
+         y="94"
+         font-size="26"
+         font-weight="600">Problem &amp; evaluation criteria</text>
+    </g>
+    <g
+       id="data-preparation">
+      <path
+         d="M350 176C350 155 810 155 810 176V238C810 260 350 260 350 238Z"
+         fill="#f7f9fa"
+         stroke="#7d8a95"
+         stroke-width="2"
+         id="path5" />
+      <path
+         d="M350 176C350 196 810 196 810 176"
+         fill="none"
+         stroke="#7d8a95"
+         stroke-width="2"
+         id="path6" />
+      <text
+         id="prepare-data-label"
+         x="580"
+         y="218"
+         font-size="26"
+         font-weight="600">Prepare data</text>
+      <text
+         id="data-quality-label"
+         x="580"
+         y="242"
+         font-size="19">Quality · labels · coverage</text>
+    </g>
+    <g
+       id="dataset-split">
+      <text
+         id="split-label"
+         x="580"
+         y="326"
+         font-size="26"
+         font-weight="600">Design data split</text>
+      <g
+         id="train-split">
+        <rect
+           x="365"
+           y="350"
+           width="140"
+           height="43"
+           fill="#e5eff7"
+           stroke="#3a739e"
+           stroke-width="2"
+           id="rect6" />
+        <text
+           id="train-split-label"
+           x="435"
+           y="379"
+           font-size="23">Train</text>
+      </g>
+      <g
+         id="validation-split">
+        <rect
+           x="505"
+           y="350"
+           width="150"
+           height="43"
+           fill="#fcf0df"
+           stroke="#b57432"
+           stroke-width="2"
+           id="rect7" />
+        <text
+           id="validation-split-label"
+           x="580"
+           y="379"
+           font-size="23">Validation</text>
+      </g>
+      <g
+         id="test-split">
+        <rect
+           x="655"
+           y="350"
+           width="140"
+           height="43"
+           fill="#e8f2eb"
+           stroke="#438269"
+           stroke-width="2"
+           id="rect8" />
+        <text
+           id="test-split-label"
+           x="725"
+           y="379"
+           font-size="23">Test</text>
+      </g>
+    </g>
+    <g
+       id="model-design">
+      <rect
+         x="350"
+         y="470"
+         width="460"
+         height="80"
+         fill="#f7f9fa"
+         stroke="#7d8a95"
+         stroke-width="2"
+         id="rect9" />
+      <text
+         id="model-design-label"
+         x="580"
+         y="504"
+         font-size="26"
+         font-weight="600">Preprocessing &amp; model design</text>
+      <text
+         id="baseline-label"
+         x="580"
+         y="532"
+         font-size="20">Establish a baseline</text>
+    </g>
+    <g
+       id="model-fitting">
+      <rect
+         x="350"
+         y="600"
+         width="460"
+         height="88"
+         rx="5"
+         fill="#e5eff7"
+         stroke="#3a739e"
+         stroke-width="2.2"
+         id="rect10" />
+      <text
+         id="training-label"
+         x="580"
+         y="638"
+         font-size="27"
+         font-weight="600">Train</text>
+      <text
+         id="fitting-label"
+         x="580"
+         y="666"
+         font-size="21">Fit preprocessing &amp; model</text>
+    </g>
+    <g
+       id="model-validation">
+      <rect
+         x="350"
+         y="740"
+         width="460"
+         height="98"
+         rx="5"
+         fill="#fcf0df"
+         stroke="#b57432"
+         stroke-width="2.2"
+         id="rect11" />
+      <text
+         id="validation-label"
+         x="580"
+         y="781"
+         font-size="27"
+         font-weight="600">Validate &amp; analyze errors</text>
+      <text
+         id="comparison-label"
+         x="580"
+         y="812"
+         font-size="21">Compare models &amp; tune settings</text>
+    </g>
+    <g
+       id="final-testing">
+      <rect
+         x="350"
+         y="930"
+         width="460"
+         height="88"
+         rx="5"
+         fill="#e8f2eb"
+         stroke="#438269"
+         stroke-width="2.2"
+         id="rect12" />
+      <text
+         id="final-test-label"
+         x="580"
+         y="968"
+         font-size="27"
+         font-weight="600">Final test</text>
+      <text
+         id="frozen-pipeline-label"
+         x="580"
+         y="996"
+         font-size="21">Evaluate the frozen pipeline</text>
+    </g>
+    <g
+       id="application-and-monitoring">
+      <rect
+         x="350"
+         y="1070"
+         width="460"
+         height="72"
+         rx="36"
+         fill="#f1f4f6"
+         stroke="#7d8a95"
+         stroke-width="2"
+         id="rect13" />
+      <text
+         id="use-label"
+         x="580"
+         y="1114"
+         font-size="26"
+         font-weight="600">Use &amp; monitor</text>
+    </g>
+    <g
+       id="connection-labels"
+       font-size="21">
+      <text
+         id="revise-data-label"
+         x="249"
+         y="187">Revise data</text>
+      <text
+         id="revise-design-label"
+         x="257"
+         y="490">Revise design</text>
+      <text
+         id="iteration-label"
+         x="165"
+         y="824">Iterate</text>
+      <text
+         id="selection-label"
+         x="674"
+         y="883">After selection</text>
+      <text
+         id="holdout-label"
+         x="962"
+         y="655"
+         font-size="19"
+         transform="rotate(90 962 655)">Held-out test data</text>
+    </g>
+  </g>
+</svg>

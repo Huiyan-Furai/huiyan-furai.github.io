@@ -1,0 +1,130 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1220" height="760" viewBox="0 0 1220 760" role="img" aria-labelledby="title description">
+<title id="title">Text tokens, IDs, padding and aligned entity targets</title>
+<desc id="description">The Chinese example means a pony lives in Beijing. A toy character-sized subword vocabulary illustrates IDs, padding and attention masks. It is not a pretrained tokenizer output. Beijing is tagged B-LOC/I-LOC; special and padding tokens have loss target -100 under the illustrated PyTorch convention.</desc>
+<defs>
+<marker id="arrow-neutral" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#647482"/></marker>
+<marker id="arrow-blue" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#39769e"/></marker>
+<marker id="arrow-orange" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#b77b35"/></marker>
+<marker id="arrow-green" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#41856c"/></marker>
+<marker id="arrow-purple" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#7a67a5"/></marker>
+<marker id="arrow-red" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#b75d67"/></marker>
+</defs>
+<rect width="1220" height="760" fill="#ffffff"/>
+<g font-family="Arial, Microsoft YaHei, sans-serif" fill="#263445">
+<text x="45" y="48" font-size="28" text-anchor="start" font-weight="700">a.</text>
+<text x="87" y="48" font-size="26" text-anchor="start" font-weight="500">Tokens and model inputs</text>
+<text x="55" y="101" font-size="23" text-anchor="start">Example text:</text>
+<text x="226" y="101" font-size="27" text-anchor="start" id="literal-chinese-example">小马住在北京</text>
+<text x="55" y="141" font-size="20" text-anchor="start">Toy vocabulary · character-sized subword units</text>
+<text x="245" y="216" font-size="22" text-anchor="end">Tokens</text>
+<rect x="277" y="183" width="84" height="53" fill="#f0ebf7" stroke="#7a67a5" stroke-width="1.4"/>
+<text x="319.0" y="217" font-size="19" text-anchor="middle">[CLS]</text>
+<rect x="364" y="183" width="84" height="53" fill="#e7f0f7" stroke="#39769e" stroke-width="1.4"/>
+<text x="406.0" y="217" font-size="23" text-anchor="middle">小</text>
+<rect x="451" y="183" width="84" height="53" fill="#e7f0f7" stroke="#39769e" stroke-width="1.4"/>
+<text x="493.0" y="217" font-size="23" text-anchor="middle">马</text>
+<rect x="538" y="183" width="84" height="53" fill="#e7f0f7" stroke="#39769e" stroke-width="1.4"/>
+<text x="580.0" y="217" font-size="23" text-anchor="middle">住</text>
+<rect x="625" y="183" width="84" height="53" fill="#e7f0f7" stroke="#39769e" stroke-width="1.4"/>
+<text x="667.0" y="217" font-size="23" text-anchor="middle">在</text>
+<rect x="712" y="183" width="84" height="53" fill="#e7f0f7" stroke="#39769e" stroke-width="1.4"/>
+<text x="754.0" y="217" font-size="23" text-anchor="middle">北</text>
+<rect x="799" y="183" width="84" height="53" fill="#e7f0f7" stroke="#39769e" stroke-width="1.4"/>
+<text x="841.0" y="217" font-size="23" text-anchor="middle">京</text>
+<rect x="886" y="183" width="84" height="53" fill="#f0ebf7" stroke="#7a67a5" stroke-width="1.4"/>
+<text x="928.0" y="217" font-size="19" text-anchor="middle">[SEP]</text>
+<rect x="973" y="183" width="84" height="53" fill="#f3f5f7" stroke="#a8b5bf" stroke-width="1.4"/>
+<text x="1015.0" y="217" font-size="19" text-anchor="middle">[PAD]</text>
+<rect x="1060" y="183" width="84" height="53" fill="#f3f5f7" stroke="#a8b5bf" stroke-width="1.4"/>
+<text x="1102.0" y="217" font-size="19" text-anchor="middle">[PAD]</text>
+<text x="245" y="291" font-size="22" text-anchor="end">input_ids</text>
+<rect x="277" y="258" width="84" height="53" fill="#f0ebf7" stroke="#7a67a5" stroke-width="1.4"/>
+<text x="319.0" y="292" font-size="23" text-anchor="middle">1</text>
+<rect x="364" y="258" width="84" height="53" fill="#e7f0f7" stroke="#39769e" stroke-width="1.4"/>
+<text x="406.0" y="292" font-size="23" text-anchor="middle">11</text>
+<rect x="451" y="258" width="84" height="53" fill="#e7f0f7" stroke="#39769e" stroke-width="1.4"/>
+<text x="493.0" y="292" font-size="23" text-anchor="middle">12</text>
+<rect x="538" y="258" width="84" height="53" fill="#e7f0f7" stroke="#39769e" stroke-width="1.4"/>
+<text x="580.0" y="292" font-size="23" text-anchor="middle">13</text>
+<rect x="625" y="258" width="84" height="53" fill="#e7f0f7" stroke="#39769e" stroke-width="1.4"/>
+<text x="667.0" y="292" font-size="23" text-anchor="middle">14</text>
+<rect x="712" y="258" width="84" height="53" fill="#e7f0f7" stroke="#39769e" stroke-width="1.4"/>
+<text x="754.0" y="292" font-size="23" text-anchor="middle">15</text>
+<rect x="799" y="258" width="84" height="53" fill="#e7f0f7" stroke="#39769e" stroke-width="1.4"/>
+<text x="841.0" y="292" font-size="23" text-anchor="middle">16</text>
+<rect x="886" y="258" width="84" height="53" fill="#f0ebf7" stroke="#7a67a5" stroke-width="1.4"/>
+<text x="928.0" y="292" font-size="23" text-anchor="middle">2</text>
+<rect x="973" y="258" width="84" height="53" fill="#f3f5f7" stroke="#a8b5bf" stroke-width="1.4"/>
+<text x="1015.0" y="292" font-size="23" text-anchor="middle">0</text>
+<rect x="1060" y="258" width="84" height="53" fill="#f3f5f7" stroke="#a8b5bf" stroke-width="1.4"/>
+<text x="1102.0" y="292" font-size="23" text-anchor="middle">0</text>
+<text x="245" y="366" font-size="22" text-anchor="end">attention_mask</text>
+<rect x="277" y="333" width="84" height="53" fill="#f0ebf7" stroke="#7a67a5" stroke-width="1.4"/>
+<text x="319.0" y="367" font-size="23" text-anchor="middle">1</text>
+<rect x="364" y="333" width="84" height="53" fill="#e7f0f7" stroke="#39769e" stroke-width="1.4"/>
+<text x="406.0" y="367" font-size="23" text-anchor="middle">1</text>
+<rect x="451" y="333" width="84" height="53" fill="#e7f0f7" stroke="#39769e" stroke-width="1.4"/>
+<text x="493.0" y="367" font-size="23" text-anchor="middle">1</text>
+<rect x="538" y="333" width="84" height="53" fill="#e7f0f7" stroke="#39769e" stroke-width="1.4"/>
+<text x="580.0" y="367" font-size="23" text-anchor="middle">1</text>
+<rect x="625" y="333" width="84" height="53" fill="#e7f0f7" stroke="#39769e" stroke-width="1.4"/>
+<text x="667.0" y="367" font-size="23" text-anchor="middle">1</text>
+<rect x="712" y="333" width="84" height="53" fill="#e7f0f7" stroke="#39769e" stroke-width="1.4"/>
+<text x="754.0" y="367" font-size="23" text-anchor="middle">1</text>
+<rect x="799" y="333" width="84" height="53" fill="#e7f0f7" stroke="#39769e" stroke-width="1.4"/>
+<text x="841.0" y="367" font-size="23" text-anchor="middle">1</text>
+<rect x="886" y="333" width="84" height="53" fill="#f0ebf7" stroke="#7a67a5" stroke-width="1.4"/>
+<text x="928.0" y="367" font-size="23" text-anchor="middle">1</text>
+<rect x="973" y="333" width="84" height="53" fill="#f3f5f7" stroke="#a8b5bf" stroke-width="1.4"/>
+<text x="1015.0" y="367" font-size="23" text-anchor="middle">0</text>
+<rect x="1060" y="333" width="84" height="53" fill="#f3f5f7" stroke="#a8b5bf" stroke-width="1.4"/>
+<text x="1102.0" y="367" font-size="23" text-anchor="middle">0</text>
+<text x="45" y="466" font-size="28" text-anchor="start" font-weight="700">b.</text>
+<text x="87" y="466" font-size="26" text-anchor="start" font-weight="500">Aligned entity targets</text>
+<text x="245" y="539" font-size="22" text-anchor="end">Entity label</text>
+<rect x="277" y="506" width="84" height="53" fill="#f0ebf7" stroke="#7a67a5" stroke-width="1.4"/>
+<text x="319.0" y="540" font-size="23" text-anchor="middle">—</text>
+<rect x="364" y="506" width="84" height="53" fill="#e7f0f7" stroke="#39769e" stroke-width="1.4"/>
+<text x="406.0" y="540" font-size="23" text-anchor="middle">O</text>
+<rect x="451" y="506" width="84" height="53" fill="#e7f0f7" stroke="#39769e" stroke-width="1.4"/>
+<text x="493.0" y="540" font-size="23" text-anchor="middle">O</text>
+<rect x="538" y="506" width="84" height="53" fill="#e7f0f7" stroke="#39769e" stroke-width="1.4"/>
+<text x="580.0" y="540" font-size="23" text-anchor="middle">O</text>
+<rect x="625" y="506" width="84" height="53" fill="#e7f0f7" stroke="#39769e" stroke-width="1.4"/>
+<text x="667.0" y="540" font-size="23" text-anchor="middle">O</text>
+<rect x="712" y="506" width="84" height="53" fill="#e8f2ec" stroke="#41856c" stroke-width="1.4"/>
+<text x="754.0" y="540" font-size="19" text-anchor="middle">B-LOC</text>
+<rect x="799" y="506" width="84" height="53" fill="#e8f2ec" stroke="#41856c" stroke-width="1.4"/>
+<text x="841.0" y="540" font-size="19" text-anchor="middle">I-LOC</text>
+<rect x="886" y="506" width="84" height="53" fill="#f0ebf7" stroke="#7a67a5" stroke-width="1.4"/>
+<text x="928.0" y="540" font-size="23" text-anchor="middle">—</text>
+<rect x="973" y="506" width="84" height="53" fill="#f3f5f7" stroke="#a8b5bf" stroke-width="1.4"/>
+<text x="1015.0" y="540" font-size="23" text-anchor="middle">—</text>
+<rect x="1060" y="506" width="84" height="53" fill="#f3f5f7" stroke="#a8b5bf" stroke-width="1.4"/>
+<text x="1102.0" y="540" font-size="23" text-anchor="middle">—</text>
+<text x="245" y="614" font-size="22" text-anchor="end">Loss target</text>
+<rect x="277" y="581" width="84" height="53" fill="#f0ebf7" stroke="#7a67a5" stroke-width="1.4"/>
+<text x="319.0" y="615" font-size="23" text-anchor="middle">-100</text>
+<rect x="364" y="581" width="84" height="53" fill="#e7f0f7" stroke="#39769e" stroke-width="1.4"/>
+<text x="406.0" y="615" font-size="23" text-anchor="middle">0</text>
+<rect x="451" y="581" width="84" height="53" fill="#e7f0f7" stroke="#39769e" stroke-width="1.4"/>
+<text x="493.0" y="615" font-size="23" text-anchor="middle">0</text>
+<rect x="538" y="581" width="84" height="53" fill="#e7f0f7" stroke="#39769e" stroke-width="1.4"/>
+<text x="580.0" y="615" font-size="23" text-anchor="middle">0</text>
+<rect x="625" y="581" width="84" height="53" fill="#e7f0f7" stroke="#39769e" stroke-width="1.4"/>
+<text x="667.0" y="615" font-size="23" text-anchor="middle">0</text>
+<rect x="712" y="581" width="84" height="53" fill="#e8f2ec" stroke="#41856c" stroke-width="1.4"/>
+<text x="754.0" y="615" font-size="23" text-anchor="middle">1</text>
+<rect x="799" y="581" width="84" height="53" fill="#e8f2ec" stroke="#41856c" stroke-width="1.4"/>
+<text x="841.0" y="615" font-size="23" text-anchor="middle">2</text>
+<rect x="886" y="581" width="84" height="53" fill="#f0ebf7" stroke="#7a67a5" stroke-width="1.4"/>
+<text x="928.0" y="615" font-size="23" text-anchor="middle">-100</text>
+<rect x="973" y="581" width="84" height="53" fill="#f3f5f7" stroke="#a8b5bf" stroke-width="1.4"/>
+<text x="1015.0" y="615" font-size="23" text-anchor="middle">-100</text>
+<rect x="1060" y="581" width="84" height="53" fill="#f3f5f7" stroke="#a8b5bf" stroke-width="1.4"/>
+<text x="1102.0" y="615" font-size="23" text-anchor="middle">-100</text>
+<rect x="712" y="666" width="24" height="18" fill="#e8f2ec" stroke="#41856c" stroke-width="1.8"/>
+<text x="748" y="682" font-size="20" text-anchor="start">Location entity</text>
+<text x="55" y="719" font-size="21" text-anchor="start">Label IDs: O = 0 · B-LOC = 1 · I-LOC = 2    |    −100: ignore in loss</text>
+</g>
+</svg>

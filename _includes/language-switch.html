@@ -1,0 +1,12 @@
+{% include language-url.html %}
+<nav class="language-switch" aria-label="{{ site.data.i18n[site.lang].language }}">
+  {% if site.lang == 'en' %}
+    {% if alternate_url %}<a href="{{ alternate_url | escape }}" lang="zh-CN" hreflang="zh-CN">中文</a>{% else %}<span title="{{ site.data.i18n[site.lang].translation_unavailable }}">中文</span>{% endif %}
+    <span aria-hidden="true">/</span>
+    <span lang="en" aria-current="true">English</span>
+  {% else %}
+    <span lang="zh-CN" aria-current="true">中文</span>
+    <span aria-hidden="true">/</span>
+    {% if alternate_url %}<a href="{{ alternate_url | escape }}" lang="en" hreflang="en">English</a>{% else %}<span title="{{ site.data.i18n[site.lang].translation_unavailable }}">English</span>{% endif %}
+  {% endif %}
+</nav>

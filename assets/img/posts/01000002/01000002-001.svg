@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="790" viewBox="0 0 1180 790" role="img" aria-labelledby="title description">
+<title id="title">Fit on training data; reuse learned preprocessing</title>
+<desc id="description">Only training data enter fit. The learned preprocessing state is reused to transform training, validation and test data. Every cross-validation training fold must fit its own state.</desc>
+<defs>
+<marker id="arrow-neutral" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#647482"/></marker>
+<marker id="arrow-blue" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#39769e"/></marker>
+<marker id="arrow-orange" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#b77b35"/></marker>
+<marker id="arrow-green" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#41856c"/></marker>
+<marker id="arrow-purple" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#7a67a5"/></marker>
+<marker id="arrow-red" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#b75d67"/></marker>
+</defs>
+<rect width="1180" height="790" fill="#ffffff"/>
+<g font-family="Arial, Microsoft YaHei, sans-serif" fill="#263445">
+<text x="45" y="48" font-size="28" text-anchor="start" font-weight="700">a.</text>
+<text x="87" y="48" font-size="26" text-anchor="start" font-weight="500">Learn preprocessing state</text>
+<rect x="70" y="105" width="220" height="76" fill="#e7f0f7" stroke="#39769e" stroke-width="1.8"/>
+<text x="180" y="150" font-size="26" text-anchor="middle" font-weight="600">Training data</text>
+<path d="M307 143L414 143" stroke="#39769e" stroke-width="2.4" fill="none" marker-end="url(#arrow-blue)" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="435" y="105" width="190" height="76" fill="#e7f0f7" stroke="#39769e" stroke-width="1.8"/>
+<text x="530" y="150" font-size="30" text-anchor="middle" font-weight="600">fit</text>
+<path d="M643 143L706 143" stroke="#39769e" stroke-width="2.4" fill="none" marker-end="url(#arrow-blue)" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="726" y="95" width="367" height="96" fill="#f0ebf7" stroke="#7a67a5" stroke-width="1.8"/>
+<text x="909" y="133" font-size="26" text-anchor="middle" font-weight="600">Learned state</text>
+<text x="909" y="167" font-size="19" text-anchor="middle">Imputation · scaling · vocabulary</text>
+<text x="532" y="223" font-size="21" text-anchor="middle">Training data only</text>
+<path d="M909 195V265H622V330" stroke="#7a67a5" stroke-width="2.4" fill="none" stroke-dasharray="7 5" marker-end="url(#arrow-purple)" stroke-linecap="round" stroke-linejoin="round" id="state-to-transform"/>
+<text x="45" y="300" font-size="28" text-anchor="start" font-weight="700">b.</text>
+<text x="87" y="300" font-size="26" text-anchor="start" font-weight="500">Reuse the fitted state</text>
+<rect x="455" y="336" width="333" height="354" fill="#f8f6fb" stroke="#7a67a5" stroke-width="2.1"/>
+<text x="622" y="376" font-size="29" text-anchor="middle" font-weight="600">transform</text>
+<g id="transform-train">
+<rect x="70" y="413" width="220" height="62" fill="#e7f0f7" stroke="#39769e" stroke-width="1.8"/>
+<text x="180" y="452" font-size="24" text-anchor="middle">Train data</text>
+<path d="M307 444L437 444" stroke="#39769e" stroke-width="2.4" fill="none" marker-end="url(#arrow-blue)" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="622" y="452" font-size="23" text-anchor="middle">Same fitted rules</text>
+<path d="M805 444L885 444" stroke="#39769e" stroke-width="2.4" fill="none" marker-end="url(#arrow-blue)" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="905" y="413" width="222" height="62" fill="#e7f0f7" stroke="#39769e" stroke-width="1.8"/>
+<text x="1016" y="452" font-size="22" text-anchor="middle">Processed train</text>
+</g>
+<g id="transform-validation">
+<rect x="70" y="507" width="220" height="62" fill="#fcf0df" stroke="#b77b35" stroke-width="1.8"/>
+<text x="180" y="546" font-size="24" text-anchor="middle">Validation data</text>
+<path d="M307 538L437 538" stroke="#b77b35" stroke-width="2.4" fill="none" marker-end="url(#arrow-orange)" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="622" y="546" font-size="23" text-anchor="middle">Same fitted rules</text>
+<path d="M805 538L885 538" stroke="#b77b35" stroke-width="2.4" fill="none" marker-end="url(#arrow-orange)" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="905" y="507" width="222" height="62" fill="#fcf0df" stroke="#b77b35" stroke-width="1.8"/>
+<text x="1016" y="546" font-size="22" text-anchor="middle">Processed validation</text>
+</g>
+<g id="transform-test">
+<rect x="70" y="601" width="220" height="62" fill="#e8f2ec" stroke="#41856c" stroke-width="1.8"/>
+<text x="180" y="640" font-size="24" text-anchor="middle">Test data</text>
+<path d="M307 632L437 632" stroke="#41856c" stroke-width="2.4" fill="none" marker-end="url(#arrow-green)" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="622" y="640" font-size="23" text-anchor="middle">Same fitted rules</text>
+<path d="M805 632L885 632" stroke="#41856c" stroke-width="2.4" fill="none" marker-end="url(#arrow-green)" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="905" y="601" width="222" height="62" fill="#e8f2ec" stroke="#41856c" stroke-width="1.8"/>
+<text x="1016" y="640" font-size="22" text-anchor="middle">Processed test</text>
+</g>
+<text x="590" y="744" font-size="23" text-anchor="middle">Cross-validation: refit separately inside each training fold</text>
+</g>
+</svg>

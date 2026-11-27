@@ -1,0 +1,527 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   width="960"
+   height="420"
+   viewBox="0 0 960 420"
+   version="1.1"
+   id="ml-dl-relationship"
+   sodipodi:docname="machine_learning_deep_learning.svg"
+   inkscape:version="1.4.4 (dcaf3e7, 2026-05-05)"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg"
+   xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+   xmlns:cc="http://creativecommons.org/ns#"
+   xmlns:dc="http://purl.org/dc/elements/1.1/">
+  <defs
+     id="defs1" />
+  <sodipodi:namedview
+     id="namedview1"
+     pagecolor="#ffffff"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1"
+     inkscape:zoom="2.1780362"
+     inkscape:cx="345.95385"
+     inkscape:cy="255.04627"
+     inkscape:window-width="3840"
+     inkscape:window-height="2054"
+     inkscape:window-x="-11"
+     inkscape:window-y="-11"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="page-background" />
+  <title
+     id="title1">Machine learning and deep learning</title>
+  <desc
+     id="desc1">Deep learning is shown as a subset of machine learning. Model families include tree models, linear models, and neural networks. Neural networks may be shallow or deep.</desc>
+  <g
+     id="page-background">
+    <rect
+       id="white-page"
+       x="0"
+       y="0"
+       width="960"
+       height="420"
+       fill="#ffffff"
+       stroke="none"
+       stroke-width="1" />
+  </g>
+  <g
+     id="nested-relationship"
+     transform="translate(-4,-28)">
+    <ellipse
+       id="machine-learning-boundary"
+       fill="#ffffff"
+       stroke="#283238"
+       stroke-width="1.8"
+       cx="280"
+       cy="230"
+       rx="230"
+       ry="172" />
+    <text
+       id="machine-learning-label"
+       x="280"
+       y="147"
+       fill="#283238"
+       font-family="Arial, sans-serif"
+       font-size="28px"
+       font-weight="600"
+       text-anchor="middle">Machine learning</text>
+    <ellipse
+       id="deep-learning-boundary"
+       fill="#edf2f4"
+       stroke="#557887"
+       stroke-width="1.8"
+       cx="325"
+       cy="280"
+       rx="142"
+       ry="88" />
+    <text
+       id="deep-learning-label"
+       x="325"
+       y="289"
+       fill="#283238"
+       font-family="Arial, sans-serif"
+       font-size="26px"
+       font-weight="600"
+       text-anchor="middle">Deep learning</text>
+  </g>
+  <g
+     id="model-families"
+     transform="translate(-49,-173)">
+    <g
+       id="tree-model"
+       transform="translate(-96)">
+      <path
+         id="tree-branches"
+         d="m 794,217 v 13 h -43 v 20 m 43,-20 h 43 v 20 m -86,12 v 12 h -22 v 13 m 22,-13 h 22 v 13 m 64,-25 v 12 h -22 v 13 m 22,-13 h 22 v 13"
+         fill="none"
+         stroke="#283238"
+         stroke-width="1.6"
+         stroke-linecap="round"
+         stroke-linejoin="round" />
+      <rect
+         id="tree-node-root"
+         x="788"
+         y="205"
+         width="12"
+         height="12"
+         fill="#ffffff"
+         stroke="#283238"
+         stroke-width="1.6" />
+      <rect
+         id="tree-node-left"
+         x="745"
+         y="250"
+         width="12"
+         height="12"
+         fill="#ffffff"
+         stroke="#283238"
+         stroke-width="1.6" />
+      <rect
+         id="tree-node-right"
+         x="831"
+         y="250"
+         width="12"
+         height="12"
+         fill="#ffffff"
+         stroke="#283238"
+         stroke-width="1.6" />
+      <rect
+         id="tree-leaf-0"
+         x="721"
+         y="287"
+         width="16"
+         height="10"
+         fill="#edf2f4"
+         stroke="#283238"
+         stroke-width="1.5" />
+      <rect
+         id="tree-leaf-1"
+         x="765"
+         y="287"
+         width="16"
+         height="10"
+         fill="#edf2f4"
+         stroke="#283238"
+         stroke-width="1.5" />
+      <rect
+         id="tree-leaf-2"
+         x="807"
+         y="287"
+         width="16"
+         height="10"
+         fill="#edf2f4"
+         stroke="#283238"
+         stroke-width="1.5" />
+      <rect
+         id="tree-leaf-3"
+         x="851"
+         y="287"
+         width="16"
+         height="10"
+         fill="#edf2f4"
+         stroke="#283238"
+         stroke-width="1.5" />
+      <text
+         id="tree-label"
+         x="902"
+         y="251"
+         fill="#283238"
+         font-family="Arial, sans-serif"
+         font-size="22px"
+         font-weight="400"
+         text-anchor="start">Tree models</text>
+    </g>
+    <g
+       id="linear-model"
+       transform="translate(-96)">
+      <path
+         id="linear-axes"
+         d="m 717,346 v 65 h 149"
+         fill="none"
+         stroke="#67747b"
+         stroke-width="1.4"
+         stroke-linecap="round"
+         stroke-linejoin="round" />
+      <path
+         id="linear-fit"
+         d="M 729,402 853,347"
+         fill="none"
+         stroke="#557887"
+         stroke-width="2"
+         stroke-linecap="round"
+         stroke-linejoin="round" />
+      <circle
+         id="linear-observation-0"
+         cx="732"
+         cy="398"
+         r="3.0999999"
+         fill="#283238"
+         stroke="#283238"
+         stroke-width="0.8" />
+      <circle
+         id="linear-observation-1"
+         cx="751"
+         cy="399"
+         r="3.0999999"
+         fill="#283238"
+         stroke="#283238"
+         stroke-width="0.8" />
+      <circle
+         id="linear-observation-2"
+         cx="770"
+         cy="378"
+         r="3.0999999"
+         fill="#283238"
+         stroke="#283238"
+         stroke-width="0.8" />
+      <circle
+         id="linear-observation-3"
+         cx="787"
+         cy="384"
+         r="3.0999999"
+         fill="#283238"
+         stroke="#283238"
+         stroke-width="0.8" />
+      <circle
+         id="linear-observation-4"
+         cx="804"
+         cy="363"
+         r="3.0999999"
+         fill="#283238"
+         stroke="#283238"
+         stroke-width="0.8" />
+      <circle
+         id="linear-observation-5"
+         cx="824"
+         cy="366"
+         r="3.0999999"
+         fill="#283238"
+         stroke="#283238"
+         stroke-width="0.8" />
+      <circle
+         id="linear-observation-6"
+         cx="847"
+         cy="345"
+         r="3.0999999"
+         fill="#283238"
+         stroke="#283238"
+         stroke-width="0.8" />
+      <text
+         id="linear-label"
+         x="902"
+         y="381"
+         fill="#283238"
+         font-family="Arial, sans-serif"
+         font-size="22px"
+         font-weight="400"
+         text-anchor="start">Linear models</text>
+    </g>
+    <g
+       id="neural-network-model">
+      <g
+         id="shallow-network-edges"
+         transform="translate(-96)">
+        <path
+           id="shallow-network-edge-0-0-0"
+           d="m 728,488 63,-15"
+           fill="none"
+           stroke="#bdc7cc"
+           stroke-width="1.2"
+           stroke-linecap="round"
+           stroke-linejoin="round" />
+        <path
+           id="shallow-network-edge-0-0-1"
+           d="m 728,488 63,17"
+           fill="none"
+           stroke="#bdc7cc"
+           stroke-width="1.2"
+           stroke-linecap="round"
+           stroke-linejoin="round" />
+        <path
+           id="shallow-network-edge-0-0-2"
+           d="m 728,488 63,49"
+           fill="none"
+           stroke="#bdc7cc"
+           stroke-width="1.2"
+           stroke-linecap="round"
+           stroke-linejoin="round" />
+        <path
+           id="shallow-network-edge-0-0-3"
+           d="m 728,488 63,81"
+           fill="none"
+           stroke="#bdc7cc"
+           stroke-width="1.2"
+           stroke-linecap="round"
+           stroke-linejoin="round" />
+        <path
+           id="shallow-network-edge-0-1-0"
+           d="m 728,522 63,-49"
+           fill="none"
+           stroke="#bdc7cc"
+           stroke-width="1.2"
+           stroke-linecap="round"
+           stroke-linejoin="round" />
+        <path
+           id="shallow-network-edge-0-1-1"
+           d="m 728,522 63,-17"
+           fill="none"
+           stroke="#bdc7cc"
+           stroke-width="1.2"
+           stroke-linecap="round"
+           stroke-linejoin="round" />
+        <path
+           id="shallow-network-edge-0-1-2"
+           d="m 728,522 63,15"
+           fill="none"
+           stroke="#bdc7cc"
+           stroke-width="1.2"
+           stroke-linecap="round"
+           stroke-linejoin="round" />
+        <path
+           id="shallow-network-edge-0-1-3"
+           d="m 728,522 63,47"
+           fill="none"
+           stroke="#bdc7cc"
+           stroke-width="1.2"
+           stroke-linecap="round"
+           stroke-linejoin="round" />
+        <path
+           id="shallow-network-edge-0-2-0"
+           d="m 728,556 63,-83"
+           fill="none"
+           stroke="#bdc7cc"
+           stroke-width="1.2"
+           stroke-linecap="round"
+           stroke-linejoin="round" />
+        <path
+           id="shallow-network-edge-0-2-1"
+           d="m 728,556 63,-51"
+           fill="none"
+           stroke="#bdc7cc"
+           stroke-width="1.2"
+           stroke-linecap="round"
+           stroke-linejoin="round" />
+        <path
+           id="shallow-network-edge-0-2-2"
+           d="m 728,556 63,-19"
+           fill="none"
+           stroke="#bdc7cc"
+           stroke-width="1.2"
+           stroke-linecap="round"
+           stroke-linejoin="round" />
+        <path
+           id="shallow-network-edge-0-2-3"
+           d="m 728,556 63,13"
+           fill="none"
+           stroke="#bdc7cc"
+           stroke-width="1.2"
+           stroke-linecap="round"
+           stroke-linejoin="round" />
+        <path
+           id="shallow-network-edge-1-0-0"
+           d="m 791,473 63,32"
+           fill="none"
+           stroke="#bdc7cc"
+           stroke-width="1.2"
+           stroke-linecap="round"
+           stroke-linejoin="round" />
+        <path
+           id="shallow-network-edge-1-0-1"
+           d="m 791,473 63,66"
+           fill="none"
+           stroke="#bdc7cc"
+           stroke-width="1.2"
+           stroke-linecap="round"
+           stroke-linejoin="round" />
+        <path
+           id="shallow-network-edge-1-1-0"
+           d="m 791,505 h 63"
+           fill="none"
+           stroke="#bdc7cc"
+           stroke-width="1.2"
+           stroke-linecap="round"
+           stroke-linejoin="round" />
+        <path
+           id="shallow-network-edge-1-1-1"
+           d="m 791,505 63,34"
+           fill="none"
+           stroke="#bdc7cc"
+           stroke-width="1.2"
+           stroke-linecap="round"
+           stroke-linejoin="round" />
+        <path
+           id="shallow-network-edge-1-2-0"
+           d="m 791,537 63,-32"
+           fill="none"
+           stroke="#bdc7cc"
+           stroke-width="1.2"
+           stroke-linecap="round"
+           stroke-linejoin="round" />
+        <path
+           id="shallow-network-edge-1-2-1"
+           d="m 791,537 63,2"
+           fill="none"
+           stroke="#bdc7cc"
+           stroke-width="1.2"
+           stroke-linecap="round"
+           stroke-linejoin="round" />
+        <path
+           id="shallow-network-edge-1-3-0"
+           d="m 791,569 63,-64"
+           fill="none"
+           stroke="#bdc7cc"
+           stroke-width="1.2"
+           stroke-linecap="round"
+           stroke-linejoin="round" />
+        <path
+           id="shallow-network-edge-1-3-1"
+           d="m 791,569 63,-30"
+           fill="none"
+           stroke="#bdc7cc"
+           stroke-width="1.2"
+           stroke-linecap="round"
+           stroke-linejoin="round" />
+      </g>
+      <g
+         id="shallow-network-nodes"
+         transform="translate(-96)">
+        <circle
+           id="shallow-network-node-0-0"
+           cx="728"
+           cy="488"
+           r="5.8000002"
+           fill="#ffffff"
+           stroke="#283238"
+           stroke-width="1.7" />
+        <circle
+           id="shallow-network-node-0-1"
+           cx="728"
+           cy="522"
+           r="5.8000002"
+           fill="#ffffff"
+           stroke="#283238"
+           stroke-width="1.7" />
+        <circle
+           id="shallow-network-node-0-2"
+           cx="728"
+           cy="556"
+           r="5.8000002"
+           fill="#ffffff"
+           stroke="#283238"
+           stroke-width="1.7" />
+        <circle
+           id="shallow-network-node-1-0"
+           cx="791"
+           cy="473"
+           r="5.8000002"
+           fill="#ffffff"
+           stroke="#283238"
+           stroke-width="1.7" />
+        <circle
+           id="shallow-network-node-1-1"
+           cx="791"
+           cy="505"
+           r="5.8000002"
+           fill="#ffffff"
+           stroke="#283238"
+           stroke-width="1.7" />
+        <circle
+           id="shallow-network-node-1-2"
+           cx="791"
+           cy="537"
+           r="5.8000002"
+           fill="#ffffff"
+           stroke="#283238"
+           stroke-width="1.7" />
+        <circle
+           id="shallow-network-node-1-3"
+           cx="791"
+           cy="569"
+           r="5.8000002"
+           fill="#ffffff"
+           stroke="#283238"
+           stroke-width="1.7" />
+        <circle
+           id="shallow-network-node-2-0"
+           cx="854"
+           cy="505"
+           r="5.8000002"
+           fill="#ffffff"
+           stroke="#283238"
+           stroke-width="1.7" />
+        <circle
+           id="shallow-network-node-2-1"
+           cx="854"
+           cy="539"
+           r="5.8000002"
+           fill="#ffffff"
+           stroke="#283238"
+           stroke-width="1.7" />
+      </g>
+      <text
+         id="neural-label"
+         x="802"
+         y="531"
+         fill="#283238"
+         font-family="Arial, sans-serif"
+         font-size="22px"
+         font-weight="400"
+         text-anchor="start">Neural networks</text>
+    </g>
+  </g>
+  <metadata
+     id="metadata1">
+    <rdf:RDF>
+      <cc:Work
+         rdf:about="">
+        <dc:title>Machine learning and deep learning</dc:title>
+      </cc:Work>
+    </rdf:RDF>
+  </metadata>
+</svg>

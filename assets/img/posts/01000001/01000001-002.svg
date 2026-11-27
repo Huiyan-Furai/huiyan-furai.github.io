@@ -1,0 +1,464 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   width="1440"
+   height="480"
+   viewBox="0 0 1440 480"
+   role="img"
+   aria-labelledby="figure-title figure-description"
+   version="1.1"
+   id="svg25"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <title
+     id="figure-title">Inference and training</title>
+  <desc
+     id="figure-description">Two parallel processes. Inference maps a cat image through a classifier with fixed weights to the predicted class Cat. Training uses labeled cat and dog images and a learning algorithm to produce a trained model. Neural networks are used as an illustrative model family.</desc>
+  <defs
+     id="defs19">
+    <marker
+       id="flow-arrow"
+       markerWidth="9"
+       markerHeight="9"
+       refX="8"
+       refY="4.5"
+       orient="auto"
+       markerUnits="userSpaceOnUse">
+      <path
+         d="M0 0L9 4.5L0 9Z"
+         fill="#465463"
+         id="path1" />
+    </marker>
+    <marker
+       id="update-arrow"
+       markerWidth="10"
+       markerHeight="10"
+       refX="8.5"
+       refY="5"
+       orient="auto"
+       markerUnits="userSpaceOnUse">
+      <path
+         d="M0 0L10 5L0 10Z"
+         fill="#7362a6"
+         id="path2" />
+    </marker>
+    <g
+       id="cat-portrait"
+       stroke="#344253"
+       stroke-width="2.4"
+       stroke-linecap="round"
+       stroke-linejoin="round">
+      <path
+         d="M-34 2L-33-34L-12-21Q0-25 12-21L33-34L34 2Q36 31 0 34Q-36 31-34 2Z"
+         fill="#edcf9d"
+         id="path3" />
+      <path
+         d="M-26-21L-23-7L-14-16M26-21L23-7L14-16"
+         fill="none"
+         stroke="#bd9360"
+         id="path4" />
+      <ellipse
+         cx="-12"
+         cy="2"
+         rx="2.2"
+         ry="3.7"
+         fill="#344253"
+         stroke="none"
+         id="ellipse4" />
+      <ellipse
+         cx="12"
+         cy="2"
+         rx="2.2"
+         ry="3.7"
+         fill="#344253"
+         stroke="none"
+         id="ellipse5" />
+      <path
+         d="M-4 12L0 16L4 12ZM0 16V20M0 20Q-5 24-9 20M0 20Q5 24 9 20"
+         fill="none"
+         id="path5" />
+      <path
+         d="M-24 12L-40 9M-24 18L-41 19M24 12L40 9M24 18L41 19"
+         fill="none"
+         stroke-width="1.7"
+         id="path6" />
+    </g>
+    <g
+       id="dog-portrait"
+       stroke="#344253"
+       stroke-width="2.4"
+       stroke-linecap="round"
+       stroke-linejoin="round">
+      <path
+         d="M-25-20Q0-38 25-20L29 10Q27 33 0 35Q-27 33-29 10Z"
+         fill="#d7b697"
+         id="path7" />
+      <path
+         d="M-24-22Q-47-24-43 5Q-42 24-28 15L-19-10M24-22Q47-24 43 5Q42 24 28 15L19-10"
+         fill="#ad846a"
+         id="path8" />
+      <ellipse
+         cx="-11"
+         cy="1"
+         rx="2.2"
+         ry="3.7"
+         fill="#344253"
+         stroke="none"
+         id="ellipse8" />
+      <ellipse
+         cx="11"
+         cy="1"
+         rx="2.2"
+         ry="3.7"
+         fill="#344253"
+         stroke="none"
+         id="ellipse9" />
+      <ellipse
+         cx="0"
+         cy="16"
+         rx="16"
+         ry="11"
+         fill="#f2e3cd"
+         stroke="none"
+         id="ellipse10" />
+      <path
+         d="M-5 12Q0 9 5 12L0 17ZM0 17V21M0 21Q-5 25-9 21M0 21Q5 25 9 21"
+         fill="none"
+         id="path10" />
+    </g>
+    <g
+       id="model-network"
+       stroke-linecap="round"
+       stroke-linejoin="round">
+      <g
+         stroke="#a0b7cb"
+         stroke-width="2.2"
+         fill="none"
+         id="g11">
+        <path
+           d="M-50-52L0-72M-50-52L0-24M-50-52L0 24M-50-52L0 72           M-50 0L0-72M-50 0L0-24M-50 0L0 24M-50 0L0 72           M-50 52L0-72M-50 52L0-24M-50 52L0 24M-50 52L0 72           M0-72L50-30M0-72L50 30M0-24L50-30M0-24L50 30           M0 24L50-30M0 24L50 30M0 72L50-30M0 72L50 30"
+           id="path11" />
+      </g>
+      <g
+         fill="#e3edf5"
+         stroke="#4e7293"
+         stroke-width="2.5"
+         id="g17">
+        <circle
+           cx="-50"
+           cy="-52"
+           r="11"
+           id="circle11" />
+        <circle
+           cx="-50"
+           cy="0"
+           r="11"
+           id="circle12" />
+        <circle
+           cx="-50"
+           cy="52"
+           r="11"
+           id="circle13" />
+        <circle
+           cx="0"
+           cy="-72"
+           r="11"
+           id="circle14" />
+        <circle
+           cx="0"
+           cy="-24"
+           r="11"
+           id="circle15" />
+        <circle
+           cx="0"
+           cy="24"
+           r="11"
+           id="circle16" />
+        <circle
+           cx="0"
+           cy="72"
+           r="11"
+           id="circle17" />
+      </g>
+      <g
+         fill="#688aa8"
+         stroke="#4e7293"
+         stroke-width="2.5"
+         id="g19">
+        <circle
+           cx="50"
+           cy="-30"
+           r="11"
+           id="circle18" />
+        <circle
+           cx="50"
+           cy="30"
+           r="11"
+           id="circle19" />
+      </g>
+    </g>
+  </defs>
+  <rect
+     id="background"
+     x="0"
+     y="0"
+     width="1440"
+     height="480"
+     fill="#ffffff" />
+  <g
+     id="figure-text-style"
+     fill="#263445"
+     font-family="Arial, Helvetica, sans-serif">
+    <g
+       id="inference-process">
+      <text
+         id="inference-panel-label"
+         x="60"
+         y="66"
+         font-size="29"
+         font-weight="700">a.</text>
+      <text
+         id="inference-heading"
+         x="103"
+         y="66"
+         font-size="27"
+         font-weight="500">Inference</text>
+      <g
+         id="input-image"
+         transform="translate(124 230)">
+        <path
+           d="M-67-82H51L67-66V82H-67Z"
+           fill="#f0f5f8"
+           stroke="#8d9eaa"
+           stroke-width="2"
+           id="path19" />
+        <path
+           d="M51-82V-66H67"
+           fill="none"
+           stroke="#8d9eaa"
+           stroke-width="2"
+           id="path20" />
+        <use
+           href="#cat-portrait"
+           transform="translate(0 2) scale(1.17)"
+           id="use20" />
+      </g>
+      <path
+         id="image-to-classifier"
+         d="M208 230H254"
+         fill="none"
+         stroke="#465463"
+         stroke-width="2.6"
+         marker-end="url(#flow-arrow)" />
+      <g
+         id="inference-classifier"
+         transform="translate(338 230)">
+        <use
+           href="#model-network"
+           id="use21" />
+      </g>
+      <path
+         id="classifier-to-label"
+         d="M422 230H469"
+         fill="none"
+         stroke="#465463"
+         stroke-width="2.6"
+         marker-end="url(#flow-arrow)" />
+      <g
+         id="predicted-class"
+         transform="translate(557 230)">
+        <path
+           d="M-61-39H39L67 0L39 39H-61Z"
+           fill="#e9f1e9"
+           stroke="#6c8b76"
+           stroke-width="2.5"
+           id="path21" />
+        <circle
+           cx="43"
+           cy="0"
+           r="4"
+           fill="#ffffff"
+           stroke="#6c8b76"
+           stroke-width="2"
+           id="circle21" />
+        <text
+           id="prediction-text"
+           x="-8"
+           y="11"
+           text-anchor="middle"
+           font-size="32"
+           font-weight="600">Cat</text>
+      </g>
+      <g
+         id="inference-labels"
+         text-anchor="middle"
+         font-size="24">
+        <text
+           id="image-label"
+           x="124"
+           y="372">Image</text>
+        <text
+           id="classifier-label"
+           x="338"
+           y="372">Classifier</text>
+        <text
+           id="class-label"
+           x="557"
+           y="372">Class label</text>
+        <text
+           id="fixed-weights-label"
+           x="338"
+           y="409"
+           font-size="19">Fixed weights</text>
+      </g>
+    </g>
+    <g
+       id="training-process">
+      <text
+         id="training-panel-label"
+         x="766"
+         y="66"
+         font-size="29"
+         font-weight="700">b.</text>
+      <text
+         id="training-heading"
+         x="809"
+         y="66"
+         font-size="27"
+         font-weight="500">Training</text>
+      <g
+         id="labeled-training-data"
+         transform="translate(838 230)">
+        <g
+           id="cat-example"
+           transform="translate(-18,-60)">
+          <rect
+             x="-59"
+             y="-57"
+             width="118"
+             height="112"
+             rx="3"
+             fill="#f0f5f8"
+             stroke="#8d9eaa"
+             stroke-width="2"
+             id="rect21" />
+          <use
+             href="#cat-portrait"
+             transform="matrix(0.72,0,0,0.72,0,-11)"
+             id="use22" />
+          <text
+             id="cat-ground-truth"
+             x="0"
+             y="42"
+             font-size="20px"
+             text-anchor="middle">Cat</text>
+        </g>
+        <g
+           id="dog-example"
+           transform="translate(26,55)">
+          <rect
+             x="-59"
+             y="-57"
+             width="118"
+             height="112"
+             rx="3"
+             fill="#f0f5f8"
+             stroke="#8d9eaa"
+             stroke-width="2"
+             id="rect22" />
+          <use
+             href="#dog-portrait"
+             transform="matrix(0.72,0,0,0.72,0,-11)"
+             id="use23" />
+          <text
+             id="dog-ground-truth"
+             x="0"
+             y="42"
+             font-size="20px"
+             text-anchor="middle">Dog</text>
+        </g>
+      </g>
+      <path
+         id="data-to-learning"
+         d="M936 230H977"
+         fill="none"
+         stroke="#465463"
+         stroke-width="2.6"
+         marker-end="url(#flow-arrow)" />
+      <g
+         id="learning-algorithm"
+         transform="translate(1060 230)">
+        <path
+           d="M-61-36A71 71 0 0 1 62-34"
+           fill="none"
+           stroke="#7362a6"
+           stroke-width="3.8"
+           marker-end="url(#update-arrow)"
+           id="path23" />
+        <path
+           d="M61 36A71 71 0 0 1-62 34"
+           fill="none"
+           stroke="#7362a6"
+           stroke-width="3.8"
+           marker-end="url(#update-arrow)"
+           id="path24" />
+        <path
+           d="M-11-46H11L15-34L23-30L36-33L47-14L38-4V5L47 15L36 34L23 31L15 35L11 47H-11L-15 35L-23 31L-36 34L-47 15L-38 5V-4L-47-14L-36-33L-23-30L-15-34Z"
+           fill="#eee9f5"
+           stroke="#7362a6"
+           stroke-width="2.5"
+           stroke-linejoin="round"
+           id="path25" />
+        <circle
+           cx="0"
+           cy="0"
+           r="24"
+           fill="#ffffff"
+           stroke="#7362a6"
+           stroke-width="2"
+           id="circle25" />
+        <text
+           id="parameter-symbol"
+           x="0"
+           y="12"
+           text-anchor="middle"
+           font-size="36">θ</text>
+      </g>
+      <path
+         id="learning-to-model"
+         d="M1146 230H1194"
+         fill="none"
+         stroke="#465463"
+         stroke-width="2.6"
+         marker-end="url(#flow-arrow)" />
+      <g
+         id="trained-model"
+         transform="translate(1278 230)">
+        <use
+           href="#model-network"
+           id="use25" />
+      </g>
+      <g
+         id="training-labels"
+         text-anchor="middle"
+         font-size="24">
+        <text
+           id="training-data-label"
+           x="838"
+           y="372">Labeled data</text>
+        <text
+           id="learning-label"
+           x="1060"
+           y="372">Learning algorithm</text>
+        <text
+           id="trained-model-label"
+           x="1278"
+           y="372">Trained model</text>
+        <text
+           id="updates-weights-label"
+           x="1060"
+           y="409"
+           font-size="19">Updates weights</text>
+      </g>
+    </g>
+  </g>
+</svg>

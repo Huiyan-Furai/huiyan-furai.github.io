@@ -1,0 +1,8 @@
+# 副账号：显示在主头像/名称/简介下方、导航菜单上方。
+# avatar 支持本地路径或完整图片网址；留空/加载失败时显示名称首字。
+# url 留空时不跳转，也可以填写完整 HTTPS 网址或 /about/ 等站内路径。
+- name: Furai
+  avatar: "/assets/img/avatars/furai.jpg"
+  bio: QQ账号，马迷。
+  bio_en: QQ Acount, a brony who likes Pinkie Pie.
+  url: ""

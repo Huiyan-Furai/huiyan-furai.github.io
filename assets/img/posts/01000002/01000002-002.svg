@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="920" viewBox="0 0 1180 920" role="img" aria-labelledby="title description">
+<title id="title">Synchronized image and annotation transforms</title>
+<desc id="description">An original synthetic car scene and segmentation mask are horizontally flipped together. For continuous edge coordinates, W=200 and H=140, the bounding box (25,45,105,115) becomes (95,45,175,115). Mask class IDs 0 and 1 are preserved.</desc>
+<defs>
+<marker id="arrow-neutral" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#647482"/></marker>
+<marker id="arrow-blue" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#39769e"/></marker>
+<marker id="arrow-orange" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#b77b35"/></marker>
+<marker id="arrow-green" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#41856c"/></marker>
+<marker id="arrow-purple" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#7a67a5"/></marker>
+<marker id="arrow-red" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#b75d67"/></marker>
+</defs>
+<rect width="1180" height="920" fill="#ffffff"/>
+<g font-family="Arial, Microsoft YaHei, sans-serif" fill="#263445">
+<text x="45" y="48" font-size="28" text-anchor="start" font-weight="700">a.</text>
+<text x="87" y="48" font-size="26" text-anchor="start" font-weight="500">Original</text>
+<text x="660" y="48" font-size="28" text-anchor="start" font-weight="700">b.</text>
+<text x="702" y="48" font-size="26" text-anchor="start" font-weight="500">Horizontal flip</text>
+<g transform="translate(55 106) scale(2.15)">
+<rect x="0" y="0" width="200" height="140" fill="#eef3f7" stroke="#8b9caa" stroke-width="0.8"/>
+<rect x="0" y="118" width="200" height="22" fill="#dce3e7" stroke="none" stroke-width="0"/>
+<path d="M0 126H200" stroke="#ffffff" stroke-width="1.5" fill="none" stroke-dasharray="9 8" stroke-linecap="round" stroke-linejoin="round"/>
+<g >
+<path d="M25 80H38L47 45H82L99 80H105V104H25Z" stroke="#39769e" stroke-width="1.5" fill="#39769e" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="42" cy="105" r="10" fill="#263445"/>
+<circle cx="94" cy="105" r="10" fill="#263445"/>
+<path d="M45 78L52 52H61V78ZM66 52H79L92 78H66Z" stroke="#d4e7f5" stroke-width="1" fill="#d4e7f5" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="42" cy="105" r="4" fill="#dae3eb"/>
+<circle cx="94" cy="105" r="4" fill="#dae3eb"/>
+<path d="M28 88H35M97 88H102" stroke="#f3d19b" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<rect x="25" y="45" width="80" height="70" fill="none" stroke="#b77b35" stroke-width="1.4" dash="4 2"/>
+</g>
+<g transform="translate(670 106) scale(2.15)">
+<rect x="0" y="0" width="200" height="140" fill="#eef3f7" stroke="#8b9caa" stroke-width="0.8"/>
+<rect x="0" y="118" width="200" height="22" fill="#dce3e7" stroke="none" stroke-width="0"/>
+<path d="M0 126H200" stroke="#ffffff" stroke-width="1.5" fill="none" stroke-dasharray="9 8" stroke-linecap="round" stroke-linejoin="round"/>
+<g transform="translate(200 0) scale(-1 1)">
+<path d="M25 80H38L47 45H82L99 80H105V104H25Z" stroke="#39769e" stroke-width="1.5" fill="#39769e" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="42" cy="105" r="10" fill="#263445"/>
+<circle cx="94" cy="105" r="10" fill="#263445"/>
+<path d="M45 78L52 52H61V78ZM66 52H79L92 78H66Z" stroke="#d4e7f5" stroke-width="1" fill="#d4e7f5" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="42" cy="105" r="4" fill="#dae3eb"/>
+<circle cx="94" cy="105" r="4" fill="#dae3eb"/>
+<path d="M28 88H35M97 88H102" stroke="#f3d19b" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<rect x="95" y="45" width="80" height="70" fill="none" stroke="#b77b35" stroke-width="1.4" dash="4 2"/>
+</g>
+<path d="M509 256L644 256" stroke="#647482" stroke-width="2.4" fill="none" marker-end="url(#arrow-neutral)" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="574" y="229" font-size="23" text-anchor="middle">Flip</text>
+<text x="270" y="78" font-size="21" text-anchor="middle">Image + bounding box</text>
+<text x="885" y="78" font-size="21" text-anchor="middle">Image + bounding box</text>
+<text x="270" y="452" font-size="21" text-anchor="middle">Box: (25, 45, 105, 115)</text>
+<text x="885" y="452" font-size="21" text-anchor="middle">Box: (95, 45, 175, 115)</text>
+<text x="270" y="498" font-size="23" text-anchor="middle">Segmentation mask</text>
+<text x="885" y="498" font-size="23" text-anchor="middle">Segmentation mask</text>
+<g transform="translate(55 522) scale(2.15)">
+<rect x="0" y="0" width="200" height="140" fill="#f3f5f7" stroke="#8b9caa" stroke-width="0.8"/>
+<g >
+<path d="M25 80H38L47 45H82L99 80H105V104H25Z" stroke="none" stroke-width="1.5" fill="#7e9a86" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="42" cy="105" r="10" fill="#7e9a86"/>
+<circle cx="94" cy="105" r="10" fill="#7e9a86"/>
+</g>
+<text x="178" y="35" font-size="14" text-anchor="middle">0</text>
+<text x="65" y="93" font-size="16" text-anchor="middle" font-weight="600">1</text>
+</g>
+<g transform="translate(670 522) scale(2.15)">
+<rect x="0" y="0" width="200" height="140" fill="#f3f5f7" stroke="#8b9caa" stroke-width="0.8"/>
+<g transform="translate(200 0) scale(-1 1)">
+<path d="M25 80H38L47 45H82L99 80H105V104H25Z" stroke="none" stroke-width="1.5" fill="#7e9a86" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="42" cy="105" r="10" fill="#7e9a86"/>
+<circle cx="94" cy="105" r="10" fill="#7e9a86"/>
+</g>
+<text x="22" y="35" font-size="14" text-anchor="middle">0</text>
+<text x="135" y="93" font-size="16" text-anchor="middle" font-weight="600">1</text>
+</g>
+<path d="M509 672L644 672" stroke="#647482" stroke-width="2.4" fill="none" marker-end="url(#arrow-neutral)" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="574" y="645" font-size="21" text-anchor="middle">Same flip</text>
+<text x="590" y="857" font-size="25" text-anchor="middle">x′min = W − xmax   ·   x′max = W − xmin   ·   y′ = y</text>
+<text x="590" y="895" font-size="21" text-anchor="middle">W = 200 · H = 140 · mask IDs remain 0 / 1</text>
+</g>
+</svg>

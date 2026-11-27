@@ -1,0 +1,219 @@
+---
+---
+
+@use 'abstracts/variables' with (
+  $theme: '{{ site.theme_mode }}'
+);
+
+/* prettier-ignore */
+@use 'main
+{%- if jekyll.environment == 'production' -%}
+  .bundle
+{%- endif -%}
+';
+
+/* append your custom style below */
+
+/* Local sidebar extension: reuse Chirpy's profile typography and colors. */
+#sidebar {
+  .profile-wrapper {
+    flex-shrink: 0;
+  }
+
+  .site-subtitle {
+    height: auto;
+    min-height: 3rem;
+    overflow-wrap: anywhere;
+  }
+
+  .language-switch {
+    display: flex;
+    gap: 0.5rem;
+    margin-top: 0.75rem;
+    font-size: 0.85rem;
+    color: var(--site-subtitle-color);
+
+    a {
+      color: inherit;
+
+      &:hover {
+        color: var(--sidebar-active-color);
+      }
+    }
+
+    [aria-current] {
+      color: var(--site-title-color);
+      font-weight: 600;
+    }
+  }
+
+  .sidebar-accounts {
+    margin-top: 1rem;
+  }
+
+  .sidebar-accounts__list {
+    display: grid;
+    gap: 1.1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .sidebar-accounts__item {
+    min-width: 0;
+  }
+
+  /* No separate card surface: the secondary profile belongs to the sidebar. */
+  .sidebar-account {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    color: var(--site-title-color);
+    text-decoration: none;
+  }
+
+  a.sidebar-account {
+    border-radius: 0.25rem;
+
+    &:hover .sidebar-account__name {
+      color: var(--sidebar-active-color);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--link-color);
+      outline-offset: 5px;
+    }
+  }
+
+  .sidebar-account__avatar {
+    position: relative;
+    display: grid;
+    place-items: center;
+    flex: 0 0 2.5rem;
+    width: 2.5rem;
+    height: 2.5rem;
+    overflow: hidden;
+    border-radius: 50%;
+    box-shadow: var(--avatar-border-color) 0 0 0 2px;
+    background: var(--sidebar-hover-bg);
+    color: var(--site-title-color);
+
+    img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+
+  .sidebar-account__initial {
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+
+  .sidebar-account__details {
+    display: block;
+    min-width: 0;
+    flex: 1;
+  }
+
+  .sidebar-account__name {
+    display: block;
+    color: var(--site-title-color);
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 900;
+    letter-spacing: 0.25px;
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+  }
+
+  .sidebar-account__bio {
+    display: block;
+    margin-top: 0.25rem;
+    color: var(--site-subtitle-color);
+    font-size: 0.8rem;
+    font-style: italic;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+  }
+
+  /* Keep navigation and bottom controls reachable when profiles grow. */
+  > nav,
+  .sidebar-bottom {
+    flex-shrink: 0;
+  }
+}
+
+#sidebar .sidebar-bottom {
+  position: relative;
+
+  .qq-contact {
+    margin-right: 0.8rem;
+    margin-bottom: 0.5rem;
+
+    > summary {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 1.75rem;
+      height: 1.75rem;
+      border-radius: 50%;
+      color: var(--sidebar-btn-color);
+      background: var(--sidebar-btn-bg);
+      box-shadow: var(--sidebar-border-color) 0 0 0 1px;
+      cursor: pointer;
+      list-style: none;
+
+      &::-webkit-details-marker {
+        display: none;
+      }
+
+      &:hover {
+        color: var(--sidebar-active-color);
+        background: var(--sidebar-hover-bg);
+      }
+
+      &:focus-visible {
+        outline: 2px solid var(--link-color);
+        outline-offset: 3px;
+      }
+    }
+
+    &[open] > summary {
+      color: var(--sidebar-active-color);
+      background: var(--sidebar-hover-bg);
+    }
+  }
+
+  .qq-contact__panel {
+    position: absolute;
+    bottom: calc(100% + 0.75rem);
+    left: 1rem;
+    right: 1rem;
+    z-index: 10;
+    padding: 0.75rem;
+    border: 1px solid var(--sidebar-border-color);
+    border-radius: 0.75rem;
+    background: var(--sidebar-bg);
+    box-shadow: var(--card-shadow);
+    text-align: center;
+
+    img {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-height: min(60vh, 24rem);
+      object-fit: contain;
+      border-radius: 0.4rem;
+    }
+
+  }
+}
+
+@media (min-width: 1650px) {
+  #sidebar .sidebar-bottom .qq-contact {
+    margin-right: 1rem;
+  }
+}

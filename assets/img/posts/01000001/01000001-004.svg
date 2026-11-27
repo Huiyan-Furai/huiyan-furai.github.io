@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="500" viewBox="0 0 1040 500" role="img" aria-labelledby="title description">
+<title id="title">Reinforcement learning interaction</title>
+<desc id="description">The agent sends action a_t to the environment. The environment returns next state s_(t+1) and reward r_(t+1). A small grid represents an illustrative navigation environment.</desc>
+<defs>
+<marker id="arrow-neutral" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#617180"/></marker>
+<marker id="arrow-blue" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#39769e"/></marker>
+<marker id="arrow-orange" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#b77b35"/></marker>
+<marker id="arrow-green" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#41856c"/></marker>
+<marker id="arrow-purple" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#7a67a5"/></marker>
+<marker id="arrow-red" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#b75d67"/></marker>
+</defs>
+<rect width="1040" height="500" fill="#ffffff"/>
+<g font-family="Arial, Helvetica, sans-serif" fill="#263445">
+<g id="agent">
+<ellipse cx="250" cy="265" rx="112" ry="95" fill="#e7f0f7" stroke="#39769e" stroke-width="2"/>
+<path d="M211.3 215.0L250.0 201.5" stroke="#a2b7c9" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M211.3 215.0L250.0 228.5" stroke="#a2b7c9" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M211.3 215.0L250.0 255.5" stroke="#a2b7c9" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M211.3 215.0L250.0 282.5" stroke="#a2b7c9" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M211.3 242.0L250.0 201.5" stroke="#a2b7c9" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M211.3 242.0L250.0 228.5" stroke="#a2b7c9" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M211.3 242.0L250.0 255.5" stroke="#a2b7c9" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M211.3 242.0L250.0 282.5" stroke="#a2b7c9" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M211.3 269.0L250.0 201.5" stroke="#a2b7c9" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M211.3 269.0L250.0 228.5" stroke="#a2b7c9" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M211.3 269.0L250.0 255.5" stroke="#a2b7c9" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M211.3 269.0L250.0 282.5" stroke="#a2b7c9" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M250.0 201.5L288.7 224.0" stroke="#a2b7c9" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M250.0 201.5L288.7 260.0" stroke="#a2b7c9" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M250.0 228.5L288.7 224.0" stroke="#a2b7c9" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M250.0 228.5L288.7 260.0" stroke="#a2b7c9" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M250.0 255.5L288.7 224.0" stroke="#a2b7c9" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M250.0 255.5L288.7 260.0" stroke="#a2b7c9" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M250.0 282.5L288.7 224.0" stroke="#a2b7c9" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M250.0 282.5L288.7 260.0" stroke="#a2b7c9" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="211.3" cy="215.0" r="6.3" fill="#e7f0f7" stroke="#39769e" stroke-width="1.8"/>
+<circle cx="211.3" cy="242.0" r="6.3" fill="#e7f0f7" stroke="#39769e" stroke-width="1.8"/>
+<circle cx="211.3" cy="269.0" r="6.3" fill="#e7f0f7" stroke="#39769e" stroke-width="1.8"/>
+<circle cx="250.0" cy="201.5" r="6.3" fill="#e7f0f7" stroke="#39769e" stroke-width="1.8"/>
+<circle cx="250.0" cy="228.5" r="6.3" fill="#e7f0f7" stroke="#39769e" stroke-width="1.8"/>
+<circle cx="250.0" cy="255.5" r="6.3" fill="#e7f0f7" stroke="#39769e" stroke-width="1.8"/>
+<circle cx="250.0" cy="282.5" r="6.3" fill="#e7f0f7" stroke="#39769e" stroke-width="1.8"/>
+<circle cx="288.7" cy="224.0" r="6.3" fill="#e7f0f7" stroke="#39769e" stroke-width="1.8"/>
+<circle cx="288.7" cy="260.0" r="6.3" fill="#e7f0f7" stroke="#39769e" stroke-width="1.8"/>
+<text x="250" y="322" font-size="26" text-anchor="middle" font-weight="600" fill="#263445">Agent</text>
+</g>
+<g id="environment">
+<rect x="686" y="162" width="208" height="190" fill="#f5f7f8" stroke="#617180" stroke-width="1.8"/>
+<rect x="718" y="180" width="35" height="35" fill="#ffffff" stroke="#b9c5cc" stroke-width="1"/>
+<rect x="718" y="215" width="35" height="35" fill="#ffffff" stroke="#b9c5cc" stroke-width="1"/>
+<rect x="718" y="250" width="35" height="35" fill="#ffffff" stroke="#b9c5cc" stroke-width="1"/>
+<rect x="753" y="180" width="35" height="35" fill="#ffffff" stroke="#b9c5cc" stroke-width="1"/>
+<rect x="753" y="215" width="35" height="35" fill="#ffffff" stroke="#b9c5cc" stroke-width="1"/>
+<rect x="753" y="250" width="35" height="35" fill="#ffffff" stroke="#b9c5cc" stroke-width="1"/>
+<rect x="788" y="180" width="35" height="35" fill="#ffffff" stroke="#b9c5cc" stroke-width="1"/>
+<rect x="788" y="215" width="35" height="35" fill="#ffffff" stroke="#b9c5cc" stroke-width="1"/>
+<rect x="788" y="250" width="35" height="35" fill="#ffffff" stroke="#b9c5cc" stroke-width="1"/>
+<rect x="823" y="180" width="35" height="35" fill="#ffffff" stroke="#b9c5cc" stroke-width="1"/>
+<rect x="823" y="215" width="35" height="35" fill="#ffffff" stroke="#b9c5cc" stroke-width="1"/>
+<rect x="823" y="250" width="35" height="35" fill="#ffffff" stroke="#b9c5cc" stroke-width="1"/>
+<rect x="753" y="215" width="35" height="35" fill="#d7dfe6" stroke="none" stroke-width="1.8"/>
+<circle cx="735.0" cy="268.0" r="10" fill="#39769e" stroke="none" stroke-width="1"/>
+<path d="M841 189L844 198L854 198L846 204L849 214L841 208L833 214L836 204L828 198L838 198Z" stroke="#b77b35" stroke-width="1.2" fill="#e7c372" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="790" y="325" font-size="25" text-anchor="middle" font-weight="600" fill="#263445">Environment</text>
+</g>
+<path d="M250 166V100H790V156" stroke="#39769e" stroke-width="2.3" fill="none" marker-end="url(#arrow-blue)" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="520" y="78" font-size="25" text-anchor="middle" fill="#263445">Action aₜ</text>
+<path d="M684 262H370" stroke="#617180" stroke-width="2.3" fill="none" marker-end="url(#arrow-neutral)" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="520" y="239" font-size="24" text-anchor="middle" fill="#263445">Next state sₜ₊₁</text>
+<path d="M790 357V410H250V365" stroke="#b77b35" stroke-width="2.3" fill="none" marker-end="url(#arrow-orange)" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="520" y="449" font-size="25" text-anchor="middle" fill="#263445">Reward rₜ₊₁</text>
+</g>
+</svg>

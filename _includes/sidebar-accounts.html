@@ -1,0 +1,60 @@
+{% comment %}
+  Compact secondary profiles. Edit _data/accounts.yml rather than this template.
+  One data entry renders one profile; appending entries needs no template changes.
+  An empty list hides the entire region. enabled: false is an optional override.
+{% endcomment %}
+{% assign accounts = site.data.accounts | where_exp: 'account', 'account.enabled != false' %}
+{% assign accounts = accounts | where_exp: 'account', 'account.name != nil and account.name != empty' %}
+{% if accounts.size > 0 %}
+  <section class="sidebar-accounts" aria-label="{{ site.data.i18n[site.lang].other_accounts | escape }}">
+    <ul class="sidebar-accounts__list">
+      {% for account in accounts %}
+        {% assign account_bio = account.bio %}
+        {% if site.lang == 'en' %}{% assign account_bio = account.bio_en | default: account.bio %}{% endif %}
+        {% assign account_url = account.url | default: '' | strip %}
+        {% assign account_tag = 'div' %}
+        {% assign account_external = false %}
+        {% if account_url != empty %}
+          {% assign account_tag = 'a' %}
+          {% assign account_url_start = account_url | slice: 0, 1 %}
+          {% if account_url contains '://' %}
+            {% assign account_external = true %}
+          {% elsif account_url_start == '/' %}
+            {% assign account_url = account_url | relative_url %}
+          {% endif %}
+        {% endif %}
+        <li class="sidebar-accounts__item">
+          <{{ account_tag }}
+            class="sidebar-account"
+            {% if account_tag == 'a' %}
+              href="{{ account_url | escape }}"
+              {% if account_external %}target="_blank" rel="noopener noreferrer"{% endif %}
+            {% endif %}
+          >
+            <span class="sidebar-account__avatar" aria-hidden="true">
+              <span class="sidebar-account__initial">{{ account.name | slice: 0, 1 | escape }}</span>
+              {% if account.avatar and account.avatar != empty %}
+                {% capture account_avatar_url %}{% include media-url.html src=account.avatar %}{% endcapture %}
+                <img
+                  src="{{ account_avatar_url | strip | escape }}"
+                  alt=""
+                  width="40"
+                  height="40"
+                  loading="lazy"
+                  decoding="async"
+                  onerror="this.hidden=true"
+                >
+              {% endif %}
+            </span>
+            <span class="sidebar-account__details">
+              <span class="sidebar-account__name">{{ account.name | escape }}</span>
+              {% if account_bio and account_bio != empty %}
+                <span class="sidebar-account__bio">{{ account_bio | escape }}</span>
+              {% endif %}
+            </span>
+          </{{ account_tag }}>
+        </li>
+      {% endfor %}
+    </ul>
+  </section>
+{% endif %}

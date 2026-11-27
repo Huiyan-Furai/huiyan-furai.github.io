@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="550" viewBox="0 0 1040 550" role="img" aria-labelledby="title description">
+<title id="title">Illustrative training and validation losses</title>
+<desc id="description">Analytic teaching curves show training loss decreasing and validation loss decreasing then increasing. The shaded region begins at the minimum validation loss. Not a measured experiment.</desc>
+<defs>
+<marker id="arrow-neutral" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#617180"/></marker>
+<marker id="arrow-blue" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#39769e"/></marker>
+<marker id="arrow-orange" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#b77b35"/></marker>
+<marker id="arrow-green" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#41856c"/></marker>
+<marker id="arrow-purple" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#7a67a5"/></marker>
+<marker id="arrow-red" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#b75d67"/></marker>
+</defs>
+<rect width="1040" height="550" fill="#ffffff"/>
+<g font-family="Arial, Helvetica, sans-serif" fill="#263445">
+<path d="M112 90V430H922" stroke="#617180" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="517.0" y="478" font-size="21" text-anchor="middle" fill="#263445">Training epoch</text>
+<text x="64" y="260.0" font-size="21" text-anchor="middle" fill="#263445" transform="rotate(-90 64 260.0)">Loss</text>
+<path d="M112.0 430v6" stroke="#617180" stroke-width="1.2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="112.0" y="455" font-size="16" text-anchor="middle" fill="#263445">0</text>
+<path d="M314.5 430v6" stroke="#617180" stroke-width="1.2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="314.5" y="455" font-size="16" text-anchor="middle" fill="#263445">25</text>
+<path d="M517.0 430v6" stroke="#617180" stroke-width="1.2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="517.0" y="455" font-size="16" text-anchor="middle" fill="#263445">50</text>
+<path d="M719.5 430v6" stroke="#617180" stroke-width="1.2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="719.5" y="455" font-size="16" text-anchor="middle" fill="#263445">75</text>
+<path d="M922.0 430v6" stroke="#617180" stroke-width="1.2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="922.0" y="455" font-size="16" text-anchor="middle" fill="#263445">100</text>
+<path d="M112 430.0h-6" stroke="#617180" stroke-width="1.2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="100" y="435.0" font-size="16" text-anchor="end" fill="#263445">0</text>
+<path d="M112 345.0h-6" stroke="#617180" stroke-width="1.2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="100" y="350.0" font-size="16" text-anchor="end" fill="#263445">0.3</text>
+<path d="M112 260.0h-6" stroke="#617180" stroke-width="1.2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="100" y="265.0" font-size="16" text-anchor="end" fill="#263445">0.6</text>
+<path d="M112 175.0h-6" stroke="#617180" stroke-width="1.2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="100" y="180.0" font-size="16" text-anchor="end" fill="#263445">0.9</text>
+<path d="M112 90.0h-6" stroke="#617180" stroke-width="1.2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="100" y="95.0" font-size="16" text-anchor="end" fill="#263445">1.2</text>
+<rect x="444.09999999999997" y="90" width="477.90000000000003" height="340" fill="#fcf1ed" stroke="none" stroke-width="1.8"/>
+<path d="M112.000 345.000L922.000 345.000" stroke="#e5eaf0" stroke-width="1" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M112.000 260.000L922.000 260.000" stroke="#e5eaf0" stroke-width="1" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M112.000 175.000L922.000 175.000" stroke="#e5eaf0" stroke-width="1" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M120.100 172.165L128.200 182.969L136.300 193.271L144.400 203.094L152.500 212.460L160.600 221.390L168.700 229.905L176.800 238.024L184.900 245.766L193.000 253.148L201.100 260.186L209.200 266.897L217.300 273.296L225.400 279.397L233.500 285.215L241.600 290.762L249.700 296.051L257.800 301.094L265.900 305.903L274.000 310.488L282.100 314.860L290.200 319.029L298.300 323.003L306.400 326.793L314.500 330.407L322.600 333.852L330.700 337.138L338.800 340.270L346.900 343.257L355.000 346.105L363.100 348.821L371.200 351.410L379.300 353.879L387.400 356.233L395.500 358.477L403.600 360.618L411.700 362.658L419.800 364.604L427.900 366.459L436.000 368.228L444.100 369.915L452.200 371.523L460.300 373.057L468.400 374.519L476.500 375.913L484.600 377.243L492.700 378.510L500.800 379.719L508.900 380.871L517.000 381.970L525.100 383.018L533.200 384.017L541.300 384.969L549.400 385.877L557.500 386.743L565.600 387.569L573.700 388.357L581.800 389.107L589.900 389.823L598.000 390.506L606.100 391.156L614.200 391.777L622.300 392.369L630.400 392.933L638.500 393.471L646.600 393.984L654.700 394.473L662.800 394.939L670.900 395.383L679.000 395.807L687.100 396.212L695.200 396.597L703.300 396.965L711.400 397.315L719.500 397.649L727.600 397.968L735.700 398.272L743.800 398.561L751.900 398.837L760.000 399.101L768.100 399.352L776.200 399.591L784.300 399.819L792.400 400.037L800.500 400.245L808.600 400.443L816.700 400.631L824.800 400.811L832.900 400.983L841.000 401.146L849.100 401.302L857.200 401.451L865.300 401.593L873.400 401.728L881.500 401.857L889.600 401.980L897.700 402.097L905.800 402.209L913.900 402.315L922.000 402.417" stroke="#39769e" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M120.100 163.141L128.200 175.161L136.300 186.484L144.400 197.149L152.500 207.189L160.600 216.639L168.700 225.530L176.800 233.891L184.900 241.750L193.000 249.133L201.100 256.065L209.200 262.570L217.300 268.669L225.400 274.383L233.500 279.732L241.600 284.735L249.700 289.407L257.800 293.767L265.900 297.829L274.000 301.608L282.100 305.117L290.200 308.371L298.300 311.380L306.400 314.156L314.500 316.711L322.600 319.055L330.700 321.196L338.800 323.145L346.900 324.909L355.000 326.498L363.100 327.917L371.200 329.176L379.300 330.280L387.400 331.237L395.500 332.051L403.600 332.729L411.700 333.275L419.800 333.696L427.900 333.996L436.000 334.179L444.100 334.250L452.200 334.212L460.300 334.069L468.400 333.826L476.500 333.484L484.600 333.048L492.700 332.520L500.800 331.904L508.900 331.201L517.000 330.415L525.100 329.547L533.200 328.600L541.300 327.576L549.400 326.477L557.500 325.305L565.600 324.062L573.700 322.748L581.800 321.367L589.900 319.918L598.000 318.404L606.100 316.827L614.200 315.186L622.300 313.484L630.400 311.721L638.500 309.898L646.600 308.017L654.700 306.079L662.800 304.083L670.900 302.032L679.000 299.925L687.100 297.764L695.200 295.549L703.300 293.281L711.400 290.961L719.500 288.588L727.600 286.164L735.700 283.689L743.800 281.164L751.900 278.589L760.000 275.964L768.100 273.290L776.200 270.567L784.300 267.796L792.400 264.977L800.500 262.110L808.600 259.195L816.700 256.234L824.800 253.225L832.900 250.170L841.000 247.068L849.100 243.921L857.200 240.727L865.300 237.487L873.400 234.202L881.500 230.872L889.600 227.496L897.700 224.075L905.800 220.609L913.900 217.098L922.000 213.543" stroke="#b77b35" stroke-width="3" fill="none" stroke-dasharray="9 5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M444.09999999999997 90V430" stroke="#617180" stroke-width="1.4" fill="none" stroke-dasharray="4 5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="444.1" cy="334.25" r="6.2" fill="#b77b35" stroke="#ffffff" stroke-width="1"/>
+<text x="460.09999999999997" y="78" font-size="20" text-anchor="start" fill="#263445">Minimum validation loss</text>
+<text x="740" y="140" font-size="25" text-anchor="middle" font-weight="600" fill="#263445">Overfitting</text>
+<path d="M160 32H209" stroke="#39769e" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="224" y="39" font-size="21" text-anchor="start" fill="#263445">Training</text>
+<path d="M400 32H449" stroke="#b77b35" stroke-width="3" fill="none" stroke-dasharray="8 5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="464" y="39" font-size="21" text-anchor="start" fill="#263445">Validation</text>
+<text x="520" y="532" font-size="20" text-anchor="middle" fill="#263445">Illustrative curves · not experimental measurements</text>
+</g>
+</svg>
