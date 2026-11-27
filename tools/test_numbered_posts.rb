@@ -59,7 +59,9 @@ Dir.mktmpdir('numbered-posts-', __dir__) do |root|
   documents = site.posts.docs
   assert.call(documents.size == 4, 'Two/three-word numbered, nested and legacy posts were not loaded correctly')
   numeric = documents.find { |post| post.basename == '01000002-data-preprocessing.md' }
-  assert.call(numeric && numeric.date.year == 2020, 'Publication date did not come from front matter')
+  # Compare instants: midnight at +0800 is still the previous year in UTC.
+  expected_date = Time.new(2020, 1, 1, 0, 0, 0, '+08:00')
+  assert.call(numeric && numeric.date == expected_date, 'Publication date did not come from front matter')
   assert.call(numeric.url == '/posts/01000002/', 'Topic suffix leaked into the public URL')
   assert.call(File.file?(File.join(site.dest, 'posts/01000002/index.html')), 'Numeric article was not written')
   kept = documents.find { |post| post.basename == '01000001-machine-learning-overview.md' && !post.relative_path.include?('/en/') }

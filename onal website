@@ -1,0 +1,78 @@
+ .editorconfig                                   |   19 [32m+[m
+ .gitattributes                                  |   16 [32m+[m
+ .github/workflows/pages-deploy.yml              |   79 [32m++[m
+ .gitignore                                      |   32 [32m+[m
+ .nojekyll                                       |    1 [32m+[m
+ AGENTS.md                                       |  206 [32m+++++[m
+ Gemfile                                         |   14 [32m+[m
+ LICENSE                                         |   21 [32m+[m
+ README.md                                       |   96 [32m++[m
+ _config.yml                                     |  235 [32m+++++[m
+ _data/accounts.yml                              |    8 [32m+[m
+ _data/article_categories.yml                    |   52 [32m++[m
+ _data/contact.yml                               |   41 [32m+[m
+ _data/i18n.yml                                  |   18 [32m+[m
+ _data/share.yml                                 |   50 [32m++[m
+ _includes/footer.html                           |   32 [32m+[m
+ _includes/language-switch.html                  |   12 [32m+[m
+ _includes/language-url.html                     |   19 [32m+[m
+ _includes/metadata-hook.html                    |    5 [32m+[m
+ _includes/sidebar-accounts.html                 |   60 [32m++[m
+ _includes/sidebar.html                          |  162 [32m++++[m
+ _plugins/bilingual.rb                           |   45 [32m+[m
+ _plugins/numbered_posts.rb                      |   49 [32m++[m
+ _plugins/posts-lastmod-hook.rb                  |   17 [32m+[m
+ _posts/.placeholder                             |    1 [32m+[m
+ _posts/01000001-machine-learning-overview.md    |  426 [32m+++++++++[m
+ _posts/01000002-data-preprocessing.md           |  643 [32m++++++++++++++[m
+ _posts/02000001-plotting-tools.md               |  521 [32m+++++++++++[m
+ _posts/02000002-inkscape-codex-setup.md         |  402 [32m+++++++++[m
+ _posts/02000003-github-pages-setup.md           |  464 [32m++++++++++[m
+ _posts/02000004-drawing-asset-libraries.md      |  340 [32m++++++++[m
+ _posts/en/01000001-machine-learning-overview.md |  429 [32m+++++++++[m
+ _posts/en/01000002-data-preprocessing.md        |  643 [32m++++++++++++++[m
+ _posts/en/02000003-github-pages-setup.md        |  341 [32m++++++++[m
+ _tabs/about.md                                  |   47 [32m+[m
+ _tabs/archives.md                               |    5 [32m+[m
+ _tabs/categories.md                             |    5 [32m+[m
+ _tabs/en/about.md                               |   47 [32m+[m
+ _tabs/tags.md                                   |    5 [32m+[m
+ assets/CHIRPY-LICENSE.txt                       |   21 [32m+[m
+ assets/css/jekyll-theme-chirpy.scss             |  219 [32m+++++[m
+ assets/files/01000001/01000001-001.py           |  493 [32m+++++++++++[m
+ assets/files/01000002/01000002-001.py           |  303 [32m+++++++[m
+ assets/img/avatars/furai.jpg                    |  Bin [31m0[m -> [32m57734[m bytes
+ assets/img/avatars/huiyan-furai.png             |  Bin [31m0[m -> [32m72959[m bytes
+ assets/img/contact/qq-add.png                   |  Bin [31m0[m -> [32m431791[m bytes
+ assets/img/posts/01000001/01000001-001.svg      |  527 [32m+++++++++++[m
+ assets/img/posts/01000001/01000001-002.svg      |  464 [32m++++++++++[m
+ assets/img/posts/01000001/01000001-003.svg      |  398 [32m+++++++++[m
+ assets/img/posts/01000001/01000001-004.svg      |   73 [32m++[m
+ assets/img/posts/01000001/01000001-005.svg      |   70 [32m++[m
+ assets/img/posts/01000001/01000001-006.svg      |  106 [32m+++[m
+ assets/img/posts/01000001/01000001-007.svg      |  496 [32m+++++++++++[m
+ assets/img/posts/01000001/01000001-008.svg      |  126 [32m+++[m
+ assets/img/posts/01000001/01000001-009.svg      |  105 [32m+++[m
+ assets/img/posts/01000001/01000001-010.svg      | 1064 [32m+++++++++++++++++++++++[m
+ assets/img/posts/01000001/01000001-011.svg      |   87 [32m++[m
+ assets/img/posts/01000001/01000001-012.svg      |   83 [32m++[m
+ assets/img/posts/01000001/01000001-013.svg      |   53 [32m++[m
+ assets/img/posts/01000002/01000002-001.svg      |   60 [32m++[m
+ assets/img/posts/01000002/01000002-002.svg      |   81 [32m++[m
+ assets/img/posts/01000002/01000002-003.svg      |  130 [32m+++[m
+ assets/img/posts/01000002/01000002-004.svg      |  176 [32m++++[m
+ assets/img/posts/02000003/02000003-001.svg      |  126 [32m+++[m
+ assets/img/posts/02000003/02000003-002.png      |  Bin [31m0[m -> [32m1265071[m bytes
+ assets/img/posts/02000003/02000003-002.svg      |   36 [32m+[m
+ assets/img/posts/02000003/02000003-004.png      |  Bin [31m0[m -> [32m347488[m bytes
+ assets/img/posts/02000003/02000003-005.png      |  Bin [31m0[m -> [32m734731[m bytes
+ assets/img/posts/02000003/02000003-006.png      |  Bin [31m0[m -> [32m286589[m bytes
+ assets/img/posts/02000003/02000003-007.png      |  Bin [31m0[m -> [32m481226[m bytes
+ assets/js/qq-contact.js                         |   27 [32m+[m
+ index.html                                      |    4 [32m+[m
+ tools/run.sh                                    |   54 [32m++[m
+ tools/test.sh                                   |   94 [32m++[m
+ tools/test_bilingual.rb                         |   91 [32m++[m
+ tools/test_content_naming.rb                    |   86 [32m++[m
+ tools/test_numbered_posts.rb                    |  115 [32m+++[m
+ 77 files changed, 11376 insertions(+)
