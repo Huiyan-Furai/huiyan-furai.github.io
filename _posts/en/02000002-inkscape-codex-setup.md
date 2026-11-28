@@ -6,12 +6,12 @@ title: Setting Up Inkscape and Codex CLI for Drawing on Windows
 date: 2026-11-24 00:00:00 +0800
 categories: [Study Notes, Drawing Tools]
 tags: [Inkscape, Codex CLI, MCP, SVG, Scientific Illustration, agent]
-description: Install Inkscape and Codex CLI on Windows and configure MCP so Codex can draw, edit, and export through Inkscape while retaining manual editing in the graphical interface.
+description: A saved-SVG workflow for Inkscape and Codex CLI on Windows, covering file processing, manual editing, and why live drawing is not recommended for everyday use.
 toc: true
 math: false
 ---
 
-Inkscape is a vector graphics editor, and Codex CLI is an AI agent that runs in a terminal. The workflow recommended here lets Codex use Inkscape to arrange objects, adjust styles, preview artwork, and export files. You then inspect and refine the drawing in Inkscape, retaining an editable Scalable Vector Graphics (SVG) original.[^inkscape-save][^codex-cli][^mcp-tools]
+Inkscape is a vector graphics editor, and Codex CLI is an AI agent that runs in a terminal. This article recommends having Codex generate or modify saved Scalable Vector Graphics (SVG) files and use Inkscape for file processing, previews, and exports. You then inspect and adjust the result in the graphical interface. Handoffs use saved files, retaining editable originals.[^inkscape-save][^codex-cli][^mcp-tools]
 
 The following sections cover installing both applications and configuring a Model Context Protocol (MCP) server. Commands are kept for software installation and Codex operations. Folder creation, opening drawings, and manual adjustments use the graphical interface.
 
@@ -66,7 +66,9 @@ Distinguish between two modes:
 - **File processing**: The server invokes Inkscape to process saved files. This suits format conversion, batch operations, and exports, without requiring a visible editor window.
 - **Live canvas**: The server connects to an Inkscape window that it manages, providing selection access, canvas editing, and previews. This suits adjustments made while viewing the drawing.
 
-The drawing example in this article prioritizes the live canvas. The project documentation states that live mode on Windows also requires a `dbus-daemon` component and uses an Inkscape instance launched and managed by the server. Do not assume that a manually opened window is connected.[^mcp-project]
+**This article does not recommend live drawing as an everyday workflow on Windows.** Let Codex process saved SVGs, then use Inkscape for inspection, manual adjustments, and exports. Live canvas is retained as an optional experimental feature, not a prerequisite for the examples.
+
+Windows live mode needs a private D-Bus session bus and an Inkscape instance connected to that same bus. A manually opened window is not automatically connected.[^mcp-project] During local troubleshooting on November 28, 2026, the bus responded but Inkscape was not registered on it. Cached addresses, process records, and actual windows need separate checks, adding maintenance overhead. This recommendation concerns the Windows workflow described here, not a claim that live drawing is unavailable in every environment.
 
 ![File mode processes saved SVG files through the Inkscape CLI; live mode connects to a server-managed Inkscape window through a Windows bridge](/assets/img/posts/02000002/02000002-001.svg)
 
@@ -76,7 +78,7 @@ _**Figure 1. Connections for file processing and the live canvas.** **a.** Codex
 
 uv is a Python package and project manager that can install Python and manage environments and dependencies. Its `uvx` command runs Python tools in isolated environments. Here, it launches Inkscape MCP without mixing the server's dependencies into other projects.[^uv-tools][^uv-python]
 
-If you already use conda, a dedicated conda environment can replace uv, with the server itself installed through pip. Choose either approach below. You do not need both. These approaches manage only Python and the server's dependencies. Neither replaces Inkscape or the Windows live-canvas component described later.[^conda-environments][^mcp-project]
+If you already use conda, a dedicated conda environment can replace uv, with the server itself installed through pip. Choose either approach below. You do not need both. These approaches manage only Python and the server's dependencies. Neither replaces Inkscape. The Windows live-canvas component below is only for optional experiments.[^conda-environments][^mcp-project]
 
 #### Option A: Using uv
 
@@ -109,11 +111,11 @@ The first command creates a dedicated environment. The second installs the serve
 
 `conda run` uses the specified environment without requiring manual activation. `--no-capture-output` prevents it from capturing subprocess output. Keep this option when connecting the MCP server over standard input and output later.[^conda-run]
 
-### 3.3. Installing the Windows Live-Canvas Component
+### 3.3. Optional Components for the Windows Live Canvas
 
 The live canvas requires the Windows D-Bus daemon, `dbus-daemon.exe`. The selected MCP project supports specifying an existing executable through `INKSCAPE_MCP_DBUS_DAEMON`. MSYS2 is one way to obtain it. The `gdbus.exe` supplied with Inkscape serves a different purpose and cannot replace the daemon.[^mcp-project]
 
-Skip this step if you only need file processing and exports. For the live-canvas workflow below, choose one of these three approaches and use the actual path in the registration command in the next section.
+The recommended file-processing workflow can skip this section and does not require D-Bus. Only if you explicitly want to experiment with the live canvas should you choose one of the following approaches and configure the daemon's path when registering the server.
 
 #### Option 1: Downloading and Extracting the Official Package
 
@@ -130,7 +132,7 @@ For example, if the extracted contents are stored under `C:\Tools\dbus`, the act
 C:\Tools\dbus\mingw64\bin\dbus-daemon.exe
 ```
 
-Use the actual extraction result. In the next section, set `INKSCAPE_MCP_DBUS_DAEMON` to this path rather than copying the default MSYS2 installation path.
+Use the actual extracted path. If you configure `INKSCAPE_MCP_DBUS_DAEMON` for a live experiment, use that path rather than another installation method's default.
 
 This approach is based on the official package contents and the MCP server's executable-path configuration. Integration of the extracted package with the live canvas has not been tested for this article. If library dependencies or startup errors occur, review the diagnostics first and use the MSYS2 installation approach below if needed. Do not download substitute EXEs or Dynamic-Link Libraries (DLLs) from unknown websites.
 
@@ -156,24 +158,24 @@ Run this command in the MSYS2 terminal, not PowerShell. After installation, chec
 C:\msys64\mingw64\bin\dbus-daemon.exe
 ```
 
-If MSYS2 is installed elsewhere, change the configuration below accordingly. MSYS2 is used here to obtain the required component. It does not move the drawing workflow to Linux or WSL.
+If MSYS2 is installed elsewhere, adjust the executable path configured for live experiments. MSYS2 supplies the component here; it does not move the drawing workflow to Linux or WSL.
 
 ### 3.4. Registering the Server with Codex
 
-Return to PowerShell and register the server using the environment approach you selected. Choose one of the two launch commands. The following uses uv. Adjust executable paths for your machine. Use the `dbus-daemon.exe` path obtained in Section 3.3. The MSYS2 path in this command is only an example:
+Return to PowerShell and register the server using your chosen environment. Choose one of the two launch commands. The following registers file-processing mode with only the Inkscape path, using uv. Adjust the path for your machine:
 
 ```powershell
-codex mcp add inkscape --env 'INKSCAPE_BIN=C:\Program Files\Inkscape\bin\inkscape.exe' --env 'INKSCAPE_MCP_DBUS_DAEMON=C:\msys64\mingw64\bin\dbus-daemon.exe' -- uvx --python 3.14 --from 'inkscape-mcp==2.0.0' inkscape_mcp
+codex mcp add inkscape --env 'INKSCAPE_BIN=C:\Program Files\Inkscape\bin\inkscape.exe' -- uvx --python 3.14 --from 'inkscape-mcp==2.0.0' inkscape_mcp
 codex mcp list
 ```
 
-These commands use Codex's official registration syntax to pass the executable-path settings documented by the project to the local server. `inkscape` is a custom server name. For file mode only, omit the entire `--env 'INKSCAPE_MCP_DBUS_DAEMON=...'` argument.[^codex-mcp][^mcp-install][^mcp-project]
+These commands use Codex's official registration syntax to pass the documented executable path to the local server. `inkscape` is a custom server name. To experiment with the live canvas, add `--env 'INKSCAPE_MCP_DBUS_DAEMON=actual-full-path'`, using the optional component's installed path. This setting specifies an executable; it does not establish live connectivity.[^codex-mcp][^mcp-install][^mcp-project]
 
 For conda, use the following commands in a PowerShell session where conda is available:
 
 ```powershell
 $condaExe = Join-Path (conda info --base) 'Scripts\conda.exe'
-codex mcp add inkscape --env 'INKSCAPE_BIN=C:\Program Files\Inkscape\bin\inkscape.exe' --env 'INKSCAPE_MCP_DBUS_DAEMON=C:\msys64\mingw64\bin\dbus-daemon.exe' -- $condaExe run --no-capture-output -n inkscape-mcp inkscape_mcp
+codex mcp add inkscape --env 'INKSCAPE_BIN=C:\Program Files\Inkscape\bin\inkscape.exe' -- $condaExe run --no-capture-output -n inkscape-mcp inkscape_mcp
 codex mcp list
 ```
 
@@ -198,7 +200,7 @@ Create a `diagram-project` folder in a location of your choice, then create two 
 - `source` holds Inkscape originals and revised copies.
 - `exports` holds previews and final publication files.
 
-Open Inkscape, set the page size under **File → Document Properties**, and use **File → Save As** to save a blank Inkscape SVG, such as `source/window-draft.svg`. You can then close it. The MCP server will open it in its managed window later. Inkscape SVG retains application-specific editing information.[^inkscape-save]
+Open Inkscape, set the page size under **File → Document Properties**, and use **File → Save As** to save a blank Inkscape SVG, such as `source/window-draft.svg`. Save and close it before Codex processes the file on disk, so stale editor contents do not overwrite its changes. Inkscape SVG retains application-specific editing information.[^inkscape-save]
 
 ### 4.2. Starting Codex in the Project Directory
 
@@ -217,21 +219,20 @@ Check whether the `inkscape` server is connected and provides the relevant tools
 Provide the full path to `window-draft.svg` and send Codex this request:
 
 ```text
-First check the inkscape MCP connection and available tools without changing the drawing.
-Call diagnostics on inkscape_system to confirm the Inkscape path and runtime status.
-Read the drawing workflow guide provided by the server.
-Use open_file on inkscape_live to open the full path to window-draft.svg that I provided.
-Then call ping to check the live connection and report the current document and window.
-If an extension requires a restart, explain the steps first.
-If the live canvas is unavailable, report the cause before proceeding.
-Do not silently switch to hand-writing the entire SVG.
+Check the inkscape MCP connection and available file tools without editing the drawing.
+Confirm the Inkscape executable path and read the server's drawing workflow guide.
+Check that the full path to window-draft.svg is readable, then report its page size
+and object structure.
+Use file-processing mode. Do not call live-canvas tools or start a private D-Bus bus.
+If an operation or export option is unavailable, report the limitation and whether
+Inkscape's command line is needed.
 ```
 
-The project provides diagnostics, live-connection checks, and a drawing-workflow resource. Use the actual results from your machine to determine whether the paths are correct, the bridge is ready, or an extension requires a restart. If an extension was installed for the first time, close the relevant windows and reconnect as instructed by the server. An “installation successful” message alone does not establish that live mode works.[^mcp-install][^mcp-tools][^mcp-workflow]
+For file mode, check whether the server can read the target SVG, invoke local Inkscape, and use the required file and export interfaces. Follow actual local tool results. Live-canvas connectivity is not the criterion for file-mode availability.[^mcp-install][^mcp-tools][^mcp-workflow]
 
-After opening the file, view and edit it in the server-managed window. Do not edit the same file simultaneously in another window.[^mcp-project]
+Do not edit the same SVG in Inkscape while Codex processes it. Open the result after that round has been saved.
 
-## 5. Drawing and Exporting Through Inkscape with Codex
+## 5. Creating SVGs with Codex and Exporting Through Inkscape
 
 ### 5.1. Describing a Concrete Diagram
 
@@ -240,33 +241,32 @@ The example uses a sliding window to construct prediction samples. From `[2, 4, 
 In a Codex session with MCP connected, send:
 
 ```text
-Use inkscape MCP to draw a four-step diagram in the blank original opened earlier.
-First confirm the current document path and page to avoid changing another drawing.
+Start from source/window-draft.svg and make a four-step diagram in file-processing mode.
+Confirm the full file path and page, then save a working copy to avoid changing other files.
+Do not use inkscape_live or depend on an editor window or selection.
 
-The sequence is [2, 4, 6, 8, 10]. Each sample uses three values to predict the next one.
-a. Show the full sequence.
-b. Enclose [2, 4, 6] in blue and highlight the target 8 in orange.
-c. Move the window one position to the right, enclose [4, 6, 8] in blue,
-   and highlight the target 10 in orange.
-d. Summarize both samples, showing the input-to-target correspondence.
+Input sequence: [2, 4, 6, 8, 10]. Use three values to predict the next one.
+a. Show the complete sequence.
+b. Outline [2, 4, 6] in blue and highlight target 8 in orange.
+c. Move one position right, outlining [4, 6, 8] and highlighting target 10.
+d. Summarize the two input–target samples.
 
-Describe the layout and reading order before drawing with the tools.
-Prefer placing basic objects, then use Inkscape to duplicate, align, distribute, and group them.
-Do not replace tool operations with a single hand-written, complex SVG.
-You may use the server's insertion or extension interfaces to create text and object fragments,
-but leave subsequent layout, previews, saving, and exports to Inkscape.
+Propose layout and reading order first, then generate or modify independent SVG objects.
+Direct SVG editing or supported MCP file interfaces are acceptable; do not guess parameters.
+Make targeted changes to existing drawings, preserving unrelated objects and structure.
+Use local Inkscape for previews and exports; valid XML does not replace visual inspection.
 
-Keep the number cells in b and c at the same positions, sizes, and orientation.
-Blue represents the current input, orange the current target; mute the other elements.
-Limit text to step labels, values, short labels, and necessary legends.
-Group by step and component, use stable unique IDs, and keep text editable.
+Keep cell positions, sizes, and directions consistent between b and c.
+Blue means current input, orange current target; fade other elements.
+Use only step labels, values, short annotations, and necessary legends.
+Group by step and component. Use stable, unique IDs and editable text.
 
-Save the original through Inkscape, export a PNG preview, and actually inspect it.
-Check occlusion, arrows, fonts, whitespace, and value correspondence.
-Report the tools called, saved paths, and checks that could not be completed.
+Save the SVG original, export a PNG through Inkscape, and inspect it.
+Check overlaps, arrows, fonts, whitespace, and numerical relationships.
+Report tools used, saved paths, and unfinished checks.
 ```
 
-This separates drawing through tools from merely returning code in a chat. The server's drawing guide likewise recommends organizing basic objects first, then using Inkscape for alignment, distribution, and Boolean operations, followed by inspection of a rasterized preview. Not every object must be created with mouse clicks. The important point is that Inkscape participates in actual editing and rendering, rather than merely opening a file at the end.[^mcp-workflow]
+The request requires Codex to write project files and render them with Inkscape, not merely paste SVG code into the conversation. Direct SVG editing fits the file workflow, provided objects remain independent, text editable, and groups clear. For server-based file operations, confirm that the interface supports the task first.[^mcp-tools]
 
 ![A length-three sliding window over 2, 4, 6, 8, 10 produces input 2, 4, 6 with target 8 and input 4, 6, 8 with target 10](/assets/img/posts/02000002/02000002-002.svg)
 
@@ -277,7 +277,7 @@ _**Figure 2. Constructing prediction samples with a sliding window.** **a.** The
 Readers do not need to copy another long set of export commands. After confirming the original, send Codex:
 
 ```text
-First save the current drawing through Inkscape, retaining text and groups.
+Confirm the SVG original is saved on disk, retaining text and groups without outlining.
 Do not convert text to paths.
 Use Inkscape MCP to list the available export formats, then export:
 1. exports/window-preview.png: page area, white background, 1600 pixels wide.
@@ -292,7 +292,7 @@ If you cannot inspect the PDF's appearance, say so explicitly.
 Do not treat file generation as complete validation.
 ```
 
-The server provides file conversion, format discovery, and live-canvas preview tools. Parameters depend on the current tool interface. If the tool does not expose a required export option, Codex can supplement it through Inkscape's official command-line interface. The user only needs to specify the deliverables.[^mcp-tools][^inkscape-cli]
+The server provides file conversion and format discovery tools. Parameters depend on the current tool interface. If the tool does not expose a required export option, Codex can supplement it through Inkscape's official command-line interface. The user only needs to specify the deliverables.[^mcp-tools][^inkscape-cli]
 
 For a transparent PNG, for example, change the background requirement in your request. After export, check the image in both the website's light and dark themes, rather than only in the editor.
 
@@ -301,14 +301,14 @@ For a transparent PNG, for example, change the background requirement in your re
 For repeated drawing work, create `AGENTS.md` in the project root with a text editor and save conventions such as these. If the file already exists, merge the new content without overwriting existing instructions. Codex reads project instructions.[^codex-agents]
 
 ```text
-Prefer inkscape MCP for drawing, editing, saving, and exporting through Inkscape.
-Before starting, confirm the current document and connection, and read the tool's workflow guide.
-Do not default to hand-writing an entire SVG or guess nonexistent tool parameters.
-Keep originals in source and publication files in exports, within the project directory.
-Group by step and component, keeping editable text and stable object IDs.
-After manual edits, reread the document and selection before making local changes.
-Save a separate revision before changes. Do not overwrite unconfirmed manual work.
-Inspect exports and report honestly any steps that could not be performed or viewed.
+Default to saved SVG files and file-processing interfaces, not the live canvas.
+Confirm full file paths and MCP status before work; read the tool's workflow guidance.
+Generate or modify SVG directly, then render and export with Inkscape. Do not guess parameters.
+Keep artwork in source and publication files in exports, within the current project.
+Group by step and component, retaining editable text and stable object IDs.
+After manual edits, save and close the drawing. Reread the disk file and target objects by ID.
+Save a separate revision before editing; do not overwrite unconfirmed manual work.
+Inspect exports and report any steps that could not be performed or viewed.
 ```
 
 Restart the Codex session afterward so the new session reads these conventions. For a simple one-off drawing, you can put the requirements directly in the conversation without creating another file.[^codex-agents]
@@ -317,35 +317,35 @@ Restart the Codex session afterward so the new session reads these conventions. 
 
 ### 6.1. Making Manual Adjustments in the GUI
 
-Wait until Codex finishes its current operations, then inspect the drawing in the server-managed Inkscape window:
+After Codex saves the current round, open the resulting file in Inkscape for inspection:
 
 1. Use **File → Save As** to create a manual-editing copy, such as `source/window-edited.svg`.
 2. Double-click to enter groups and check that number cells, arrows, and text can be selected individually.
 3. Use the Text tool to change short labels, and adjust spacing, line weights, and colors.
 4. Check fonts, legends, and reading order at the intended output size.
-5. Save before asking Codex to continue. Do not edit the same object simultaneously.
+5. Save and close the drawing, then give Codex the full path to the manual revision. Do not edit the same file simultaneously.
 
 Inkscape supports entering nested groups to modify their objects. Keep the working original in Inkscape SVG format. Do not remove groups and editing information prematurely for publication.[^inkscape-groups][^inkscape-save]
 
 ![After the author saves the SVG, Codex rereads the document path, selection, and groups, then changes only the second sample's arrow while preserving the input cells and target](/assets/img/posts/02000002/02000002-003.svg)
 
-_**Figure 3. Handoff between manual editing and local changes by Codex.** **a.** The author adjusts and saves the arrow for the second sample in Figure 2d. **b.** Codex rereads the current document, selection, and groups, then saves a separate revision. **c.** Only the selected arrow changes. Inputs and the target stay unchanged, and the gray dashed arrow marks its previous position._
+_**Figure 3. Handoff between manual editing and local changes by Codex.** **a.** The author adjusts and saves the arrow for the second sample in Figure 2d. **b.** Selection-based targeting in the artwork belongs to optional live mode. In the recommended file workflow, reread the saved SVG, locate objects by ID, and save a separate revision. **c.** Only the target arrow changes; inputs and target values remain unchanged. The gray dashed arrow marks its previous position. This is a conceptual handoff diagram, not a record of a live-function test._
 
-### 6.2. Asking Codex to Continue with a Local Change
+### 6.2. Asking Codex to Reread a Saved File and Make a Local Change
 
-Select the objects you want to adjust in Inkscape, then send:
+After saving and closing the manual revision, provide the path and object IDs, for example:
 
 ```text
-I have saved my manual changes in Inkscape and selected the relevant objects in step d.
-First use the live tools to read the current document path, selection, and object structure.
-Confirm that this is the manually edited file.
-Save a separate revision, then adjust only the alignment of these two target values.
-Preserve the layout, colors, text, and groups in the other steps.
-Do not regenerate the entire drawing.
-Save, export a preview, inspect it, and explain which objects actually changed.
+I have saved and closed source/window-edited.svg in Inkscape.
+Read this file on disk, inspect the groups and object IDs in step d,
+and confirm that this is the manual revision.
+Save a separate copy, then adjust only the arrow for step d's second sample.
+If the object ID is unclear, list candidates for confirmation rather than using editor selection.
+Preserve the other steps' layout, colors, text, and groups. Do not regenerate the whole drawing.
+Save, export a preview through Inkscape, inspect it, and report which objects changed.
 ```
 
-Selection access and local editing are part of this project's live-canvas workflow. Whether they work depends on the local connection and actual tool results. If only file mode is available, save and close the drawing first, let Codex process a copy on disk, and reopen it afterward. File processing and the live canvas are distinct workflows.[^mcp-project][^mcp-tools]
+File mode reads saved disk content without depending on the current window or selection. Save and close after manual editing, let Codex modify a copy and export it, then reopen for inspection. File handoff and live canvas are different workflows; the former is recommended for everyday use here.
 
 ## 7. Common Problems and Limitations
 
@@ -357,11 +357,13 @@ If `codex` starts successfully but `codex.cmd` is not found, use `codex` as show
 
 ### Exports Work, but the Visible Canvas Cannot Be Edited
 
-Check that the `dbus-daemon` required for live mode is installed and that the server opened the drawing through `open_file`. A separate Inkscape window launched manually on Windows should not be treated as connected. Ask Codex to report diagnostics before attempting arbitrary operations.[^mcp-project][^mcp-troubleshooting]
+File export does not establish live-bridge readiness, and file mode does not need to control the visible window. For the recommended workflow, save and close the drawing, then let Codex process a copy on disk. Continuing the drawing does not require troubleshooting live connectivity.
+
+For optional live experiments, check the bus, Inkscape's registration on that same bus, and the target document window separately. Do not assume a manually opened window is connected.[^mcp-project][^mcp-troubleshooting] In the locally installed 2.0.0 version, `ping` checks Inkscape connectivity but does not start the editor. Open the SVG through `open_file` first, then check connectivity. A failed `ping` alone does not establish that the bus has failed.
 
 ### Manual Changes Are Missing from the Export
 
-Confirm that the changes were saved, then check the exported document path. The live document may have been saved under a new name while the export still points to the old file. Ask Codex to reread the current document and verify the relationship between the original and the exported file.
+Confirm that manual changes were saved, then check the full paths Codex reads and exports. The manual revision may have a new name while export still targets the old file. Ask Codex to reread the disk file and confirm the relationship between the original, revision, and export.
 
 ### The Image Displays but Is Difficult to Edit
 
@@ -375,13 +377,15 @@ Evaluate Codex permission prompts according to the actual command and access sco
 
 ## Validation Notes
 
-This revision is based on Codex's official MCP documentation, the selected server's installation and tool documentation, and its PyPI release page. The MCP installation commands combine the project's launch instructions with Codex's registration syntax. Neither the uv nor conda dependency-installation and server-launch approach has been executed end to end in the environment used to write this article. Windows live-canvas integration has not been completed either. These configurations should not be treated as successfully tested setups.
+Installation and registration commands were assembled from Codex's official MCP documentation, the selected server's installation and tool documentation, and its PyPI page. Local troubleshooting on November 28, 2026 confirmed that Inkscape MCP 2.0.0 runs in the conda environment. Neither the uv nor conda installation was repeated from scratch, so not every installation step has been verified.
 
-Earlier testing with Inkscape 1.4.4 on Windows verified command-line exports of an independent SVG to PNG and PDF. The PNG was viewed, while the PDF was checked only for file generation and its header. This confirms that the local export interface works. It does not replace verification of the MCP connection, live editing, or the complete example. Recheck interfaces and dependencies when the server version changes.
+Earlier testing with Inkscape 1.4.4 on Windows verified command-line PNG and PDF exports of an independent SVG. The PNG was viewed; the PDF was checked only for generation and its header. This confirms the local export interface, not all MCP file tools or the complete example.
+
+A live connection was briefly verified during local troubleshooting, but a later state had a working bus without registered Inkscape. Sustained reliability has not been verified. Given the extra bus and process management, this article recommends file processing rather than live drawing for everyday use. Recheck interfaces and dependencies after server-version changes.
 
 ## Summary
 
-The recommended workflow is to install Inkscape and Codex CLI, connect Inkscape MCP, and let Codex use the tools for drawing, editing, previewing, and exporting. You inspect and adjust the result in Inkscape, after which Codex reads the current document and selection before continuing with local changes.
+The recommended workflow is to let Codex generate or modify saved SVGs and use Inkscape MCP file interfaces or the Inkscape command line for processing, previews, and exports. Open the result in Inkscape for manual inspection and adjustment, save and close it, then return it to Codex for local changes. Live drawing on Windows is not recommended as the everyday default here; the bridge remains an optional experiment for specific needs.
 
 Commands are mainly used for installation, configuration, and starting Codex. Folder creation, opening drawings, and manual editing use the graphical interface. Codex and Inkscape handle the actual drawing and export operations. Keep editable originals and revised copies at each stage so that work can be continued or rolled back.
 

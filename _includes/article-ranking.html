@@ -1,0 +1,14 @@
+{% if jekyll.environment == 'production' and site.article_ranking.enabled and site.analytics.goatcounter.id and site.analytics.goatcounter.id != empty %}
+  <script
+    id="article-ranking-tracker"
+    defer
+    src="{{ '/assets/js/article-ranking.js' | relative_url }}"
+    data-index-url="{{ '/assets/js/data/article-index.json' | relative_url }}"
+    data-site-host="{{ site.url | split: '://' | last | split: '/' | first | escape }}"
+    data-layout="{{ page.layout | escape }}"
+    data-article-id="{{ page.translation_key | escape }}"
+    data-lang="{{ page.lang | default: site.lang | escape }}"
+    data-read-seconds="{{ site.article_ranking.read_seconds }}"
+    data-read-progress="{{ site.article_ranking.read_progress }}"
+  ></script>
+{% endif %}

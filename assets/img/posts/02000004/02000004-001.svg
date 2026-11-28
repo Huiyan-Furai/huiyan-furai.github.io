@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="760" height="780" viewBox="0 0 760 780" role="img" aria-labelledby="figure-title figure-desc">
+  <title id="figure-title">Independent objects and shared symbol instances</title>
+  <desc id="figure-desc">Panel a shows two server groups with independent geometry; only the second group is recolored. Panel b shows one original server symbol definition referenced by three use instances with independent text labels. Dashed lines denote references, not data flow. The visible definition preview also references the same symbol.</desc>
+  <metadata>Original vector illustration for article 02000004, created 2026-11-28. All pictorial geometry is original and schematic, not third-party artwork or a software screenshot. All labels remain editable text. No external images, fonts, scripts or network resources.</metadata>
+  <rect id="page-background" width="760" height="780" fill="#ffffff"/>
+  <defs><marker id="flow-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 10 5 0 10Z" fill="#263747"/></marker>
+    <symbol id="asset-server" viewBox="0 0 100 100"><title>Server</title><g fill="#e9f1f7" stroke="#356f95" stroke-width="2.2" stroke-linejoin="round"><rect x="20" y="10" width="60" height="80" rx="3"/><path d="M20 36H80 M20 63H80" fill="none"/><g fill="#356f95" stroke="none"><circle cx="31" cy="23" r="3"/><circle cx="31" cy="49" r="3"/><circle cx="31" cy="76" r="3"/></g></g></symbol></defs>
+  <text id="panel-a-label" x="30" y="40" fill="#263747" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" text-anchor="start">a.</text>
+  <text id="panel-a-heading" x="65" y="40" fill="#263747" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="600" text-anchor="start">Independent imported objects</text>
+  <g id="independent-server-a" transform="translate(106,68) scale(1.4)" fill="#e9f1f7" stroke="#356f95" stroke-width="2.2" stroke-linejoin="round"><rect id="independent-server-a-body" x="20" y="10" width="60" height="80" rx="3"/><path id="independent-server-a-bays" d="M20 36H80 M20 63H80" fill="none"/><g fill="#356f95" stroke="none"><circle cx="31" cy="23" r="3"/><circle cx="31" cy="49" r="3"/><circle cx="31" cy="76" r="3"/></g></g>
+  <g id="independent-server-b" transform="translate(500,68) scale(1.4)" fill="#edf4ef" stroke="#477964" stroke-width="2.2" stroke-linejoin="round"><rect id="independent-server-b-body" x="20" y="10" width="60" height="80" rx="3"/><path id="independent-server-b-bays" d="M20 36H80 M20 63H80" fill="none"/><g fill="#477964" stroke="none"><circle cx="31" cy="23" r="3"/><circle cx="31" cy="49" r="3"/><circle cx="31" cy="76" r="3"/></g></g>
+  <text id="independent-a-caption" x="176" y="238" fill="#263747" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="600" text-anchor="middle">Group A</text>
+  <text id="independent-b-caption" x="570" y="238" fill="#263747" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="600" text-anchor="middle">Group B</text>
+  <text id="independent-edit-note" x="380" y="120" fill="#263747" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="500" text-anchor="middle">Edit B only</text>
+  <path id="local-edit-arrow" d="M 435 140 H 505" fill="none" stroke="#477964" stroke-width="2" stroke-linejoin="round" marker-end="url(#flow-arrow)"/>
+  <text id="independent-note" x="380" y="282" fill="#263747" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" text-anchor="middle">Separate shapes and text</text>
+  <text id="panel-b-label" x="30" y="352" fill="#263747" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" text-anchor="start">b.</text>
+  <text id="panel-b-heading" x="65" y="352" fill="#263747" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="600" text-anchor="start">One definition, three instances</text>
+  <rect id="definition-boundary" x="266" y="377" width="228" height="130" fill="#e9f1f7" stroke="#356f95" stroke-width="2"/>
+  <use id="definition-preview" xlink:href="#asset-server" x="280" y="392" width="92" height="92"/>
+  <text id="definition-symbol-tag" x="425" y="422" fill="#263747" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="600" text-anchor="middle">&lt;symbol&gt;</text>
+  <text id="definition-name" x="425" y="452" fill="#263747" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" text-anchor="middle">Server</text>
+  <path id="reference-trunk" d="M 380 507 V 542" fill="none" stroke="#356f95" stroke-width="2" stroke-linejoin="round" stroke-dasharray="6 5"/>
+  <path id="reference-a" d="M 380 542 H 140 V 579" fill="none" stroke="#356f95" stroke-width="2" stroke-linejoin="round" stroke-dasharray="6 5"/>
+  <path id="reference-b" d="M 380 542 V 579" fill="none" stroke="#356f95" stroke-width="2" stroke-linejoin="round" stroke-dasharray="6 5"/>
+  <path id="reference-c" d="M 380 542 H 620 V 579" fill="none" stroke="#356f95" stroke-width="2" stroke-linejoin="round" stroke-dasharray="6 5"/>
+  <use id="linked-server-1" xlink:href="#asset-server" x="80" y="579" width="120" height="120"/>
+  <text id="instance-label-1" x="140" y="724" fill="#263747" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="600" text-anchor="middle">Node 1</text>
+  <use id="linked-server-2" xlink:href="#asset-server" x="320" y="579" width="120" height="120"/>
+  <text id="instance-label-2" x="380" y="724" fill="#263747" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="600" text-anchor="middle">Node 2</text>
+  <use id="linked-server-3" xlink:href="#asset-server" x="560" y="579" width="120" height="120"/>
+  <text id="instance-label-3" x="620" y="724" fill="#263747" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="600" text-anchor="middle">Node 3</text>
+  <text id="reference-note" x="380" y="762" fill="#263747" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" text-anchor="middle">Dashed: shared reference   |   Labels: independent text</text>
+</svg>

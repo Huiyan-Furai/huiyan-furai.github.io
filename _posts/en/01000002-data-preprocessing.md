@@ -124,7 +124,7 @@ After splitting, use training data as the main basis for exploring distributions
 
 ### 2.4. Use Validation Data to Guide Model Training
 
-The validation set helps answer this question: **Does the model's performance on data not used in the current training run suggest that preprocessing and training settings are appropriate?** It can guide adjustments to:
+The validation set helps answer this question: **Based on performance on data not used in the current training run, are the preprocessing and training settings appropriate?** It can guide adjustments to:
 
 - **Preprocessing:** For example, compare mean and median imputation to determine which works better with the current model.
 - **Model training settings:** Usually called **hyperparameters**, such as learning rate, number of training epochs, and maximum tree depth. Try different settings, train each model on training data, and select based on validation results.[^hyperparameters]
@@ -571,7 +571,7 @@ Monitor **distribution shift**, where production data differ in distribution fro
 Finish with this checklist:
 
 - Do any inputs contain information unavailable at prediction time?
-- Do related samples, augmented variants, patients, or neighboring windows cross splits?
+- Do samples from the same source, augmented versions, records from the same patient, or neighboring windows cross dataset splits?
 - Are imputation, scaling, vocabularies, projections, and feature selection fitted only on training data?
 - Are class resampling and random augmentation limited to training?
 - Are there defined rules for new categories, missing fields, empty text, short audio, and insufficient history?
@@ -591,7 +591,7 @@ In practice, start with a baseline combining an appropriate split, simple prepro
 
 Figures 1–4 are original teaching diagrams, not real samples, research results, or software screenshots. Figure 2 uses a programmatically drawn car scene. Chinese text in Figure 3 is the example input; its IDs and labels come from the specified toy vocabulary, not an actual pretrained model. The other figure annotations are in English.
 
-The [figure-generation script](/assets/files/01000002/01000002-001.py) uses the Python standard library and was run with Python 3.14.7. Bounding-box flips, input/label lengths, and time-window boundaries were checked. From the repository root, run `python assets/files/01000002/01000002-001.py` to regenerate the four SVGs in this article’s image directory and print the example coordinates and sequences. Back up manual edits first. The figures were rendered and inspected with Inkscape 1.4.4.
+The [figure-generation script](/assets/files/01000002/01000002-001.py) uses only the Python standard library and was run with Python 3.14.7. Bounding-box flips, input/label lengths, and time-window boundaries were checked. From the repository root, run `python assets/files/01000002/01000002-001.py` to regenerate the four SVGs in this article’s image directory and print the example coordinates and sequences. Back up manual edits first. The figures were rendered and inspected with Inkscape 1.4.4.
 
 ## References
 

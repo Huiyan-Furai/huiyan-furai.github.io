@@ -392,7 +392,7 @@ An Actions workflow typically checks out the repository, installs dependencies, 
 
 ![The GitHub repository's Pages settings: Source under Build and deployment is set to GitHub Actions, the live site address appears above, and the most recently used Build and Deploy workflow is listed below](/assets/img/posts/02000003/02000003-008.png)
 
-_**Figure 3. GitHub Pages publishing source and site status.** In the repository settings screenshot supplied by the author, `Source` is set to `GitHub Actions`, the live site address appears above, and the most recently used `Build and Deploy` workflow is listed below. This screenshot does not include Actions run details. Check the corresponding run to confirm the build and deployment results._
+_**Figure 3. GitHub Pages publishing source and site status.** In the repository settings screenshot supplied by the author, `Source` is set to `GitHub Actions`, the live site address appears above, and the most recently used `Build and Deploy` workflow is listed below. The screenshot does not show the Actions run details. Open the corresponding run to verify the build and deployment stages._
 
 Open the Actions page, find the run associated with this push, and confirm that both the build and deployment stages succeeded. Then visit the address shown in the Pages settings. If a stage fails, inspect that step and its logs. Uploaded files alone do not mean the website has been published.[^pages-source]
 
@@ -413,7 +413,7 @@ git push
 
 Adjust the staged paths to match the changes. For example, changes to pages, templates, or data also require selecting the corresponding `_tabs/`, `_includes/`, or `_data/` files. Run the applicable local checks before committing, then check Actions and the live pages after pushing.
 
-The setup steps and example configuration in this article are based on official documentation and should not be treated as fully reproduced on every operating system and template version. During the earlier local checks on Windows, the production build, content naming checks, numbered post checks, and bilingual checks completed. HTMLProofer could not load `libcurl` on this machine, so it did not complete and full local validation has not passed. Those checks did not include initialization, commits, authentication, remote pushing, or live deployment. A successful local build does not mean the website has been published.
+The setup steps and example configuration in this article are based on official documentation and should not be treated as fully reproduced on every operating system and template version. During the earlier local checks on Windows, the production build, content naming checks, numbered post checks, and bilingual checks completed. HTMLProofer could not load `libcurl` on this machine, so that check did not complete and full local validation remains incomplete. Those checks did not include initialization, commits, authentication, remote pushing, or live deployment. A successful local build does not establish that the website has been published.
 
 ## 7. Common Problems and Maintenance Boundaries
 

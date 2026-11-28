@@ -191,7 +191,7 @@ These paradigms describe different aspects of labels, learning signals, and feed
 | Deep Q-learning from Demonstrations (DQfD) | Supervised learning + reinforcement learning | Learn from demonstrated actions while using rewards and temporal-difference targets to estimate action values. The objectives are combined during training.[^dqfd] |
 | The original AlphaGo | Supervised learning → reinforcement learning | Learn moves from human games, then improve through self-play in a later training stage.[^alphago] |
 | Self-supervised pretraining followed by classification fine-tuning | Self-supervised learning → supervised learning | First learn representations from constructed targets, then train on labeled classification data. BERT is a representative example.[^bert] |
-| Semi-supervised self-training | Supervised learning components + unlabeled data | Train a classifier on labeled examples, generate pseudo-labels for unlabeled examples, and continue training.[^semi] |
+| Semi-supervised self-training | Supervised learning components + unlabeled data | Train a classifier on labeled examples, generate pseudo-labels for unlabeled examples, and continue training. The overall procedure is semi-supervised learning.[^semi] |
 
 ![Labels, unlabeled samples, constructed targets, and rewards illustrate learning signals; two chains show staged combinations.](/assets/img/posts/01000001/01000001-005.svg)
 
@@ -278,7 +278,7 @@ _**Figure 9. Expanding-window validation for time series.** The training windows
 
 Generative tasks produce sequences or samples rather than selecting an answer from a fixed set. Common approaches include autoregressive generation, variational autoencoders (VAEs),[^vae] generative adversarial networks (GANs),[^gan] and diffusion models. A representative diffusion approach learns a denoising process and generates images step by step. Pony Diffusion V6 XL is one model to explore as an example.[^pony-v6][^glossary][^diffusion]
 
-Generation and classification can share pretrained representations. Assess generated content for factual accuracy and task quality as well as fluency, using more than a few showcase examples.
+Generation and classification are not completely separate: the same pretrained representations can support several tasks. Fluent generation does not establish factual accuracy, and a few showcase examples are insufficient for judging system quality.
 
 ![Four pixel grids progress from noise to a simple cat face as a conceptual denoising illustration, not actual generative-model output.](/assets/img/posts/01000001/01000001-010.svg)
 
@@ -386,7 +386,7 @@ One guiding principle ties these ideas together:
 
 ## Figure Notes
 
-Figures 4–13 are original teaching illustrations, not real research data or software screenshots. Figure 7 runs K-means and DBSCAN, Figure 8 computes PCA, and Figure 6 fits a regression line to synthetic samples. The other figures are conceptual diagrams or analytic examples. Figure 10 uses the denoising schematic alternative; Pony Diffusion was not run.
+Figures 4–13 are original teaching illustrations, not real research data or software screenshots. Figure 7 runs K-means and DBSCAN, Figure 8 computes PCA, and Figure 6 fits a regression line to synthetic samples. The other figures are conceptual diagrams or analytic examples. Figure 10 is a denoising schematic; Pony Diffusion was not run.
 
 The [figure-generation script](/assets/files/01000001/01000001-001.py) preserves synthetic data, random seeds, calculations, and drawing steps. It was run with Python 3.8.18, NumPy 1.24.3, and scikit-learn 1.3.0. From the repository root in an environment with those dependencies, run `python assets/files/01000001/01000001-001.py` to regenerate Figures 4–13 in this article’s image directory and print clustering and PCA results. This overwrites the corresponding SVGs; back up manual edits first. The figures were rendered and inspected with Inkscape 1.4.4.
 

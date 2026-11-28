@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="840" height="920" viewBox="0 0 840 920" role="img" aria-labelledby="figure-title figure-desc">
+  <title id="figure-title">Asset inputs, reuse interfaces and editable source files</title>
+  <desc id="figure-desc">Three schematic workflows show local asset files entering Inkscape Symbols, a draw.io custom library, and the Blender Asset Browser. Inkscape retains an SVG drawing, draw.io retains a drawio document distinct from its XML library, and Blender retains a blend scene. These are conceptual interfaces, not screenshots or evidence of installation.</desc>
+  <metadata>Original vector illustration for article 02000004, created 2026-11-28. All pictorial geometry is original and schematic, not third-party artwork or a software screenshot. All labels remain editable text. No external images, fonts, scripts or network resources.</metadata>
+  <rect id="page-background" width="840" height="920" fill="#ffffff"/>
+  <defs><marker id="flow-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 10 5 0 10Z" fill="#263747"/></marker>
+    <symbol id="asset-server" viewBox="0 0 100 100"><title>Server</title><g fill="#e9f1f7" stroke="#356f95" stroke-width="2.2" stroke-linejoin="round"><rect x="20" y="10" width="60" height="80" rx="3"/><path d="M20 36H80 M20 63H80" fill="none"/><g fill="#356f95" stroke="none"><circle cx="31" cy="23" r="3"/><circle cx="31" cy="49" r="3"/><circle cx="31" cy="76" r="3"/></g></g></symbol></defs>
+  <text id="column-input" x="122" y="32" fill="#263747" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="600" text-anchor="middle">Local asset</text>
+  <text id="column-reuse" x="415" y="32" fill="#263747" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="600" text-anchor="middle">Reuse in tool</text>
+  <text id="column-source" x="714" y="32" fill="#263747" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="600" text-anchor="middle">Keep editable</text>
+  <text id="panel-a-label" x="30" y="85" fill="#263747" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" text-anchor="start">a.</text>
+  <text id="panel-a-heading" x="65" y="85" fill="#263747" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="600" text-anchor="start">Inkscape</text>
+  <path id="a-input-flow" d="M 196 192 H 280" fill="none" stroke="#263747" stroke-width="2" stroke-linejoin="round" marker-end="url(#flow-arrow)"/>
+  <path id="a-output-flow" d="M 550 192 H 625" fill="none" stroke="#263747" stroke-width="2" stroke-linejoin="round" marker-end="url(#flow-arrow)"/>
+  <rect id="a-library-frame" x="288" y="124" width="250" height="139" fill="#f5f7f9" stroke="#92a1ac" stroke-width="2"/>
+  <text id="panel-b-label" x="30" y="365" fill="#263747" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" text-anchor="start">b.</text>
+  <text id="panel-b-heading" x="65" y="365" fill="#263747" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="600" text-anchor="start">draw.io</text>
+  <path id="b-input-flow" d="M 196 472 H 280" fill="none" stroke="#263747" stroke-width="2" stroke-linejoin="round" marker-end="url(#flow-arrow)"/>
+  <path id="b-output-flow" d="M 550 472 H 625" fill="none" stroke="#263747" stroke-width="2" stroke-linejoin="round" marker-end="url(#flow-arrow)"/>
+  <rect id="b-library-frame" x="288" y="404" width="250" height="139" fill="#f5f7f9" stroke="#92a1ac" stroke-width="2"/>
+  <text id="panel-c-label" x="30" y="645" fill="#263747" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" text-anchor="start">c.</text>
+  <text id="panel-c-heading" x="65" y="645" fill="#263747" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="600" text-anchor="start">Blender</text>
+  <path id="c-input-flow" d="M 196 752 H 280" fill="none" stroke="#263747" stroke-width="2" stroke-linejoin="round" marker-end="url(#flow-arrow)"/>
+  <path id="c-output-flow" d="M 550 752 H 625" fill="none" stroke="#263747" stroke-width="2" stroke-linejoin="round" marker-end="url(#flow-arrow)"/>
+  <rect id="c-library-frame" x="288" y="684" width="250" height="139" fill="#f5f7f9" stroke="#92a1ac" stroke-width="2"/>
+  <g id="svg-library-file"><path d="M78 114 H146 L166 134 V224 H78 Z" fill="#e9f1f7" stroke="#263747" stroke-width="2"/><path d="M146 114 V134 H166" fill="none" stroke="#263747" stroke-width="2"/></g>
+  <text id="svg-library-file-type" x="122" y="182" fill="#263747" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="600" text-anchor="middle">SVG</text>
+  <text id="svg-library-filename" x="122" y="252" fill="#263747" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" text-anchor="middle">symbols.svg</text>
+  <use id="inkscape-symbol-tile" xlink:href="#asset-server" x="313" y="138" width="96" height="96"/>
+  <use id="inkscape-symbol-tile-2" xlink:href="#asset-server" x="419" y="138" width="96" height="96"/>
+  <text id="inkscape-symbol-interface" x="413" y="288" fill="#263747" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" text-anchor="middle">Symbols</text>
+  <use id="inkscape-drawing-server" xlink:href="#asset-server" x="650" y="124" width="117" height="117"/>
+  <text id="inkscape-svg-source" x="714" y="266" fill="#263747" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="600" text-anchor="middle">edited.svg</text>
+  <g id="drawio-library-file"><path d="M78 394 H146 L166 414 V504 H78 Z" fill="#e9f1f7" stroke="#263747" stroke-width="2"/><path d="M146 394 V414 H166" fill="none" stroke="#263747" stroke-width="2"/></g>
+  <text id="drawio-library-file-type" x="122" y="462" fill="#263747" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="600" text-anchor="middle">XML</text>
+  <text id="drawio-library-filename" x="122" y="532" fill="#263747" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" text-anchor="middle">library.xml</text>
+  <rect id="drawio-library-item-0" x="312" y="439" width="52" height="40" fill="#e9f1f7" stroke="#356f95" stroke-width="2"/>
+  <rect id="drawio-library-item-1" x="387" y="439" width="52" height="40" fill="#e9f1f7" stroke="#356f95" stroke-width="2"/>
+  <rect id="drawio-library-item-2" x="462" y="439" width="52" height="40" fill="#e9f1f7" stroke="#356f95" stroke-width="2"/>
+  <path id="drawio-library-line" d="M 364 459 H 387 M 439 459 H 462" fill="none" stroke="#356f95" stroke-width="2" stroke-linejoin="round"/>
+  <text id="drawio-interface" x="413" y="568" fill="#263747" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" text-anchor="middle">Custom library</text>
+  <rect id="drawio-node-1" x="658" y="415" width="44" height="35" fill="#e9f1f7" stroke="#356f95" stroke-width="2"/>
+  <rect id="drawio-node-2" x="727" y="467" width="44" height="35" fill="#edf4ef" stroke="#477964" stroke-width="2"/>
+  <path id="drawio-native-edge" d="M 680 450 V 484 H 727" fill="none" stroke="#263747" stroke-width="2" stroke-linejoin="round" marker-end="url(#flow-arrow)"/>
+  <text id="drawio-source" x="714" y="546" fill="#263747" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="600" text-anchor="middle">diagram.drawio</text>
+  <g id="blend-library-file"><path d="M78 674 H146 L166 694 V784 H78 Z" fill="#edf4ef" stroke="#263747" stroke-width="2"/><path d="M146 674 V694 H166" fill="none" stroke="#263747" stroke-width="2"/></g>
+  <text id="blend-library-file-type" x="122" y="742" fill="#263747" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="600" text-anchor="middle">BLEND</text>
+  <text id="blend-library-filename" x="122" y="812" fill="#263747" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" text-anchor="middle">assets.blend</text>
+  <g id="blender-asset-preview" transform="translate(322,698) scale(0.9)" stroke="#477964" stroke-width="2" stroke-linejoin="round"><path d="M0 22 34 3 68 22 34 41Z" fill="#d8e9df"/><path d="M0 22V65L34 84V41Z" fill="#edf4ef"/><path d="M34 41 68 22V65L34 84Z" fill="#b9d3c3"/></g>
+  <g id="blender-asset-preview-2" transform="translate(433,698) scale(0.9)" stroke="#477964" stroke-width="2" stroke-linejoin="round"><path d="M0 22 34 3 68 22 34 41Z" fill="#d8e9df"/><path d="M0 22V65L34 84V41Z" fill="#edf4ef"/><path d="M34 41 68 22V65L34 84Z" fill="#b9d3c3"/></g>
+  <text id="blender-interface" x="413" y="848" fill="#263747" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" text-anchor="middle">Asset Browser</text>
+  <path id="scene-ground" d="M 645 778 713 811 789 772" fill="none" stroke="#92a1ac" stroke-width="2" stroke-linejoin="round"/>
+  <g id="blender-scene-object" transform="translate(684,693) scale(0.9)" stroke="#477964" stroke-width="2" stroke-linejoin="round"><path d="M0 22 34 3 68 22 34 41Z" fill="#d8e9df"/><path d="M0 22V65L34 84V41Z" fill="#edf4ef"/><path d="M34 41 68 22V65L34 84Z" fill="#b9d3c3"/></g>
+  <path id="scene-camera" d="M 637 723 L 654 715 V 739 Z M 654 723 H 668" fill="none" stroke="#263747" stroke-width="2" stroke-linejoin="round"/>
+  <text id="blend-scene-source" x="714" y="844" fill="#263747" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="600" text-anchor="middle">scene.blend</text>
+  <text id="schematic-note" x="420" y="896" fill="#263747" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" text-anchor="middle">Conceptual workflows; not software screenshots</text>
+</svg>

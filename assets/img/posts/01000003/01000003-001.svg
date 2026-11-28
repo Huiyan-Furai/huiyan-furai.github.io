@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="850" viewBox="0 0 760 850" role="img" aria-labelledby="figure-title figure-desc">
+  <title id="figure-title">Training changes weights; inference uses them</title>
+  <desc id="figure-desc">Panel a shows training data used to update model parameters and produce trained weights. Panel b shows a prompt and reference material passing through the trained model to produce an answer. The trained weights are reused without being updated during ordinary inference.</desc>
+  <defs>
+    <marker id="flow-arrow" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
+      <path d="M0 0 9 4.5 0 9Z" fill="#526478"/>
+    </marker>
+    <style>
+      text { font-family: 'DejaVu Sans', Arial, sans-serif; fill: #182b40; font-size: 24px; }
+      .heading { font-size: 27px; font-weight: 700; }
+      .label { font-weight: 700; }
+      .flow { fill: none; stroke: #526478; stroke-width: 2.5; marker-end: url(#flow-arrow); }
+      .edge { stroke: #7d9bb8; stroke-width: 2; }
+      .node { fill: #e3effa; stroke: #326790; stroke-width: 2.5; }
+    </style>
+  </defs>
+  <rect width="760" height="850" fill="#fff"/>
+  <g id="training-panel">
+    <text x="30" y="49" class="heading">a.</text>
+    <text x="73" y="49" class="heading">Training</text>
+    <g id="training-data">
+      <path d="M55 104H155L185 134V258H55Z" fill="#f1f5f9" stroke="#526478" stroke-width="2.5"/>
+      <path d="M155 104V134H185" fill="none" stroke="#526478" stroke-width="2.5"/>
+      <text x="75" y="165">Texts</text>
+      <path d="M76 183H160M76 198H151M76 213H160M76 228H141" stroke="#9aabba" stroke-width="3"/>
+      <text x="120" y="298" text-anchor="middle" class="label">Training data</text>
+    </g>
+    <path d="M204 183H277" class="flow"/>
+    <g id="parameter-update">
+      <g class="edge">
+        <path d="M312 133 380 113 448 133M312 133 380 183 448 233M312 233 380 113 448 233M312 233 380 253 448 233M312 133 380 253 448 133M312 233 380 183 448 133" fill="none"/>
+      </g>
+      <g class="node">
+        <circle cx="312" cy="133" r="14"/><circle cx="312" cy="233" r="14"/>
+        <circle cx="380" cy="113" r="14"/><circle cx="380" cy="183" r="14"/><circle cx="380" cy="253" r="14"/>
+        <circle cx="448" cy="133" r="14"/><circle cx="448" cy="233" r="14"/>
+      </g>
+      <text x="380" y="298" text-anchor="middle" class="label">Update weights</text>
+      <text x="380" y="334" text-anchor="middle">Learn from data</text>
+    </g>
+    <path d="M482 183H553" class="flow"/>
+    <g id="trained-weights">
+      <rect x="574" y="108" width="130" height="150" rx="3" fill="#eff6f2" stroke="#38765a" stroke-width="2.5"/>
+      <g fill="#a0c6ae" stroke="#fff" stroke-width="3">
+        <path d="M592 128H624V160H592ZM624 128H656V160H624ZM656 128H688V160H656ZM592 160H624V192H592ZM624 160H656V192H624ZM656 160H688V192H656ZM592 192H624V224H592ZM624 192H656V224H624ZM656 192H688V224H656Z"/>
+      </g>
+      <path d="M624 128H656V160H624ZM592 160H624V192H592ZM656 192H688V224H656Z" fill="#38765a" stroke="#fff" stroke-width="3"/>
+      <text x="639" y="298" text-anchor="middle" class="label">Trained weights</text>
+    </g>
+  </g>
+  <g id="inference-panel">
+    <text x="30" y="420" class="heading">b.</text>
+    <text x="73" y="420" class="heading">Inference</text>
+    <path d="M639 320V465H380V539" class="flow" stroke-dasharray="7 6"/>
+    <text x="394" y="505">Reuse weights</text>
+    <g id="inference-input">
+      <path d="M55 563H155L185 593V717H55Z" fill="#f1f5f9" stroke="#526478" stroke-width="2.5"/>
+      <path d="M155 563V593H185" fill="none" stroke="#526478" stroke-width="2.5"/>
+      <text x="73" y="625">Prompt</text>
+      <text x="73" y="660">+ sources</text>
+      <text x="120" y="758" text-anchor="middle" class="label">Input</text>
+    </g>
+    <path d="M204 640H277" class="flow"/>
+    <g id="inference-model">
+      <g class="edge">
+        <path d="M312 590 380 570 448 590M312 590 380 640 448 690M312 690 380 570 448 690M312 690 380 710 448 690M312 590 380 710 448 590M312 690 380 640 448 590" fill="none"/>
+      </g>
+      <g class="node">
+        <circle cx="312" cy="590" r="14"/><circle cx="312" cy="690" r="14"/>
+        <circle cx="380" cy="570" r="14"/><circle cx="380" cy="640" r="14"/><circle cx="380" cy="710" r="14"/>
+        <circle cx="448" cy="590" r="14"/><circle cx="448" cy="690" r="14"/>
+      </g>
+      <text x="380" y="758" text-anchor="middle" class="label">Trained model</text>
+    </g>
+    <path d="M482 640H553" class="flow"/>
+    <g id="inference-output">
+      <path d="M574 563H674L704 593V717H574Z" fill="#eff6f2" stroke="#38765a" stroke-width="2.5"/>
+      <path d="M674 563V593H704" fill="none" stroke="#38765a" stroke-width="2.5"/>
+      <text x="592" y="625">Answer</text>
+      <path d="M594 649H682M594 667H674M594 685H664" stroke="#87ac96" stroke-width="3"/>
+      <text x="639" y="758" text-anchor="middle" class="label">Output</text>
+    </g>
+    <text x="380" y="820" text-anchor="middle">Weights stay fixed during ordinary inference.</text>
+  </g>
+</svg>

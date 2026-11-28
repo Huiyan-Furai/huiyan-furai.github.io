@@ -30,3 +30,6 @@ assets/js/dist
 *~
 .DS_Store
 Thumbs.db
+
+# Generated ranking snapshot; restored by Actions, never credentials or raw sessions.
+_data/article_ranking.json

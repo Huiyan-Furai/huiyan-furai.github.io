@@ -58,10 +58,7 @@ analytics:
   google:
     id: # fill in your Google Analytics ID
   goatcounter:
-    id: # fill in your GoatCounter ID
-  umami:
-    id: # fill in your Umami ID
-    domain: # fill in your Umami domain
+    id: liuqiaokun # fill in your GoatCounter ID
   matomo:
     id: # fill in your Matomo ID
     domain: # fill in your Matomo domain
@@ -69,6 +66,30 @@ analytics:
     id: # fill in your Cloudflare Web Analytics token
   fathom:
     id: # fill in your Fathom Site ID
+
+# Homepage ranking. Authors' visits are counted like all other visits.
+# Uses GoatCounter's native visit/session rules, not a custom revisit timer.
+# Requires analytics.goatcounter.id and a GOATCOUNTER_API_TOKEN Actions secret
+# with Statistics permission. Individual pageviews/CSV export are not needed.
+article_ranking:
+  enabled: true
+  tracking_since: "2026-11-28"
+  utc_offset: "+08:00" # Also set the GoatCounter account timezone to Asia/Shanghai.
+  read_seconds: 30
+  read_progress: 0.5
+  recent_days: 90
+  quality_days: 30
+  heat_half_life_days: 14
+  fresh_half_life_days: 14
+  heat_scale: 20
+  lifetime_scale: 200
+  prior_visits: 20
+  default_read_rate: 0.4
+  weights:
+    heat: 0.50
+    quality: 0.25
+    lifetime: 0.15
+    freshness: 0.10
 
 # Page views settings
 pageviews:

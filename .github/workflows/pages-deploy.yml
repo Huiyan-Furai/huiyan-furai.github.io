@@ -12,6 +12,10 @@ on:
   # Allows you to run this workflow manually from the Actions tab
   workflow_dispatch:
 
+  # 03:23 Asia/Shanghai. Rebuild the static ranking once per day.
+  schedule:
+    - cron: "23 19 * * *"
+
 permissions:
   contents: read
   pages: write
@@ -44,6 +48,30 @@ jobs:
         with:
           ruby-version: 3.4
           bundler-cache: true
+
+      - name: Restore article ranking snapshot
+        continue-on-error: true
+        uses: actions/cache/restore@v5
+        with:
+          path: _data/article_ranking.json
+          key: article-ranking-goatcounter-v3-${{ github.repository_id }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            article-ranking-goatcounter-v3-${{ github.repository_id }}-
+
+      - name: Update article ranking
+        id: ranking
+        continue-on-error: true
+        run: bundle exec ruby tools/update_goatcounter_ranking.rb
+        env:
+          GOATCOUNTER_API_TOKEN: ${{ secrets.GOATCOUNTER_API_TOKEN }}
+
+      - name: Save article ranking snapshot
+        continue-on-error: true
+        if: steps.ranking.outcome == 'success' && hashFiles('_data/article_ranking.json') != ''
+        uses: actions/cache/save@v5
+        with:
+          path: _data/article_ranking.json
+          key: article-ranking-goatcounter-v3-${{ github.repository_id }}-${{ github.run_id }}-${{ github.run_attempt }}
 
       - name: Check content naming
         run: |

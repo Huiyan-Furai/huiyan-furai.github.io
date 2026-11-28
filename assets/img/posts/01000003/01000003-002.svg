@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="1140" viewBox="0 0 800 1140" role="img" aria-labelledby="figure-title figure-desc">
+  <title id="figure-title">Components of a hypothetical course-material assistant</title>
+  <desc id="figure-desc">A user gives a task to an application. The application builds context for a model and handles its answers or tool requests. Skills supply reusable instructions. Retrieval returns source passages for RAG; execution tools return action results. MCP is an optional protocol at the connection to external services. The application checks permissions before execution.</desc>
+  <defs>
+    <marker id="flow-arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
+      <path d="M0 0 10 5 0 10Z" fill="#526478"/>
+    </marker>
+    <style>
+      text { font-family: 'DejaVu Sans', Arial, sans-serif; fill: #182b40; font-size: 26px; }
+      .heading { font-size: 28px; font-weight: 700; }
+      .label { font-weight: 700; }
+      .small { font-size: 24px; }
+      .flow { fill: none; stroke: #526478; stroke-width: 2.5; marker-end: url(#flow-arrow); }
+    </style>
+  </defs>
+  <rect width="800" height="1140" fill="#fff"/>
+  <g id="user">
+    <circle cx="145" cy="57" r="24" fill="#e3effa" stroke="#326790" stroke-width="2.5"/>
+    <path d="M96 128V116C96 73 194 73 194 116V128Z" fill="#e3effa" stroke="#326790" stroke-width="2.5"/>
+    <text x="145" y="166" class="label" text-anchor="middle">User</text>
+  </g>
+  <g id="skills">
+    <path d="M489 25H701L733 57V174H489Z" fill="#fbf5e8" stroke="#ab8140" stroke-width="2.5"/>
+    <path d="M701 25V57H733" fill="none" stroke="#ab8140" stroke-width="2.5"/>
+    <text x="510" y="66" class="heading">Skills</text>
+    <text x="510" y="103">SKILL.md</text>
+    <text x="510" y="144" class="small">Rules + templates</text>
+  </g>
+  <path d="M104 188V292" class="flow"/>
+  <text x="119" y="232">Task</text>
+  <path d="M296 292V109H208" class="flow"/>
+  <text x="310" y="232">Answer</text>
+  <path d="M610 188V292" class="flow" stroke-dasharray="7 6"/>
+  <text x="625" y="232" class="small">Load</text>
+  <g id="application">
+    <rect x="35" y="302" width="730" height="382" rx="5" fill="#f7f9fc" stroke="#526478" stroke-width="2.5"/>
+    <text x="60" y="345" class="heading">Application / orchestration</text>
+    <g id="assembled-context">
+      <path d="M63 380H328L353 405V546H63Z" fill="#fff" stroke="#526478" stroke-width="2"/>
+      <path d="M328 380V405H353" fill="none" stroke="#526478" stroke-width="2"/>
+      <text x="83" y="419" class="label">Context</text>
+      <text x="83" y="456" class="small">Task + instructions</text>
+      <text x="83" y="490" class="small">Source passages</text>
+      <text x="83" y="524" class="small">History + tool results</text>
+    </g>
+    <path d="M369 427H489" class="flow"/>
+    <text x="429" y="407" text-anchor="middle" class="small">Input</text>
+    <g id="model">
+      <ellipse cx="616" cy="447" rx="111" ry="62" fill="#e3effa" stroke="#326790" stroke-width="2.5"/>
+      <text x="616" y="456" text-anchor="middle" class="heading">Model</text>
+    </g>
+    <path d="M616 523V584H340" class="flow"/>
+    <text x="605" y="621" text-anchor="middle" class="small">Answer / tool request</text>
+    <text x="62" y="583" class="label">Handle response</text>
+    <text x="62" y="653" class="small">Select next step · check permissions · call services</text>
+  </g>
+  <g id="service-connections">
+    <path d="M98 694V903" class="flow"/>
+    <path d="M330 903V694" class="flow"/>
+    <path d="M470 694V903" class="flow"/>
+    <path d="M702 903V694" class="flow"/>
+    <rect x="48" y="742" width="704" height="63" rx="4" fill="#fff" stroke="#7c8a9a" stroke-width="2" stroke-dasharray="8 6"/>
+    <text x="400" y="782" text-anchor="middle">MCP: optional service-connection protocol</text>
+    <text x="111" y="847" class="small">Query</text>
+    <text x="317" y="882" class="small" text-anchor="end">Passages</text>
+    <text x="483" y="847" class="small">Call</text>
+    <text x="689" y="882" class="small" text-anchor="end">Result</text>
+  </g>
+  <g id="retrieval-service">
+    <path d="M53 934C53 914 362 914 362 934V1037C362 1061 53 1061 53 1037Z" fill="#eff6f2" stroke="#38765a" stroke-width="2.5"/>
+    <path d="M53 934C53 958 362 958 362 934" fill="none" stroke="#38765a" stroke-width="2.5"/>
+    <text x="208" y="988" text-anchor="middle" class="label">Retrieval</text>
+    <text x="208" y="1024" text-anchor="middle" class="small">Course materials</text>
+    <text x="208" y="1100" text-anchor="middle">RAG supplies sources</text>
+  </g>
+  <g id="execution-service">
+    <rect x="438" y="920" width="309" height="131" rx="3" fill="#e3effa" stroke="#326790" stroke-width="2.5"/>
+    <path d="M460 942 472 954 460 966M484 966H507" fill="none" stroke="#326790" stroke-width="2.5"/>
+    <text x="592" y="988" text-anchor="middle" class="label">Execution tools</text>
+    <text x="592" y="1024" text-anchor="middle" class="small">Calculator / files</text>
+    <text x="592" y="1100" text-anchor="middle">Tools perform actions</text>
+  </g>
+</svg>
