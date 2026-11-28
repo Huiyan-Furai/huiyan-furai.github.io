@@ -36,7 +36,9 @@ For example, after you change a post's title, rebuilding updates the post page a
 
 Here, “static” means that the published files are generated at build time. It does not mean that pages can only display text. Browser scripts can still provide search, theme switching, and other interactions. Features that require a continuously running server program, account storage, or database writes need a separate backend. Pages is not a general-purpose application server.[^pages]
 
-> [Image placeholder 01: Draw a flowchart showing local editing → committing to a GitHub repository → Actions build → Pages deployment → reader access. Distinguish source files from build output and show local preview as a separate checking step.]
+![Local preview and publishing workflow: Jekyll and Chirpy render local source files for browser preview; local commits are pushed to a GitHub repository, built and checked by Actions, and deployed to GitHub Pages for readers](/assets/img/posts/02000003/02000003-001.svg)
+
+_**Figure 1. Local preview and website publishing.** **a.** Jekyll and Chirpy render local source files for checking in a local browser. **b.** After the source files are committed and pushed, Actions reads the repository, builds and checks the site, uploads the static site artifact, and deploys it to Pages. Blue indicates source files, and green indicates generated output and hosting. Neither local preview nor a local commit alone updates the live website. The browsers are schematic illustrations, not screenshots._
 
 ### 1.2. Git and GitHub Are Different
 
@@ -85,9 +87,15 @@ Choose a template to match how your content is organized before considering colo
 
 These suitability suggestions are judgments based on each project's positioning, not rankings of features or quality. Their configuration and deployment methods differ. Changing the theme name alone does not complete a migration.
 
+More themes can be found in [GitHub's jekyll-theme topic directory](https://github.com/topics/jekyll-theme). It collects repositories carrying that topic and serves as a discovery starting point, not a certification of GitHub Pages compatibility or quality. Check each project's demo, installation documentation, maintenance status, and deployment method before choosing.
+
 For a website combining professional study notes and personal content, I would start with Chirpy and use categories and tags to distinguish topics. I would prioritize documentation-oriented or academic starters only if a structured knowledge base or academic presentation became the main goal.
 
-> [Image placeholder 02: Place screenshots of the four official demo sites' homepages or navigation structures side by side. Highlight the post timeline, portfolio links, chapter navigation, and academic information areas. Attribute screenshots when adding them and check the projects' license requirements.]
+![Screenshots of four official Jekyll theme demo sites: a shows Chirpy's post list and sidebar, b shows the Minimal Mistakes introduction and example navigation, c shows Just the Docs chapter navigation and documentation, and d shows the al-folio profile and academic navigation](/assets/img/posts/02000003/02000003-002.png)
+
+_**Figure 2. Interface examples of four Jekyll themes.** **a.** Chirpy's post list and category links. **b.** The Minimal Mistakes introduction homepage and example navigation. **c.** Just the Docs chapter navigation, search, and documentation. **d.** The al-folio profile and academic navigation._
+
+Screenshot sources: [Chirpy](https://chirpy.cotes.page/), [Minimal Mistakes](https://mmistakes.github.io/minimal-mistakes/), [Just the Docs](https://just-the-docs.com/), and [al-folio](https://alshedivat.github.io/al-folio/). Page designs, text, and images belong to the respective projects and their original authors.
 
 Before choosing, check four things: whether the official demo suits your reading preferences, whether you can follow the installation documentation, whether the deployment workflow suits your needs, and whether you can continue upgrading after customization. Retain any license and copyright notices required by the template.
 
@@ -101,6 +109,8 @@ GitHub Pages primarily distinguishes user or organization sites from project sit
 | Project site | `personal-notes` | `https://yourname.github.io/personal-notes/` |
 
 For a long-term personal website, I suggest starting with a user site because the address is simpler. Choose a project site if you already have a user site or want a separate site for a particular project.
+
+The default `github.io` address is determined by the repository owner, which can be a personal account or an organization. For example, to use `https://huiyan-furai.github.io`, create the `huiyan-furai.github.io` repository under a `Huiyan-Furai` account or organization you control. Creating a repository with that name under another account, or only changing `_config.yml`, does not give you that root address. If the owner's name contains uppercase letters, use lowercase for the site repository name. See [GitHub's instructions for creating a Pages site](https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site).
 
 In Jekyll, `url` specifies the domain portion, while `baseurl` specifies the subpath where the site is deployed. These represent different parts of a Uniform Resource Locator (URL).[^jekyll-config]
 
@@ -257,33 +267,153 @@ If the template provides additional test scripts, run them according to its inst
 
 GitHub Actions is GitHub's workflow automation service. Here, it automatically builds and publishes the website after changes are pushed, avoiding manual uploads of generated files. Pages also supports publishing from a branch, but this article consistently uses the template's Actions workflow.[^pages-source]
 
-### 6.1. Select the Publishing Source
+### 6.1. Determine the Repository Owner and Remote Repository
+
+If the website is already organized locally, there is no need to create another site from Starter. Upload the existing source files directly to GitHub. For the example target address `https://huiyan-furai.github.io`, the remote repository should be `Huiyan-Furai/huiyan-furai.github.io`, and the signed-in account must have permission to push to it. [GitHub's documentation on adding locally hosted code](https://docs.github.com/en/migrations/importing-source-code/using-the-command-line-to-import-source-code/adding-locally-hosted-code-to-github) describes this workflow.
+
+If your personal account has a different name and you want to keep it, you can [create an organization named Huiyan-Furai](https://docs.github.com/en/organizations/collaborating-with-groups-in-organizations/creating-a-new-organization-from-scratch), provided the name is available, and create the site repository under that organization, managed through your personal account. Confirm name availability and permissions on GitHub. Renaming your personal account is another option, but it affects existing profile information and links. Do not rename it solely to set the website address without evaluating those effects.
+
+For the first upload of a local project, create an **empty repository** on GitHub. If you already created and cloned a repository from Starter, keep using it rather than creating or initializing another one. The following settings apply when the website source files already exist locally and are ready for their first upload. For the interface steps, see GitHub's [repository creation documentation](https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-new-repository).
+
+1. Sign in to GitHub with a personal account authorized to manage the target organization, then click `+ → New repository` in the upper-right corner.
+2. Set `Owner` to the `Huiyan-Furai` organization and `Repository name` to `huiyan-furai.github.io`. An organization site's repository name must match the organization name, with lowercase letters in the repository name. If the owner is still a personal account with another name, entering this repository name alone does not provide the target root address. See the naming requirements in [Creating a GitHub Pages site](https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site).
+3. Fill in `Description` as needed and use the following settings for the remaining options. Interface wording may change, so follow the meaning of the corresponding options.
+
+| Creation option | Setting in this example | Reason |
+| --- | --- | --- |
+| Visibility | `Public` | This article uses a public site. GitHub Free and the free organization plan require Pages repositories to be public.[^pages] |
+| Repository template | `No template` | Upload the existing local website rather than generating another set of files from a template. |
+| `Add README` | `Off` | Keep the local `README.md` without generating another one remotely. |
+| `Add .gitignore` | `No .gitignore` | Keep the existing local ignore rules without generating another file remotely. |
+| `Add license` | `No license` | Keep the existing local `LICENSE` without generating another one remotely. |
+
+GitHub's [documentation on adding locally hosted code](https://docs.github.com/en/migrations/importing-source-code/using-the-command-line-to-import-source-code/adding-locally-hosted-code-to-github) recommends not initializing the remote repository with a README, `.gitignore`, or license when uploading an existing local project, to avoid introducing remote commits that need merging. Here, `No .gitignore` and `No license` only mean that GitHub does not generate additional files. Retain the local `.gitignore`, `LICENSE`, and original authors' notices and upload them with the source files.
+
+Check the owner, repository name, and options, then click `Create repository`. The new empty repository should display the `Quick setup` page, with the full repository name `Huiyan-Furai/huiyan-furai.github.io`. Select HTTPS for the remote connection described below.
+
+If README files or a commit history already appear after creation, check whether you selected an existing repository or enabled initialization options. If the remote already contains commits, inspect its content and history rather than overwriting it with a force push. At this point, only the remote repository exists. Local commits, pushing, and Pages deployment still remain.
+
+After confirming the owner, set the following in the local `_config.yml`:
+
+```yaml
+url: "https://huiyan-furai.github.io"
+baseurl: ""
+```
+
+Configure the website's display name separately from its hosting identifiers. In this example, the character name and website title use `Huiyan Furai` with a space, the GitHub organization identifier is `Huiyan-Furai`, and the site repository name and default domain are `huiyan-furai.github.io`. You can set `title` and `social.name` to `Huiyan Furai` without changing the default domain.
+
+Here, `url` is only the target address used when generating links. It does not create an account, organization, or remote repository.
+
+### 6.2. Initialize and Commit the Local Files
+
+Run the following commands in PowerShell on Windows, with Git installed and the current directory set to the website root containing `Gemfile` and `_config.yml`. First check:
+
+```powershell
+git --version
+Test-Path .git
+```
+
+If the second command returns `False`, the current directory has no `.git` metadata. For a standalone website directory confirmed not to be inside another Git repository, initialize the `main` branch:
+
+```powershell
+git init -b main
+```
+
+If it returns `True`, or the website directory is already inside another Git repository, first run `git status` and `git remote -v` to confirm the repository scope, branch, and remote address. Do not initialize it again or change branches blindly. A directory cloned from Starter usually already has Git history.
+
+Set the commit identity. Replace the email below with your own commit email, which can be a GitHub-provided private email address. These commands omit `--global` and configure only the current repository. The commit identity is not a login credential and does not determine the Pages domain. For authentication, see [GitHub's Git setup documentation](https://docs.github.com/en/get-started/git-basics/set-up-git).
+
+```powershell
+git config user.name "Huiyan Furai"
+git config user.email "replace-with-your-commit-email"
+```
+
+Preview the files that would be added to version control:
+
+```powershell
+git add --dry-run .
+```
+
+Check that `.gitignore` excludes `vendor/`, `_site/`, `.bundle/`, and caches. Review screenshots, personal information, and configuration to ensure they contain no passwords, access tokens, or content you do not intend to publish. Ignore rules do not replace a privacy review. Then stage and inspect the changes:
+
+```powershell
+git add .
+git status --short
+git diff --cached --stat
+git diff --cached
+```
+
+`git diff --cached` displays staged text changes. Inspect images and other binary files separately, and press `Q` to exit the diff viewer. Once the review is complete, create a commit:
+
+```powershell
+git commit -m "Initialize personal website"
+```
+
+If a command reports an error, stop and investigate rather than treating the following commands as a fix. When using an existing repository, write a commit message that describes the actual changes instead of reusing the initial commit message.
+
+### 6.3. Connect the Remote Repository and Push for the First Time
+
+Check the existing remotes first:
+
+```powershell
+git remote -v
+```
+
+Add the following address only if there is no remote named `origin`. The corresponding account or organization repository must already exist, and you must have write access:
+
+```powershell
+git remote add origin https://github.com/Huiyan-Furai/huiyan-furai.github.io.git
+git remote -v
+```
+
+If `origin` already exists, first confirm whether it points to the target repository. After a repository rename, or once you have confirmed that the example address is the intended destination, update the existing remote instead of adding another with the same name:
+
+```powershell
+git remote set-url origin https://github.com/Huiyan-Furai/huiyan-furai.github.io.git
+git remote -v
+```
+
+With `main` as the local branch, push for the first time:
+
+```powershell
+git branch --show-current
+git push -u origin main
+```
+
+Follow the prompts to authenticate with GitHub through a browser or credential manager. For an organization repository, authenticate with a personal account that has the required permissions. Do not use the organization name as a login credential or put a token in the URL. Once the push finishes, the GitHub repository should contain the posts, images, configuration, and deployment files under `.github/workflows/`. This Actions approach does not require committing `_site/` manually because the workflow uploads the build output.[^pages-source]
+
+If the remote already contains commits, the branches differ, or permissions are missing, check the repository and account rather than overwriting with `--force`. GitHub Desktop's commit and `Push origin` operations can perform the same version control steps. There is no need to commit the same changes twice using both tools.[^desktop]
+
+### 6.4. Select the Publishing Source and Check Deployment
 
 Open the repository's `Settings → Pages`. Under `Build and deployment`, set `Source` to `GitHub Actions`. When using Chirpy Starter, inspect its included deployment workflow and current official instructions first rather than creating another workflow that does the same job.[^pages-source][^chirpy-starter]
 
-An Actions workflow typically checks out the repository, installs dependencies, builds and checks the site, uploads the build output, and deploys it. Exact filenames, dependency versions, and trigger branches depend on the current Starter.[^pages-source]
+An Actions workflow typically checks out the repository, installs dependencies, builds and checks the site, uploads the build output, and deploys it. Exact filenames, dependency versions, and trigger branches depend on the current Starter. This repository's `.github/workflows/pages-deploy.yml` runs on pushes to `main` and `master` and also supports manual runs. If the first push fails because Pages was not configured yet, rerun the workflow after completing the settings rather than removing the checks.
 
-> [Image placeholder 03: Show the Source selection in the repository's Pages settings and the result of an Actions run. Label the build and deployment stages. Hide private repositories, email addresses, tokens, and other sensitive information in the screenshots.]
+![The GitHub repository's Pages settings: Source under Build and deployment is set to GitHub Actions, the live site address appears above, and the most recently used Build and Deploy workflow is listed below](/assets/img/posts/02000003/02000003-008.png)
 
-### 6.2. Commit and Push the Source Files
+_**Figure 3. GitHub Pages publishing source and site status.** In the repository settings screenshot supplied by the author, `Source` is set to `GitHub Actions`, the live site address appears above, and the most recently used `Build and Deploy` workflow is listed below. This screenshot does not include Actions run details. Check the corresponding run to confirm the build and deployment results._
 
-Return to GitHub Desktop and review the changed files. Select only the posts, images, and configuration ready for publication, enter a commit message, commit, and click `Push origin`. For example, one commit can add the first post, while another changes the avatar. Separate changes make problems easier to locate.[^desktop][^git]
+Open the Actions page, find the run associated with this push, and confirm that both the build and deployment stages succeeded. Then visit the address shown in the Pages settings. If a stage fails, inspect that step and its logs. Uploaded files alone do not mean the website has been published.[^pages-source]
 
-Do not commit Ruby dependency directories, caches, temporary files, passwords, or access tokens to a public repository. In this Actions approach, the workflow uploads the build output, so there is no need to commit `_site/` manually.[^pages-source]
+Use a concrete check: open the first post you just published, return to the homepage from it, and confirm that the title, text, images, and navigation reflect the new version. For a project site, also confirm that links retain the project subpath.
 
-### 6.3. Verify the Live Website
+### 6.5. Subsequent Updates
 
-Open the Actions page, find the run associated with the push, and confirm that both the build and deployment stages succeeded. Then visit the address shown in the Pages settings.[^pages-source]
+After the first push has configured the upstream branch, routine updates can use the following commands after reviewing and selecting files:
 
-Use a concrete check: open the first post you just published, return to the homepage from it, and confirm that the title, text, and navigation reflect the new version. For a project site, also confirm that links retain the project subpath.
-
-Once the first deployment works, routine updates follow this sequence:
-
-```text
-Edit posts or images → preview and build locally → commit → push → verify deployment and live pages
+```powershell
+git status --short
+git add _posts assets _config.yml
+git diff --cached --stat
+git diff --cached
+git commit -m "Update website content"
+git push
 ```
 
-The setup steps and example configuration in this article are based on official documentation. They should not be treated as fully reproduced on every operating system and template version. Checking this article's local rendering is a different validation scope from creating a repository, pushing remotely, and publishing through a real GitHub account.
+Adjust the staged paths to match the changes. For example, changes to pages, templates, or data also require selecting the corresponding `_tabs/`, `_includes/`, or `_data/` files. Run the applicable local checks before committing, then check Actions and the live pages after pushing.
+
+The setup steps and example configuration in this article are based on official documentation and should not be treated as fully reproduced on every operating system and template version. During the earlier local checks on Windows, the production build, content naming checks, numbered post checks, and bilingual checks completed. HTMLProofer could not load `libcurl` on this machine, so it did not complete and full local validation has not passed. Those checks did not include initialization, commits, authentication, remote pushing, or live deployment. A successful local build does not mean the website has been published.
 
 ## 7. Common Problems and Maintenance Boundaries
 
@@ -315,6 +445,8 @@ Start by deciding how to organize your content, then choose a template. For regu
 First complete a small end-to-end workflow: configure your profile, publish a post, add a checked image, and confirm that the website works both locally and online. Add bilingual content, comments, or a custom domain gradually rather than maintaining many features before the content is established.
 
 ## References
+
+For the upload and deployment commands, also see GitHub's official documentation on [creating a Pages site](https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site), [adding locally hosted code](https://docs.github.com/en/migrations/importing-source-code/using-the-command-line-to-import-source-code/adding-locally-hosted-code-to-github), [setting up Git](https://docs.github.com/en/get-started/git-basics/set-up-git), and [creating an organization](https://docs.github.com/en/organizations/collaborating-with-groups-in-organizations/creating-a-new-organization-from-scratch).
 
 [^pages]: GitHub Docs. [What is GitHub Pages?](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages)
 [^pages-jekyll]: GitHub Docs. [About GitHub Pages and Jekyll](https://docs.github.com/en/pages/setting-up-a-github-pages-site-with-jekyll/about-github-pages-and-jekyll)

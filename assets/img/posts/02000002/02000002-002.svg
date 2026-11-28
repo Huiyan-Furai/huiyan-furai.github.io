@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" width="880" height="1050" viewBox="0 0 880 1050" role="img" aria-labelledby="figure-title figure-description">
+  <title id="figure-title">Sliding windows produce two input-target pairs</title>
+  <desc id="figure-description">The source sequence is 2, 4, 6, 8, 10. A window of three values and a one-position shift produces inputs [2,4,6] with target 8 and inputs [4,6,8] with target 10. Source positions and cell sizes are fixed across the first three panels. Blue outlines and the Input label indicate inputs; orange outlines and the Target label indicate targets.</desc>
+  <metadata>Original vector illustration prepared for article 02000002 on 2026-11-27. No third-party artwork, external resources, or embedded raster images. All visible labels remain editable text. Conceptual illustration, not a software screenshot or evidence of a successful MCP session.</metadata>
+  <rect id="page-background" width="880" height="1050" fill="#ffffff"/>
+  <g id="artwork" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <g id="panel-a">
+    <text id="panel-a-label" x="36" y="43" fill="#263747" font-family="Arial, Helvetica, sans-serif" font-size="28" font-weight="700" text-anchor="start">a.</text>
+    <text id="panel-a-heading" x="86" y="43" fill="#263747" font-family="Arial, Helvetica, sans-serif" font-size="27" font-weight="700" text-anchor="start">Source sequence</text>
+    <g id="source">
+    <rect id="source-cell-0" x="160" y="85" width="90" height="78" fill="#f1f4f6" stroke="#9eacb9" stroke-width="1.4" />
+    <text id="source-value-0" x="205" y="135" fill="#263747" font-family="Arial, Helvetica, sans-serif" font-size="32" font-weight="700" text-anchor="middle">2</text>
+    <rect id="source-cell-1" x="290" y="85" width="90" height="78" fill="#f1f4f6" stroke="#9eacb9" stroke-width="1.4" />
+    <text id="source-value-1" x="335" y="135" fill="#263747" font-family="Arial, Helvetica, sans-serif" font-size="32" font-weight="700" text-anchor="middle">4</text>
+    <rect id="source-cell-2" x="420" y="85" width="90" height="78" fill="#f1f4f6" stroke="#9eacb9" stroke-width="1.4" />
+    <text id="source-value-2" x="465" y="135" fill="#263747" font-family="Arial, Helvetica, sans-serif" font-size="32" font-weight="700" text-anchor="middle">6</text>
+    <rect id="source-cell-3" x="550" y="85" width="90" height="78" fill="#f1f4f6" stroke="#9eacb9" stroke-width="1.4" />
+    <text id="source-value-3" x="595" y="135" fill="#263747" font-family="Arial, Helvetica, sans-serif" font-size="32" font-weight="700" text-anchor="middle">8</text>
+    <rect id="source-cell-4" x="680" y="85" width="90" height="78" fill="#f1f4f6" stroke="#9eacb9" stroke-width="1.4" />
+    <text id="source-value-4" x="725" y="135" fill="#263747" font-family="Arial, Helvetica, sans-serif" font-size="32" font-weight="700" text-anchor="middle">10</text>
+    </g>
+    <text id="source-time-0" x="205" y="195" fill="#263747" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" text-anchor="middle">t0</text>
+    <text id="source-time-1" x="335" y="195" fill="#263747" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" text-anchor="middle">t1</text>
+    <text id="source-time-2" x="465" y="195" fill="#263747" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" text-anchor="middle">t2</text>
+    <text id="source-time-3" x="595" y="195" fill="#263747" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" text-anchor="middle">t3</text>
+    <text id="source-time-4" x="725" y="195" fill="#263747" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" text-anchor="middle">t4</text>
+    </g>
+    <g id="panel-b">
+    <text id="panel-b-label" x="36" y="252" fill="#263747" font-family="Arial, Helvetica, sans-serif" font-size="28" font-weight="700" text-anchor="start">b.</text>
+    <text id="panel-b-heading" x="86" y="252" fill="#263747" font-family="Arial, Helvetica, sans-serif" font-size="27" font-weight="700" text-anchor="start">First window</text>
+    <g id="first">
+    <rect id="first-input-window" x="149" y="289" width="372" height="100" fill="#ffffff" stroke="#2f6fa5" stroke-width="2.5" />
+    <rect id="first-cell-0" x="160" y="300" width="90" height="78" fill="#e6f0f8" stroke="#9eacb9" stroke-width="1.4" />
+    <text id="first-value-0" x="205" y="350" fill="#263747" font-family="Arial, Helvetica, sans-serif" font-size="32" font-weight="700" text-anchor="middle">2</text>
+    <rect id="first-cell-1" x="290" y="300" width="90" height="78" fill="#e6f0f8" stroke="#9eacb9" stroke-width="1.4" />
+    <text id="first-value-1" x="335" y="350" fill="#263747" font-family="Arial, Helvetica, sans-serif" font-size="32" font-weight="700" text-anchor="middle">4</text>
+    <rect id="first-cell-2" x="420" y="300" width="90" height="78" fill="#e6f0f8" stroke="#9eacb9" stroke-width="1.4" />
+    <text id="first-value-2" x="465" y="350" fill="#263747" font-family="Arial, Helvetica, sans-serif" font-size="32" font-weight="700" text-anchor="middle">6</text>
+    <rect id="first-cell-3" x="550" y="300" width="90" height="78" fill="#fff0df" stroke="#b66a20" stroke-width="2" />
+    <text id="first-value-3" x="595" y="350" fill="#263747" font-family="Arial, Helvetica, sans-serif" font-size="32" font-weight="700" text-anchor="middle">8</text>
+    <rect id="first-cell-4" x="680" y="300" width="90" height="78" fill="#f1f4f6" stroke="#9eacb9" stroke-width="1.4" />
+    <text id="first-value-4" x="725" y="350" fill="#263747" font-family="Arial, Helvetica, sans-serif" font-size="32" font-weight="700" text-anchor="middle">10</text>
+    </g>
+    <text id="first-input-label" x="335" y="419" fill="#263747" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="400" text-anchor="middle">Input = [2, 4, 6]</text>
+    <text id="first-target-label" x="595" y="419" fill="#263747" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="400" text-anchor="middle">Target = 8</text>
+    </g>
+    <g id="window-shift">
+    <path id="window-shift-shaft" d="M 205,465 L 325.0,465.0" fill="none" stroke="#2f6fa5" stroke-width="2.4" />
+    <path id="window-shift-head" d="M 335,465 L 325.00,469.80 L 325.00,460.20 Z" fill="#2f6fa5"/>
+    </g>
+    <text id="window-shift-label" x="369" y="472" fill="#263747" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" text-anchor="start">shift +1 position</text>
+    <g id="panel-c">
+    <text id="panel-c-label" x="36" y="505" fill="#263747" font-family="Arial, Helvetica, sans-serif" font-size="28" font-weight="700" text-anchor="start">c.</text>
+    <text id="panel-c-heading" x="86" y="505" fill="#263747" font-family="Arial, Helvetica, sans-serif" font-size="27" font-weight="700" text-anchor="start">Next window</text>
+    <g id="next">
+    <rect id="next-input-window" x="279" y="539" width="372" height="100" fill="#ffffff" stroke="#2f6fa5" stroke-width="2.5" />
+    <rect id="next-cell-0" x="160" y="550" width="90" height="78" fill="#f1f4f6" stroke="#9eacb9" stroke-width="1.4" />
+    <text id="next-value-0" x="205" y="600" fill="#263747" font-family="Arial, Helvetica, sans-serif" font-size="32" font-weight="700" text-anchor="middle">2</text>
+    <rect id="next-cell-1" x="290" y="550" width="90" height="78" fill="#e6f0f8" stroke="#9eacb9" stroke-width="1.4" />
+    <text id="next-value-1" x="335" y="600" fill="#263747" font-family="Arial, Helvetica, sans-serif" font-size="32" font-weight="700" text-anchor="middle">4</text>
+    <rect id="next-cell-2" x="420" y="550" width="90" height="78" fill="#e6f0f8" stroke="#9eacb9" stroke-width="1.4" />
+    <text id="next-value-2" x="465" y="600" fill="#263747" font-family="Arial, Helvetica, sans-serif" font-size="32" font-weight="700" text-anchor="middle">6</text>
+    <rect id="next-cell-3" x="550" y="550" width="90" height="78" fill="#e6f0f8" stroke="#9eacb9" stroke-width="1.4" />
+    <text id="next-value-3" x="595" y="600" fill="#263747" font-family="Arial, Helvetica, sans-serif" font-size="32" font-weight="700" text-anchor="middle">8</text>
+    <rect id="next-cell-4" x="680" y="550" width="90" height="78" fill="#fff0df" stroke="#b66a20" stroke-width="2" />
+    <text id="next-value-4" x="725" y="600" fill="#263747" font-family="Arial, Helvetica, sans-serif" font-size="32" font-weight="700" text-anchor="middle">10</text>
+    </g>
+    <text id="next-input-label" x="465" y="669" fill="#263747" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="400" text-anchor="middle">Input = [4, 6, 8]</text>
+    <text id="next-target-label" x="725" y="669" fill="#263747" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="400" text-anchor="middle">Target = 10</text>
+    </g>
+    <g id="panel-d">
+    <text id="panel-d-label" x="36" y="758" fill="#263747" font-family="Arial, Helvetica, sans-serif" font-size="28" font-weight="700" text-anchor="start">d.</text>
+    <text id="panel-d-heading" x="86" y="758" fill="#263747" font-family="Arial, Helvetica, sans-serif" font-size="27" font-weight="700" text-anchor="start">Input-target pairs</text>
+    <text id="pairs-input-heading" x="335" y="808" fill="#263747" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" text-anchor="middle">Input (3 values)</text>
+    <text id="pairs-target-heading" x="725" y="808" fill="#263747" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" text-anchor="middle">Next value</text>
+    <g id="sample-1">
+    <text id="sample-1-number" x="100" y="881" fill="#263747" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="400" text-anchor="middle">1</text>
+    <rect id="sample-1-input-0" x="160" y="832" width="90" height="78" fill="#e6f0f8" stroke="#2f6fa5" stroke-width="1.6" />
+    <text id="sample-1-value-0" x="205" y="882" fill="#263747" font-family="Arial, Helvetica, sans-serif" font-size="32" font-weight="700" text-anchor="middle">2</text>
+    <rect id="sample-1-input-1" x="290" y="832" width="90" height="78" fill="#e6f0f8" stroke="#2f6fa5" stroke-width="1.6" />
+    <text id="sample-1-value-1" x="335" y="882" fill="#263747" font-family="Arial, Helvetica, sans-serif" font-size="32" font-weight="700" text-anchor="middle">4</text>
+    <rect id="sample-1-input-2" x="420" y="832" width="90" height="78" fill="#e6f0f8" stroke="#2f6fa5" stroke-width="1.6" />
+    <text id="sample-1-value-2" x="465" y="882" fill="#263747" font-family="Arial, Helvetica, sans-serif" font-size="32" font-weight="700" text-anchor="middle">6</text>
+    <g id="sample-1-maps-to">
+    <path id="sample-1-maps-to-shaft" d="M 548,871 L 640.0,871.0" fill="none" stroke="#263747" stroke-width="2.4" />
+    <path id="sample-1-maps-to-head" d="M 650,871 L 640.00,875.80 L 640.00,866.20 Z" fill="#263747"/>
+    </g>
+    <rect id="sample-1-target" x="680" y="832" width="90" height="78" fill="#fff0df" stroke="#b66a20" stroke-width="2" />
+    <text id="sample-1-target-value" x="725" y="882" fill="#263747" font-family="Arial, Helvetica, sans-serif" font-size="32" font-weight="700" text-anchor="middle">8</text>
+    </g>
+    <g id="sample-2">
+    <text id="sample-2-number" x="100" y="983" fill="#263747" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="400" text-anchor="middle">2</text>
+    <rect id="sample-2-input-0" x="160" y="934" width="90" height="78" fill="#e6f0f8" stroke="#2f6fa5" stroke-width="1.6" />
+    <text id="sample-2-value-0" x="205" y="984" fill="#263747" font-family="Arial, Helvetica, sans-serif" font-size="32" font-weight="700" text-anchor="middle">4</text>
+    <rect id="sample-2-input-1" x="290" y="934" width="90" height="78" fill="#e6f0f8" stroke="#2f6fa5" stroke-width="1.6" />
+    <text id="sample-2-value-1" x="335" y="984" fill="#263747" font-family="Arial, Helvetica, sans-serif" font-size="32" font-weight="700" text-anchor="middle">6</text>
+    <rect id="sample-2-input-2" x="420" y="934" width="90" height="78" fill="#e6f0f8" stroke="#2f6fa5" stroke-width="1.6" />
+    <text id="sample-2-value-2" x="465" y="984" fill="#263747" font-family="Arial, Helvetica, sans-serif" font-size="32" font-weight="700" text-anchor="middle">8</text>
+    <g id="sample-2-maps-to">
+    <path id="sample-2-maps-to-shaft" d="M 548,973 L 640.0,973.0" fill="none" stroke="#263747" stroke-width="2.4" />
+    <path id="sample-2-maps-to-head" d="M 650,973 L 640.00,977.80 L 640.00,968.20 Z" fill="#263747"/>
+    </g>
+    <rect id="sample-2-target" x="680" y="934" width="90" height="78" fill="#fff0df" stroke="#b66a20" stroke-width="2" />
+    <text id="sample-2-target-value" x="725" y="984" fill="#263747" font-family="Arial, Helvetica, sans-serif" font-size="32" font-weight="700" text-anchor="middle">10</text>
+    </g>
+    </g>
+  </g>
+</svg>

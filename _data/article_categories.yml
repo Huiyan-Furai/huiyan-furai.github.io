@@ -5,7 +5,7 @@
   name: "专业理论知识学习"
   description: "计算机、数学及相关专业领域的概念、原理、算法、论文和课程学习。"
   # 01000003 and 01000004 were retired when tool posts moved to category 02.
-  last_sequence: 4
+  last_sequence: 5
 "02":
   name: "专业工具安装与使用学习"
   description: "服务于编程、科研和专业学习的软件、开发环境、绘图工具的安装、配置与使用。"

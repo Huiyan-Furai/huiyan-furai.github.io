@@ -343,7 +343,7 @@ git diff --cached --stat
 git diff --cached
 ```
 
-`git diff --cached`显示已暂存的文本修改，图片等二进制文件还需单独查看。审阅无误后创建提交：
+`git diff --cached`显示已暂存的文本修改，图片等二进制文件还需单独查看，按“Q”键结束查看。审阅无误后创建提交：
 
 ```powershell
 git commit -m "Initialize personal website"
@@ -390,7 +390,9 @@ git push -u origin main
 
 Actions流程通常包含读取仓库、安装依赖、构建、检查、上传构建产物和部署。具体文件名、依赖版本、触发分支以当前Starter为准。本仓库的`.github/workflows/pages-deploy.yml`监听`main`和`master`分支推送，也允许手动触发。若首次推送发生在Pages配置完成之前并失败，在配置完成后重新运行，而不是删除检查步骤。
 
-> **配图预留 03｜[截图]Pages发布来源与部署结果**：**a.** 截取自己仓库的`Settings → Pages → Build and deployment`，保留`Source: GitHub Actions`及必要的页面上下文。**b.** 截取同一仓库一次真实成功的Actions运行，保留运行状态，以及构建与部署阶段；名称以实际工作流为准。遮盖不愿公开的账号、私人仓库名、邮箱、令牌、内部地址和敏感日志，记录截图日期。不要将未执行的步骤标成成功。
+![GitHub仓库的Pages设置页：Build and deployment下的Source为GitHub Actions，上方显示站点已上线的访问地址，并列出最近使用的Build and Deploy工作流](/assets/img/posts/02000003/02000003-008.png)
+
+_**图3｜GitHub Pages的发布来源与站点状态。** 作者提供的仓库设置截图，`Source`已选择`GitHub Actions`，上方显示站点访问地址，下方列出最近部署所用的`Build and Deploy`工作流。截图不包含Actions运行详情，构建与部署阶段的结果仍需进入对应运行记录确认。_
 
 进入仓库的Actions页面，打开这次推送对应的运行记录，确认构建与部署阶段都成功，再访问Pages设置给出的地址。若失败，查看具体失败步骤和日志，不能把“文件已经上传”视为“网站已经发布”。[^pages-source]
 

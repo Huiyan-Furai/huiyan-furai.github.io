@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" width="960" height="650" viewBox="0 0 960 650" role="img" aria-labelledby="figure-title figure-description">
+  <title id="figure-title">File processing and live canvas on Windows</title>
+  <desc id="figure-description">Two conceptual modes share Codex as the MCP client and inkscape_mcp as the local service. File mode runs Inkscape on a saved SVG. Live mode uses the Windows D-Bus bridge and the service-managed editor window. A separately opened window is not automatically connected.</desc>
+  <metadata>Original vector illustration prepared for article 02000002 on 2026-11-27. No third-party artwork, external resources, or embedded raster images. All visible labels remain editable text. Conceptual illustration, not a software screenshot or evidence of a successful MCP session.</metadata>
+  <rect id="page-background" width="960" height="650" fill="#ffffff"/>
+  <g id="artwork" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <g id="panel-a">
+    <text id="panel-a-label" x="36" y="45" fill="#263747" font-family="Arial, Helvetica, sans-serif" font-size="28" font-weight="700" text-anchor="start">a.</text>
+    <text id="panel-a-heading" x="86" y="45" fill="#263747" font-family="Arial, Helvetica, sans-serif" font-size="27" font-weight="700" text-anchor="start">Saved-file processing</text>
+    <g id="file-client">
+    <rect id="file-client-body" x="45" y="95" width="142" height="98" fill="#f1f4f6" stroke="#263747" stroke-width="2" />
+    <path id="file-client-top" d="M 45,118 L 187,118" fill="none" stroke="#9eacb9" stroke-width="1.5" />
+    <path id="file-client-prompt" d="M 67,137 l 14,12 -14,12 M 93,164 h 29" fill="none" stroke="#263747" stroke-width="3"/>
+    </g>
+    <g id="file-service">
+    <rect id="file-service-unit-0" x="290" y="95" width="142" height="25" fill="#f1f4f6" stroke="#263747" stroke-width="1.8" />
+    <circle id="file-service-light-0" cx="306" cy="107.5" r="3" fill="#2f6fa5"/>
+    <path id="file-service-slot-0" d="M 324,107.5 L 418,107.5" fill="none" stroke="#9eacb9" stroke-width="1.6" />
+    <rect id="file-service-unit-1" x="290" y="128" width="142" height="25" fill="#f1f4f6" stroke="#263747" stroke-width="1.8" />
+    <circle id="file-service-light-1" cx="306" cy="140.5" r="3" fill="#2f6fa5"/>
+    <path id="file-service-slot-1" d="M 324,140.5 L 418,140.5" fill="none" stroke="#9eacb9" stroke-width="1.6" />
+    <rect id="file-service-unit-2" x="290" y="161" width="142" height="25" fill="#f1f4f6" stroke="#263747" stroke-width="1.8" />
+    <circle id="file-service-light-2" cx="306" cy="173.5" r="3" fill="#2f6fa5"/>
+    <path id="file-service-slot-2" d="M 324,173.5 L 418,173.5" fill="none" stroke="#9eacb9" stroke-width="1.6" />
+    </g>
+    <g id="file-input">
+    <path id="file-input-shape" d="M 558,88 H 626 L 648,110 V 204 H 558 Z M 626,88 V 110 H 648" fill="#ffffff" stroke="#263747" stroke-width="2.2"/>
+    <text id="file-input-label" x="603.0" y="158.0" fill="#263747" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700" text-anchor="middle">SVG</text>
+    </g>
+    <g id="file-results">
+    <g id="result-back">
+    <path id="result-back-shape" d="M 790,87 H 868 L 890,109 V 205 H 790 Z M 868,87 V 109 H 890" fill="#ffffff" stroke="#263747" stroke-width="2.2"/>
+    <text id="result-back-label" x="840.0" y="158.0" fill="#263747" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700" text-anchor="middle">PNG</text>
+    </g>
+    <g id="result-front">
+    <path id="result-front-shape" d="M 808,103 H 886 L 908,125 V 221 H 808 Z M 886,103 V 125 H 908" fill="#ffffff" stroke="#263747" stroke-width="2.2"/>
+    <text id="result-front-label" x="858.0" y="174.0" fill="#263747" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700" text-anchor="middle">SVG</text>
+    </g>
+    </g>
+    <g id="file-mcp-link">
+    <path id="file-mcp-link-shaft" d="M 198,144 L 266.0,144.0" fill="none" stroke="#263747" stroke-width="2.4" />
+    <path id="file-mcp-link-head" d="M 276,144 L 266.00,148.80 L 266.00,139.20 Z" fill="#263747"/>
+    </g>
+    <text id="file-mcp-label" x="237" y="122" fill="#263747" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" text-anchor="middle">MCP</text>
+    <g id="file-cli-link">
+    <path id="file-cli-link-shaft" d="M 446,144 L 532.0,144.0" fill="none" stroke="#263747" stroke-width="2.4" />
+    <path id="file-cli-link-head" d="M 542,144 L 532.00,148.80 L 532.00,139.20 Z" fill="#263747"/>
+    </g>
+    <text id="file-cli-label" x="494" y="122" fill="#263747" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" text-anchor="middle">CLI</text>
+    <g id="file-export-link">
+    <path id="file-export-link-shaft" d="M 671,144 L 765.0,144.0" fill="none" stroke="#263747" stroke-width="2.4" />
+    <path id="file-export-link-head" d="M 775,144 L 765.00,148.80 L 765.00,139.20 Z" fill="#263747"/>
+    </g>
+    <text id="file-client-name" x="116" y="249" fill="#263747" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" text-anchor="middle">Codex CLI</text>
+    <text id="file-service-name" x="361" y="249" fill="#263747" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" text-anchor="middle">inkscape_mcp</text>
+    <text id="file-service-environment" x="361" y="279" fill="#263747" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" text-anchor="middle">uv or conda</text>
+    <text id="file-inkscape-name" x="603" y="249" fill="#263747" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" text-anchor="middle">Inkscape CLI</text>
+    <text id="file-inkscape-input" x="603" y="279" fill="#263747" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" text-anchor="middle">Saved SVG</text>
+    <text id="file-output-name" x="850" y="249" fill="#263747" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" text-anchor="middle">Output files</text>
+    <text id="file-output-formats" x="850" y="279" fill="#263747" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" text-anchor="middle">SVG / PNG / PDF</text>
+    </g>
+    <g id="panel-b">
+    <text id="panel-b-label" x="36" y="345" fill="#263747" font-family="Arial, Helvetica, sans-serif" font-size="28" font-weight="700" text-anchor="start">b.</text>
+    <text id="panel-b-heading" x="86" y="345" fill="#263747" font-family="Arial, Helvetica, sans-serif" font-size="27" font-weight="700" text-anchor="start">Live canvas on Windows</text>
+    <g id="live-client">
+    <rect id="live-client-body" x="45" y="395" width="142" height="98" fill="#f1f4f6" stroke="#263747" stroke-width="2" />
+    <path id="live-client-top" d="M 45,418 L 187,418" fill="none" stroke="#9eacb9" stroke-width="1.5" />
+    <path id="live-client-prompt" d="M 67,437 l 14,12 -14,12 M 93,464 h 29" fill="none" stroke="#263747" stroke-width="3"/>
+    </g>
+    <g id="live-service">
+    <rect id="live-service-unit-0" x="290" y="395" width="142" height="25" fill="#f1f4f6" stroke="#263747" stroke-width="1.8" />
+    <circle id="live-service-light-0" cx="306" cy="407.5" r="3" fill="#2f6fa5"/>
+    <path id="live-service-slot-0" d="M 324,407.5 L 418,407.5" fill="none" stroke="#9eacb9" stroke-width="1.6" />
+    <rect id="live-service-unit-1" x="290" y="428" width="142" height="25" fill="#f1f4f6" stroke="#263747" stroke-width="1.8" />
+    <circle id="live-service-light-1" cx="306" cy="440.5" r="3" fill="#2f6fa5"/>
+    <path id="live-service-slot-1" d="M 324,440.5 L 418,440.5" fill="none" stroke="#9eacb9" stroke-width="1.6" />
+    <rect id="live-service-unit-2" x="290" y="461" width="142" height="25" fill="#f1f4f6" stroke="#263747" stroke-width="1.8" />
+    <circle id="live-service-light-2" cx="306" cy="473.5" r="3" fill="#2f6fa5"/>
+    <path id="live-service-slot-2" d="M 324,473.5 L 418,473.5" fill="none" stroke="#9eacb9" stroke-width="1.6" />
+    </g>
+    <g id="live-mcp-link">
+    <path id="live-mcp-link-shaft" d="M 198,444 L 266.0,444.0" fill="none" stroke="#263747" stroke-width="2.4" />
+    <path id="live-mcp-link-head" d="M 276,444 L 266.00,448.80 L 266.00,439.20 Z" fill="#263747"/>
+    </g>
+    <text id="live-mcp-label" x="237" y="422" fill="#263747" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" text-anchor="middle">MCP</text>
+    <g id="managed-editor">
+    <rect id="managed-editor-frame" x="660" y="385" width="245" height="140" fill="#ffffff" stroke="#263747" stroke-width="2" />
+    <path id="managed-editor-bar" d="M 660,408 L 905,408" fill="none" stroke="#9eacb9" stroke-width="1.5" />
+    <rect id="managed-editor-toolbar" x="668" y="418" width="16" height="97" fill="#f1f4f6" stroke="#9eacb9" stroke-width="1" />
+    <path id="managed-editor-bezier" d="M 710,497 C 708,416 862,517 870,437" fill="none" stroke="#2f6fa5" stroke-width="3"/>
+    <rect id="managed-editor-node-0" x="706" y="493" width="8" height="8" fill="#ffffff" stroke="#2f6fa5" stroke-width="1.7" />
+    <rect id="managed-editor-node-1" x="866" y="433" width="8" height="8" fill="#ffffff" stroke="#2f6fa5" stroke-width="1.7" />
+    </g>
+    <g id="windows-bridge-link">
+    <path id="windows-bridge-link-shaft" d="M 449,444 L 633.0,444.0" fill="none" stroke="#263747" stroke-width="2.4" />
+    <path id="windows-bridge-link-head" d="M 643,444 L 633.00,448.80 L 633.00,439.20 Z" fill="#263747"/>
+    </g>
+    <text id="windows-bridge-label" x="547" y="414" fill="#263747" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" text-anchor="middle">Windows bridge</text>
+    <text id="windows-bridge-daemon" x="547" y="481" fill="#263747" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" text-anchor="middle">dbus-daemon.exe</text>
+    <text id="live-client-name" x="116" y="554" fill="#263747" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" text-anchor="middle">Codex CLI</text>
+    <text id="live-service-name" x="361" y="554" fill="#263747" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" text-anchor="middle">inkscape_mcp</text>
+    <text id="live-window-name" x="782" y="554" fill="#263747" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" text-anchor="middle">Managed Inkscape</text>
+    <text id="live-window-role" x="782" y="584" fill="#263747" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" text-anchor="middle">Current SVG + selection</text>
+    <text id="live-connection-boundary" x="45" y="625" fill="#263747" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" text-anchor="start">A separately opened editor window is not automatically connected.</text>
+    </g>
+  </g>
+</svg>

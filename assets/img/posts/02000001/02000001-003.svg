@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="1060" viewBox="0 0 800 1060" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">Sliding windows from one sequence</title>
+<desc id="figure-desc">Four steps show the sequence 2, 4, 6, 8, 10, a width-three window, one-step shift, and the resulting two input-target pairs. Blue outlines mark input windows and orange rounded cells mark targets.</desc>
+<defs>
+<marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 10 5 0 10Z" fill="#32759b"/></marker>
+<marker id="arrow-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 10 5 0 10Z" fill="#b66a2b"/></marker>
+</defs>
+<rect width="800" height="1060" fill="#fff"/>
+<g font-family="Arial, sans-serif" fill="#263445">
+<g id="panel-a-sequence">
+<text x="32" y="48" font-size="30" font-weight="700" text-anchor="start">a.</text>
+<text x="84" y="48" font-size="28" font-weight="600" text-anchor="start">Original sequence</text>
+<g id="sequence-cell-1">
+<rect x="172" y="93" width="76" height="64" rx="0" fill="#f4f5f6" stroke="#b7c0c7" stroke-width="1.5"/>
+<text x="210" y="136" font-size="31" font-weight="500" text-anchor="middle">2</text>
+</g>
+<g id="sequence-cell-2">
+<rect x="256" y="93" width="76" height="64" rx="0" fill="#f4f5f6" stroke="#b7c0c7" stroke-width="1.5"/>
+<text x="294" y="136" font-size="31" font-weight="500" text-anchor="middle">4</text>
+</g>
+<g id="sequence-cell-3">
+<rect x="340" y="93" width="76" height="64" rx="0" fill="#f4f5f6" stroke="#b7c0c7" stroke-width="1.5"/>
+<text x="378" y="136" font-size="31" font-weight="500" text-anchor="middle">6</text>
+</g>
+<g id="sequence-cell-4">
+<rect x="424" y="93" width="76" height="64" rx="0" fill="#f4f5f6" stroke="#b7c0c7" stroke-width="1.5"/>
+<text x="462" y="136" font-size="31" font-weight="500" text-anchor="middle">8</text>
+</g>
+<g id="sequence-cell-5">
+<rect x="508" y="93" width="76" height="64" rx="0" fill="#f4f5f6" stroke="#b7c0c7" stroke-width="1.5"/>
+<text x="546" y="136" font-size="31" font-weight="500" text-anchor="middle">10</text>
+</g>
+<path d="M172 188 H586" fill="none" stroke="#8795a0" stroke-width="2" stroke-linejoin="round" marker-end="url(#arrow-blue)"/>
+<text x="380" y="219" font-size="22" font-weight="400" text-anchor="middle">Order</text>
+</g>
+<g id="panel-b-first-window">
+<text x="32" y="278" font-size="30" font-weight="700" text-anchor="start">b.</text>
+<text x="84" y="278" font-size="28" font-weight="600" text-anchor="start">First sample</text>
+<g id="first-cell-1">
+<rect x="172" y="340" width="76" height="64" rx="0" fill="#e9f2f8" stroke="#32759b" stroke-width="1.5"/>
+<text x="210" y="383" font-size="31" font-weight="500" text-anchor="middle">2</text>
+</g>
+<g id="first-cell-2">
+<rect x="256" y="340" width="76" height="64" rx="0" fill="#e9f2f8" stroke="#32759b" stroke-width="1.5"/>
+<text x="294" y="383" font-size="31" font-weight="500" text-anchor="middle">4</text>
+</g>
+<g id="first-cell-3">
+<rect x="340" y="340" width="76" height="64" rx="0" fill="#e9f2f8" stroke="#32759b" stroke-width="1.5"/>
+<text x="378" y="383" font-size="31" font-weight="500" text-anchor="middle">6</text>
+</g>
+<g id="first-cell-4">
+<rect x="424" y="340" width="76" height="64" rx="12" fill="#fae8d5" stroke="#b66a2b" stroke-width="2"/>
+<text x="462" y="383" font-size="31" font-weight="500" text-anchor="middle">8</text>
+</g>
+<g id="first-cell-5">
+<rect x="508" y="340" width="76" height="64" rx="0" fill="#f4f5f6" stroke="#b7c0c7" stroke-width="1.5"/>
+<text x="546" y="383" font-size="31" font-weight="500" text-anchor="middle">10</text>
+</g>
+<rect x="164" y="332" width="260" height="80" rx="0" fill="none" stroke="#32759b" stroke-width="3"/>
+<text x="292" y="317" font-size="23" font-weight="500" text-anchor="middle">Input: 3 values</text>
+<path d="M462 327 V303 H500" fill="none" stroke="#b66a2b" stroke-width="2" stroke-linejoin="round" marker-end="url(#arrow-orange)"/>
+<text x="548" y="311" font-size="23" font-weight="400" text-anchor="start">Next value</text>
+<text x="462" y="440" font-size="23" font-weight="500" text-anchor="middle">Target</text>
+</g>
+<g id="panel-c-shift">
+<text x="32" y="505" font-size="30" font-weight="700" text-anchor="start">c.</text>
+<text x="84" y="505" font-size="28" font-weight="600" text-anchor="start">Shift by one position</text>
+<path d="M176 549 H259" fill="none" stroke="#32759b" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arrow-blue)"/>
+<text x="280" y="557" font-size="23" font-weight="400" text-anchor="start">+1</text>
+<g id="shift-cell-1">
+<rect x="172" y="595" width="76" height="64" rx="0" fill="#f4f5f6" stroke="#b7c0c7" stroke-width="1.5"/>
+<text x="210" y="638" font-size="31" font-weight="500" text-anchor="middle">2</text>
+</g>
+<g id="shift-cell-2">
+<rect x="256" y="595" width="76" height="64" rx="0" fill="#e9f2f8" stroke="#32759b" stroke-width="1.5"/>
+<text x="294" y="638" font-size="31" font-weight="500" text-anchor="middle">4</text>
+</g>
+<g id="shift-cell-3">
+<rect x="340" y="595" width="76" height="64" rx="0" fill="#e9f2f8" stroke="#32759b" stroke-width="1.5"/>
+<text x="378" y="638" font-size="31" font-weight="500" text-anchor="middle">6</text>
+</g>
+<g id="shift-cell-4">
+<rect x="424" y="595" width="76" height="64" rx="0" fill="#e9f2f8" stroke="#32759b" stroke-width="1.5"/>
+<text x="462" y="638" font-size="31" font-weight="500" text-anchor="middle">8</text>
+</g>
+<g id="shift-cell-5">
+<rect x="508" y="595" width="76" height="64" rx="12" fill="#fae8d5" stroke="#b66a2b" stroke-width="2"/>
+<text x="546" y="638" font-size="31" font-weight="500" text-anchor="middle">10</text>
+</g>
+<rect x="248" y="587" width="260" height="80" rx="0" fill="none" stroke="#32759b" stroke-width="3"/>
+<text x="378" y="700" font-size="23" font-weight="500" text-anchor="middle">Input</text>
+<text x="546" y="700" font-size="23" font-weight="500" text-anchor="middle">Target</text>
+</g>
+<g id="panel-d-samples">
+<text x="32" y="766" font-size="30" font-weight="700" text-anchor="start">d.</text>
+<text x="84" y="766" font-size="28" font-weight="600" text-anchor="start">Two input–target pairs</text>
+<g id="sample-row-1">
+<rect x="172" y="803" width="76" height="64" rx="0" fill="#e9f2f8" stroke="#32759b" stroke-width="1.5"/>
+<text x="210" y="846" font-size="31" font-weight="500" text-anchor="middle">2</text>
+<rect x="256" y="803" width="76" height="64" rx="0" fill="#e9f2f8" stroke="#32759b" stroke-width="1.5"/>
+<text x="294" y="846" font-size="31" font-weight="500" text-anchor="middle">4</text>
+<rect x="340" y="803" width="76" height="64" rx="0" fill="#e9f2f8" stroke="#32759b" stroke-width="1.5"/>
+<text x="378" y="846" font-size="31" font-weight="500" text-anchor="middle">6</text>
+<rect x="164" y="795" width="260" height="80" rx="0" fill="none" stroke="#32759b" stroke-width="3"/>
+<path d="M444 835 H509" fill="none" stroke="#32759b" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arrow-blue)"/>
+<rect x="532" y="803" width="76" height="64" rx="12" fill="#fae8d5" stroke="#b66a2b" stroke-width="2"/>
+<text x="570" y="846" font-size="31" font-weight="500" text-anchor="middle">8</text>
+</g>
+<g id="sample-row-2">
+<rect x="172" y="899" width="76" height="64" rx="0" fill="#e9f2f8" stroke="#32759b" stroke-width="1.5"/>
+<text x="210" y="942" font-size="31" font-weight="500" text-anchor="middle">4</text>
+<rect x="256" y="899" width="76" height="64" rx="0" fill="#e9f2f8" stroke="#32759b" stroke-width="1.5"/>
+<text x="294" y="942" font-size="31" font-weight="500" text-anchor="middle">6</text>
+<rect x="340" y="899" width="76" height="64" rx="0" fill="#e9f2f8" stroke="#32759b" stroke-width="1.5"/>
+<text x="378" y="942" font-size="31" font-weight="500" text-anchor="middle">8</text>
+<rect x="164" y="891" width="260" height="80" rx="0" fill="none" stroke="#32759b" stroke-width="3"/>
+<path d="M444 931 H509" fill="none" stroke="#32759b" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arrow-blue)"/>
+<rect x="532" y="899" width="76" height="64" rx="12" fill="#fae8d5" stroke="#b66a2b" stroke-width="2"/>
+<text x="570" y="942" font-size="31" font-weight="500" text-anchor="middle">10</text>
+</g>
+</g>
+<g id="role-legend">
+<rect x="173" y="1007" width="24" height="24" rx="0" fill="#e9f2f8" stroke="#32759b" stroke-width="2"/>
+<text x="211" y="1027" font-size="22" font-weight="400" text-anchor="start">Input window</text>
+<rect x="435" y="1007" width="24" height="24" rx="5" fill="#fae8d5" stroke="#b66a2b" stroke-width="2"/>
+<text x="473" y="1027" font-size="22" font-weight="400" text-anchor="start">Target</text>
+</g>
+</g>
+</svg>

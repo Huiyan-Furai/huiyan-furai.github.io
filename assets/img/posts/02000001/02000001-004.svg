@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="795" viewBox="0 0 1000 795" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">Editable source and publication routes</title>
+<desc id="figure-desc">The script route runs from CSV data and an R script to generated SVG, edited Inkscape SVG and publication exports. The Origin route retains data and charts in an OPJU project. Dashed return arrows send data changes back to the script or project.</desc>
+<defs>
+<marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 10 5 0 10Z" fill="#32759b"/></marker>
+<marker id="arrow-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 10 5 0 10Z" fill="#b66a2b"/></marker>
+</defs>
+<rect width="1000" height="795" fill="#fff"/>
+<g font-family="Arial, sans-serif" fill="#263445">
+<g id="panel-a-script-route">
+<text x="32" y="46" font-size="29" font-weight="700" text-anchor="start">a.</text>
+<text x="81" y="46" font-size="27" font-weight="600" text-anchor="start">Script + vector editing</text>
+<g id="script-stage-1">
+<path d="M40 99 H154 L192 137 V243 H40 Z" fill="#fff" stroke="#8897a4" stroke-width="2" stroke-linejoin="round"/>
+<path d="M154 99 V137 H192" fill="none" stroke="#8897a4" stroke-width="2" stroke-linejoin="round"/>
+<path d="M60 159 H172" fill="none" stroke="#b0bbc4" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M60 181 H172" fill="none" stroke="#b0bbc4" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M60 203 H172" fill="none" stroke="#b0bbc4" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M97 146 V219" fill="none" stroke="#b0bbc4" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M135 146 V219" fill="none" stroke="#b0bbc4" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="60" y="132" font-size="18" font-weight="600" text-anchor="start">CSV + R</text>
+</g>
+<g id="script-stage-2">
+<path d="M282 99 H396 L434 137 V243 H282 Z" fill="#fff" stroke="#8897a4" stroke-width="2" stroke-linejoin="round"/>
+<path d="M396 99 V137 H434" fill="none" stroke="#8897a4" stroke-width="2" stroke-linejoin="round"/>
+<path d="M304 154 V217 H412" fill="none" stroke="#b0bbc4" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M312 197 L335 178 L360 189 L390 160" fill="none" stroke="#32759b" stroke-width="3" stroke-linejoin="round"/>
+</g>
+<g id="script-stage-3">
+<path d="M524 99 H638 L676 137 V243 H524 Z" fill="#fff" stroke="#8897a4" stroke-width="2" stroke-linejoin="round"/>
+<path d="M638 99 V137 H676" fill="none" stroke="#8897a4" stroke-width="2" stroke-linejoin="round"/>
+<path d="M546 154 V217 H654" fill="none" stroke="#b0bbc4" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M554 197 L577 178 L602 189 L632 160" fill="none" stroke="#32759b" stroke-width="3" stroke-linejoin="round"/>
+<rect x="553" y="146" width="80" height="14" rx="0" fill="#fae8d5" stroke="#b66a2b" stroke-width="1"/>
+<path d="M638 181 L656 199 L650 205 L632 187 Z" fill="#fae8d5" stroke="#b66a2b" stroke-width="1.5" stroke-linejoin="round"/>
+</g>
+<g id="script-stage-4">
+<path d="M766 99 H880 L918 137 V243 H766 Z" fill="#fff" stroke="#8897a4" stroke-width="2" stroke-linejoin="round"/>
+<path d="M880 99 V137 H918" fill="none" stroke="#8897a4" stroke-width="2" stroke-linejoin="round"/>
+<path d="M788 154 V217 H896" fill="none" stroke="#b0bbc4" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M796 197 L819 178 L844 189 L874 160" fill="none" stroke="#32759b" stroke-width="3" stroke-linejoin="round"/>
+</g>
+<path d="M202 172 H272" fill="none" stroke="#32759b" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arrow-blue)"/>
+<path d="M444 172 H514" fill="none" stroke="#32759b" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arrow-blue)"/>
+<path d="M686 172 H756" fill="none" stroke="#32759b" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arrow-blue)"/>
+<text x="116" y="278" font-size="23" font-weight="600" text-anchor="middle">Data + script</text>
+<text x="116" y="309" font-size="21" font-weight="400" text-anchor="middle">CSV / .R</text>
+<text x="358" y="278" font-size="23" font-weight="600" text-anchor="middle">Generated SVG</text>
+<text x="358" y="309" font-size="21" font-weight="400" text-anchor="middle">environment.svg</text>
+<text x="600" y="278" font-size="23" font-weight="600" text-anchor="middle">Edited SVG</text>
+<text x="600" y="309" font-size="21" font-weight="400" text-anchor="middle">Inkscape copy</text>
+<text x="842" y="278" font-size="23" font-weight="600" text-anchor="middle">Publication</text>
+<text x="842" y="309" font-size="21" font-weight="400" text-anchor="middle">SVG / PDF / PNG</text>
+<path d="M600 325 V387 H116 V326" fill="none" stroke="#b66a2b" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arrow-orange)" stroke-dasharray="9 7"/>
+<text x="359" y="366" font-size="23" font-weight="500" text-anchor="middle">Data changed: recompute</text>
+</g>
+<g id="panel-b-origin-route">
+<text x="32" y="449" font-size="29" font-weight="700" text-anchor="start">b.</text>
+<text x="81" y="449" font-size="27" font-weight="600" text-anchor="start">Origin project</text>
+<g id="origin-data">
+<path d="M40 493 H154 L192 531 V637 H40 Z" fill="#fff" stroke="#8897a4" stroke-width="2" stroke-linejoin="round"/>
+<path d="M154 493 V531 H192" fill="none" stroke="#8897a4" stroke-width="2" stroke-linejoin="round"/>
+<path d="M60 553 H172" fill="none" stroke="#b0bbc4" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M60 575 H172" fill="none" stroke="#b0bbc4" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M60 597 H172" fill="none" stroke="#b0bbc4" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M97 540 V613" fill="none" stroke="#b0bbc4" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M135 540 V613" fill="none" stroke="#b0bbc4" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="60" y="526" font-size="18" font-weight="600" text-anchor="start">CSV</text>
+</g>
+<g id="origin-project">
+<path d="M403 493 H517 L555 531 V637 H403 Z" fill="#fff" stroke="#8897a4" stroke-width="2" stroke-linejoin="round"/>
+<path d="M517 493 V531 H555" fill="none" stroke="#8897a4" stroke-width="2" stroke-linejoin="round"/>
+<rect x="418" y="544" width="55" height="67" rx="0" fill="#eef3f7" stroke="#a2aeb7" stroke-width="1"/>
+<path d="M427 562 H465 M427 579 H465" fill="none" stroke="#a2aeb7" stroke-width="1" stroke-linejoin="round"/>
+<path d="M489 560 V610 H539 M493 597 L513 585 L535 569" fill="none" stroke="#32759b" stroke-width="2" stroke-linejoin="round"/>
+</g>
+<g id="origin-publication">
+<path d="M766 493 H880 L918 531 V637 H766 Z" fill="#fff" stroke="#8897a4" stroke-width="2" stroke-linejoin="round"/>
+<path d="M880 493 V531 H918" fill="none" stroke="#8897a4" stroke-width="2" stroke-linejoin="round"/>
+<path d="M788 548 V611 H896" fill="none" stroke="#b0bbc4" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M796 591 L819 572 L844 583 L874 554" fill="none" stroke="#32759b" stroke-width="3" stroke-linejoin="round"/>
+</g>
+<path d="M209 565 H389" fill="none" stroke="#32759b" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arrow-blue)"/>
+<path d="M571 565 H752" fill="none" stroke="#32759b" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arrow-blue)"/>
+<text x="116" y="671" font-size="23" font-weight="600" text-anchor="middle">Data tables</text>
+<text x="116" y="703" font-size="21" font-weight="400" text-anchor="middle">CSV</text>
+<text x="479" y="671" font-size="23" font-weight="600" text-anchor="middle">Data + charts</text>
+<text x="479" y="703" font-size="21" font-weight="400" text-anchor="middle">environment.opju</text>
+<text x="842" y="671" font-size="23" font-weight="600" text-anchor="middle">Publication</text>
+<text x="842" y="703" font-size="21" font-weight="400" text-anchor="middle">SVG / PDF / PNG</text>
+<path d="M842 716 V767 H479 V719" fill="none" stroke="#b66a2b" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arrow-orange)" stroke-dasharray="9 7"/>
+<text x="659" y="750" font-size="22" font-weight="500" text-anchor="middle">Data changed: update project</text>
+</g>
+</g>
+</svg>
