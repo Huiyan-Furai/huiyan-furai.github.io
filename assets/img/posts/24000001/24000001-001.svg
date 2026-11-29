@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="1010" viewBox="0 0 640 1010" role="img" aria-labelledby="figure-title figure-desc">
+  <title id="figure-title">Article statistics and ranking data flow</title>
+  <desc id="figure-desc">Browser page visits and custom events go to GoatCounter. GitHub Actions reads daily ranking statistics using an API token stored only in Actions secrets, writes an aggregate JSON snapshot, and runs Jekyll to score, sort and paginate the homepage. Solid arrows show data flow. The dashed arrow shows the authenticated API request, not a browser credential.</desc>
+  <metadata>Original schematic for article 24000001, created 2026-11-29 from the repository's implementation and article. All shapes and labels are editable vector objects. No external assets, scripts, linked images or web fonts. Geometry is schematic.</metadata>
+  <defs>
+    <marker id="data-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 Z" fill="#356f95"/>
+    </marker>
+    <marker id="request-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 Z" fill="#617280"/>
+    </marker>
+  </defs>
+  <rect id="page-background" width="640" height="1010" fill="#ffffff"/>
+  <g id="data-flow" fill="none" stroke="#356f95" stroke-width="2.5" marker-end="url(#data-arrow)">
+    <path id="browser-to-statistics" d="M 320 148 V 204"/>
+    <path id="statistics-to-actions" d="M 320 314 V 385"/>
+    <path id="actions-to-snapshot" d="M 320 485 V 546"/>
+    <path id="snapshot-to-build" d="M 320 650 V 702"/>
+    <path id="build-to-homepage" d="M 320 810 V 882"/>
+  </g>
+  <g id="browser" stroke="#356f95" stroke-width="2.5" stroke-linejoin="round">
+    <rect id="browser-window" x="90" y="30" width="460" height="118" rx="5" fill="#edf4f8"/>
+    <path id="browser-toolbar" d="M 90 65 H 550" fill="none"/>
+    <g id="browser-controls" fill="#356f95" stroke="none">
+      <circle cx="108" cy="48" r="3"/>
+      <circle cx="122" cy="48" r="3"/>
+      <circle cx="136" cy="48" r="3"/>
+    </g>
+  </g>
+  <g id="statistics-service" fill="#edf4f8" stroke="#356f95" stroke-width="2.5">
+    <path id="statistics-body" d="M 180 234 C 180 208 460 208 460 234 V 294 C 460 320 180 320 180 294 Z"/>
+    <ellipse id="statistics-top" cx="320" cy="234" rx="140" ry="20"/>
+  </g>
+  <g id="scheduled-fetch">
+    <rect id="actions-job" x="140" y="397" width="360" height="88" fill="#edf4f8" stroke="#356f95" stroke-width="2.5"/>
+    <path id="authenticated-request" d="M 500 441 H 600 V 266 H 472" fill="none" stroke="#617280" stroke-width="2.5" stroke-dasharray="7 6" marker-end="url(#request-arrow)"/>
+  </g>
+  <g id="aggregate-snapshot" fill="#eef5ef" stroke="#477964" stroke-width="2.5" stroke-linejoin="round">
+    <path id="snapshot-page" d="M 150 558 H 460 L 490 588 V 650 H 150 Z"/>
+    <path id="snapshot-fold" d="M 460 558 V 588 H 490" fill="none"/>
+  </g>
+  <g id="site-build">
+    <rect id="jekyll-build" x="140" y="714" width="360" height="96" fill="#edf4f8" stroke="#356f95" stroke-width="2.5"/>
+  </g>
+  <g id="published-homepage" fill="#ffffff" stroke="#356f95" stroke-width="2.5">
+    <rect id="homepage-back-page" x="191" y="895" width="290" height="80"/>
+    <rect id="homepage-middle-page" x="183" y="903" width="290" height="80"/>
+    <rect id="homepage-front-page" x="175" y="911" width="290" height="80" fill="#edf4f8"/>
+  </g>
+  <g id="figure-labels" fill="#263747" font-family="Arial, Helvetica, sans-serif" text-anchor="middle">
+    <text id="browser-heading" x="320" y="97" font-size="26" font-weight="700">Browser</text>
+    <text id="browser-events" x="320" y="128" font-size="23">Page visits + custom events</text>
+    <text id="statistics-heading" x="320" y="283" font-size="26" font-weight="700">GoatCounter</text>
+    <text id="statistics-api-label" x="294" y="345" font-size="21" text-anchor="end">Statistics API</text>
+    <text id="daily-statistics-label" x="294" y="374" font-size="21" text-anchor="end">Daily aggregates</text>
+    <text id="api-token-label" x="510" y="342" font-size="22" font-weight="700">API token</text>
+    <text id="secret-scope-label" x="510" y="369" font-size="20">Actions only</text>
+    <text id="actions-heading" x="320" y="432" font-size="26" font-weight="700">GitHub Actions</text>
+    <text id="actions-task" x="320" y="463" font-size="23">Scheduled fetch</text>
+    <text id="snapshot-directory" x="320" y="591" font-size="23" font-family="Consolas, monospace">_data/</text>
+    <text id="snapshot-filename" x="320" y="623" font-size="23" font-family="Consolas, monospace">article_ranking.json</text>
+    <text id="jekyll-heading" x="320" y="750" font-size="26" font-weight="700">Jekyll</text>
+    <text id="jekyll-steps" x="320" y="785" font-size="23">Score → sort → paginate</text>
+    <text id="deployment-label" x="294" y="856" font-size="21" text-anchor="end">Build + deploy</text>
+    <text id="homepage-heading" x="320" y="943" font-size="26" font-weight="700">Homepage</text>
+    <text id="homepage-output" x="320" y="974" font-size="23">Static ranked pages</text>
+  </g>
+</svg>
