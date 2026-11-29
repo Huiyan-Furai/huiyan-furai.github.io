@@ -99,12 +99,14 @@ assert.call(aggregate.articles['01000001']['2026-11-28'] == {
 }, 'Use native daily counts, merge URL/language variants, and do not double-count tracking events as views')
 
 class StatisticsClientFixture < GoatCounterRankingImport::Client
+  attr_accessor :timezone
+
   private
 
   def get(path, params = {})
     case path
     when '/api/v0/me'
-      { 'user' => { 'settings' => { 'timezone' => { 'Zone' => 'Asia/Shanghai' } } } }
+      { 'user' => { 'settings' => { 'timezone' => timezone } } }
     when '/api/v0/paths'
       params.fetch(:after).zero? ? { 'paths' => [{ 'id' => 1 }], 'more' => true } :
         { 'paths' => [{ 'id' => 2 }], 'more' => false }
@@ -117,15 +119,22 @@ class StatisticsClientFixture < GoatCounterRankingImport::Client
   end
 end
 client = StatisticsClientFixture.new('example-site', 'fixture-token')
-client.verify_timezone('Asia/Shanghai')
+[{ 'Zone' => 'Asia/Shanghai' }, { 'zone' => 'Asia/Shanghai' },
+ 'Asia/Shanghai', 'CN.Asia/Shanghai'].each do |timezone|
+  client.timezone = timezone
+  client.verify_timezone('Asia/Shanghai')
+end
 assert.call(client.paths.map { |path| path['id'] } == [1, 2], 'Path ID pagination lost data')
 assert.call(client.hits([1, 2], now - 86_400, now).map { |path| path['path_id'] } == [1, 2], 'Statistics pagination lost data')
-wrong_timezone = false
-begin
-  client.verify_timezone('UTC')
-rescue GoatCounterRankingImport::ImportError
-  wrong_timezone = true
+['UTC', 'JP.Asia/Tokyo', nil, {}].each do |timezone|
+  client.timezone = timezone
+  wrong_timezone = false
+  begin
+    client.verify_timezone('Asia/Shanghai')
+  rescue GoatCounterRankingImport::ImportError
+    wrong_timezone = true
+  end
+  assert.call(wrong_timezone, 'Mismatched or missing timezones must not silently shift daily counts')
 end
-assert.call(wrong_timezone, 'Mismatched account/site timezones must not silently shift daily counts')
 
 puts("Article ranking checks passed (#{checks}).")

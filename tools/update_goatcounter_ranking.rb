@@ -73,6 +73,8 @@ module GoatCounterRankingImport
     def verify_timezone(expected)
       timezone = get('/api/v0/me').dig('user', 'settings', 'timezone')
       name = timezone.is_a?(Hash) ? timezone['Zone'] || timezone['zone'] : timezone
+      # GoatCounter also serializes zones as country-prefixed strings (CN.Asia/Shanghai).
+      name = name.sub(/\A[A-Z]{2}\./, '') if name.is_a?(String)
       unless name == expected
         raise ImportError, "Set the GoatCounter API user's timezone to #{expected} to match the site's daily ranking buckets"
       end
