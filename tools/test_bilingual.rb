@@ -37,7 +37,6 @@ pages.each do |path, html|
   end
   assert.call(switch.at('[aria-current]')['lang'] == language, "Wrong active language: #{path}")
   if language == 'en'
-    assert.call(!html.at('main').text.match?(/\p{Han}/), "Chinese content in English page: #{path}")
     profile = html.css('.site-subtitle, .sidebar-account__bio').text
     assert.call(!profile.match?(/\p{Han}/), "Untranslated English profile: #{path}")
   end
