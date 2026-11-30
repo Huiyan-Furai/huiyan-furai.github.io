@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="680" viewBox="0 0 800 680" role="img" aria-labelledby="figure-title figure-desc">
+  <title id="figure-title">Docker interfaces, engine, images and containers</title>
+  <desc id="figure-desc">The CLI and Desktop GUI manage the same Docker Engine. A remote registry provides a local image, from which multiple containers can be created.</desc>
+  <metadata>Original vector illustration for article 02000005. Created 2026-11-30. English labels are editable SVG text. No third-party assets or external dependencies.</metadata>
+  <defs>
+    <marker id="arrow-solid" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1,1 L 9,5 L 1,9 Z" fill="#475569"/>
+    </marker>
+    <style>
+      text { font-family: 'Arial', 'Liberation Sans', sans-serif; fill: #172b4d; }
+      .label { font-size: 25px; font-weight: 700; }
+      .detail { font-size: 22px; }
+      .edge { fill: none; stroke: #475569; stroke-width: 2.5; marker-end: url(#arrow-solid); }
+      .icon { fill: none; stroke: #44627d; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+    </style>
+  </defs>
+  <rect id="background" width="800" height="680" fill="#ffffff"/>
+  <g id="cli-interface">
+    <rect x="45" y="35" width="300" height="120" rx="7" fill="#edf4fb" stroke="#44627d" stroke-width="2"/>
+    <path class="icon" d="M 65,76 L 76,85 L 65,94 M 84,95 H 99"/>
+    <text class="label" x="215" y="79" text-anchor="middle">Docker CLI</text>
+    <text class="detail" x="195" y="124" text-anchor="middle">docker run ...</text>
+  </g>
+  <g id="gui-interface">
+    <rect x="455" y="35" width="300" height="120" rx="7" fill="#edf4fb" stroke="#44627d" stroke-width="2"/>
+    <rect class="icon" x="474" y="64" width="32" height="30" rx="2"/>
+    <path class="icon" d="M 474,73 H 506 M 484,74 V 94"/>
+    <text class="label" x="629" y="79" text-anchor="middle">Desktop GUI</text>
+    <text class="detail" x="605" y="124" text-anchor="middle">Run / Stop / Logs</text>
+  </g>
+  <g id="interface-requests">
+    <path class="edge" d="M 195,155 V 192 H 305 V 237"/>
+    <path class="edge" d="M 605,155 V 192 H 495 V 237"/>
+    <text class="detail" x="400" y="218" text-anchor="middle">requests</text>
+  </g>
+  <g id="engine">
+    <rect x="225" y="240" width="350" height="90" rx="9" fill="#dfeaf6" stroke="#44627d" stroke-width="2.5"/>
+    <text class="label" x="400" y="277" text-anchor="middle">Docker Engine</text>
+    <text class="detail" x="400" y="309" text-anchor="middle">one connection target</text>
+  </g>
+  <g id="managed-objects">
+    <path class="edge" d="M 300,330 V 361 H 190 V 414"/>
+    <path class="edge" d="M 500,330 V 361 H 610 V 414"/>
+    <text class="detail" x="400" y="386" text-anchor="middle">manages</text>
+  </g>
+  <g id="local-image">
+    <path d="M 65,420 H 315 V 530 H 65 Z" fill="#edf4fb" stroke="#44627d" stroke-width="2"/>
+    <path class="icon" d="M 84,446 H 110 M 84,455 H 110 M 84,464 H 110"/>
+    <text class="label" x="209" y="456" text-anchor="middle">Local image</text>
+    <text class="detail" x="190" y="502" text-anchor="middle">nginx:stable-alpine</text>
+  </g>
+  <g id="container-instances">
+    <rect x="465" y="420" width="290" height="66" rx="4" fill="#e6f3ed" stroke="#477862" stroke-width="2"/>
+    <text class="label" x="610" y="461" text-anchor="middle">Container 1</text>
+    <rect x="465" y="505" width="290" height="66" rx="4" fill="#e6f3ed" stroke="#477862" stroke-width="2"/>
+    <text class="label" x="610" y="546" text-anchor="middle">Container 2</text>
+    <path class="edge" d="M 315,471 H 393 V 453 H 461"/>
+    <path class="edge" d="M 393,471 V 538 H 461"/>
+    <text class="detail" x="390" y="437" text-anchor="middle">run</text>
+  </g>
+  <g id="registry-pull">
+    <path d="M 65,603 H 315 V 653 H 65 Z" fill="#f3f5f8" stroke="#64748b" stroke-width="2"/>
+    <text class="detail" x="190" y="635" text-anchor="middle">Registry: Docker Hub</text>
+    <path class="edge" d="M 190,603 V 535" stroke-dasharray="7 6"/>
+    <text class="detail" x="226" y="574">pull</text>
+  </g>
+</svg>
