@@ -5,7 +5,7 @@ title: 绘图素材库
 date: 2026-11-25 00:00:00 +0800
 categories: [学习笔记, 绘图工具]
 tags: [科研绘图, 素材库, Inkscape, SVG, draw.io, Blender, Codex CLI]
-description: 介绍跨学科绘图素材的获取与许可检查，在Inkscape中导入SVG和建立符号库，在draw.io与Blender中复用素材，以及让Codex CLI使用本地素材绘制可编辑示意图的方法。
+description: 介绍跨学科绘图素材的获取与许可检查，在Inkscape中安装和使用符号库，在draw.io与Blender中复用素材，以及让Codex CLI使用本地素材绘制可编辑示意图的方法。
 toc: true
 math: false
 ---
@@ -91,84 +91,84 @@ asset_id,path,keywords,source_url,creator,license,attribution,modified
 
 例如，搜索“服务器”时，索引应能定位到对应SVG，并让人查到原下载页和许可。来源和作者需要根据实际素材填写。
 
-## 三、在Inkscape中使用素材
+## 三、在Inkscape中安装和使用素材库
 
-### 1. 偶尔使用：直接导入SVG
+Inkscape可以安装素材库，并在“对象→符号”面板中集中浏览和取用。这里的素材库称为**符号库（Symbol Library）**：一个库文件可以收纳多个符号（Symbol），安装后可供不同图稿反复选择。通常只需将现成的库文件放入用户符号目录，再重启Inkscape，不需要额外安装扩展。[^inkscape-customize][^inkscape-symbols]
 
-对于一次只用几个素材的情况，可以先直接导入，不必安装符号库。以服务器图标为例：
+### 1. 通常的安装流程
 
-1. 从原始来源下载SVG，并保留许可信息。
-2. 在Inkscape中新建图稿，使用“文件→导入”，或将文件拖入画布。
-3. 如果导入对话框提供处理方式，选择保留图形对象的方式，不把整个SVG栅格化。
-4. 锁定宽高比例后调整大小，把相关部件保持为一个逻辑组。
-5. 将标签放在独立文字对象中，再添加连接关系。
+对于以SVG符号库形式发布的素材，安装流程一般是**下载库文件→找到用户符号目录→复制文件→重启→在符号面板中选择**。具体操作如下：
 
-Inkscape手册介绍了导入操作，官方发布说明区分了SVG对象导入与整图嵌入、链接。选择对象级编辑时，应采用导入对象的方式，而不只是把SVG嵌入为一个图像。具体选项名称随版本和界面语言而异。[^inkscape-import][^inkscape-svg-import]
+1. **获取适配Inkscape的库文件。** 在素材项目的说明中寻找“Inkscape symbols”或“symbol library”等字样，下载已经整理好的符号库。若提供的是ZIP压缩包，先解压，找到其中用于安装的SVG文件，并保留来源与许可说明。
+2. **打开用户符号目录。** 在Inkscape中进入“编辑→首选项→系统”（Edit → Preferences → System），找到“用户符号”（User symbols），点击旁边的“打开”（Open）按钮。
+3. **复制库文件。** 将所需的SVG库文件复制到刚打开的目录中。不要把ZIP压缩包直接放进去，也不要复制到“扩展”或“模板”目录。
+4. **保存正在编辑的图稿，关闭所有Inkscape窗口后重新启动。** 新增库会在启动后加入符号面板。
+5. **打开符号面板检查。** 选择“对象→符号”（Object → Symbols），或按`Ctrl+Shift+Y`。在符号集列表中选择新安装的库，确认可以看到缩略图，并试着拖入一个符号。[^inkscape-customize][^open-symbols]
 
-导入后应做一次编辑检查：能否选中服务器轮廓、能否修改颜色、文字是否仍是文字、是否依赖外部文件。SVG允许包含矢量形状、文字、图像和引用，因此扩展名为`.svg`并不保证其中每个部分都能按对象编辑。[^svg-structure]
+Windows常见的用户符号目录是`%APPDATA%\inkscape\symbols`。不过，便携版、不同安装方式或不同用户配置可能使用其他位置，**应以首选项中打开的目录为准**，不必修改软件安装目录。[^open-symbols][^inkscape-customize]
 
-### 2. 反复使用：建立符号库（Symbol Library）
+这里需要下载的是包含符号定义的SVG库，而不是任意一张SVG图片。普通SVG图形不会仅因放进这个目录就自动成为符号库。现成库已经完成了符号整理，使用者不需要编写SVG代码。[^inkscape-symbols]
 
-符号（Symbol）是可重复引用的图形定义。SVG通过`<symbol>`定义部件，通过`<use>`放置实例。实例引用同一个定义，修改共享定义可能影响多个实例。[^svg-structure]
+### 2. 安装示例：Open Iconic符号库
 
-例如，一张图里的三台服务器可以引用同一个服务器符号。只需要调整其中一个实例的位置和尺寸时，直接修改实例。如果需要改变某一台服务器的内部结构，可以先把它转换为独立对象。不要直接修改共享定义后误改其他服务器。
+下面以Windows上的Inkscape 1.4系列为操作说明，安装[Inkscape Open Symbols](https://github.com/PanderMusubi/inkscape-open-symbols)项目中整理好的**Open Iconic**库。该项目收集了多套可用于Inkscape的符号库，本例只安装其中一套。项目安装说明于2026年11月30日核对，其他版本的菜单措辞可能略有不同。[^open-symbols]
 
-Inkscape的“对象→符号”面板可以使用当前文档或外部SVG中的符号。其符号库文件本质上是包含符号定义的SVG。[^inkscape-symbols]
+**第一步：下载并找到库文件。**
 
-已有图形也可以通过界面整理：先将相关部件编组，在符号面板选择“当前文档”，用将选中对象添加为符号的按钮建立定义，再保存SVG。官方开发文档确认了从选中组建立当前文档符号的机制。实际按钮名称以版本和工具提示为准。[^inkscape-symbols-ui]
+打开项目仓库，点击“Code→Download ZIP”，下载后解压。进入解压目录下的`iconic`文件夹，找到`iconic.svg`。这是本例要安装的库文件，不必运行仓库中的生成脚本，也不必安装图标字体。[^open-symbols][^open-iconic-library]
 
-下面是一个**原创的最小技术示例**，只说明符号定义和实例的关系，不是完整的发表级插图。测试环境为Windows和Inkscape 1.4.4，不需要安装扩展。将代码保存为UTF-8编码的`server_symbols.svg`：
+Open Iconic的SVG图标采用MIT许可。请保留原作者的版权与许可声明，随素材保存到第二章介绍的`licenses/`目录中。这个合集里的其他素材库可能采用不同许可。[^open-iconic-license][^open-symbols]
 
-```xml
-<svg xmlns="http://www.w3.org/2000/svg"
-  width="240" height="140" viewBox="0 0 240 140">
-  <title>服务器符号库示例</title>
-  <defs>
-    <symbol id="asset-server" viewBox="0 0 100 100">
-      <title>Server</title>
-      <g fill="#eef2f6" stroke="#334155" stroke-width="2">
-        <rect x="20" y="10" width="60" height="80" rx="3"/>
-        <path d="M20 36H80 M20 63H80" fill="none"/>
-        <circle cx="31" cy="23" r="3" fill="#334155"/>
-        <circle cx="31" cy="49" r="3" fill="#334155"/>
-        <circle cx="31" cy="76" r="3" fill="#334155"/>
-      </g>
-    </symbol>
-  </defs>
-  <use href="#asset-server" x="20" y="20" width="100" height="100"/>
-  <text x="140" y="76" font-size="18" fill="#334155"
-    font-family="sans-serif">服务器</text>
-</svg>
+**第二步：复制到用户符号目录。**
+
+在Inkscape中打开“编辑→首选项→系统”，使用“用户符号”旁的“打开”按钮进入目录，将`iconic.svg`直接复制到其中。采用常见Windows配置时，放置结果如下：
+
+```text
+%APPDATA%\inkscape\symbols\
+  iconic.svg
 ```
 
-打开后，预期左侧显示服务器图形，右侧显示可编辑的中文标签。打开符号面板并选择当前文档，应能查到`Server`，再将它拖入画布放置。外部标签没有写进符号，方便在不同图稿中分别命名。
+这里展示的是安装后的目录结构，不是需要执行的命令。解压包、来源记录和许可文件仍可保留在自己的素材目录，供以后核对。[^inkscape-customize][^open-symbols]
 
-这个文件同时包含符号定义和一个展示实例。作为库使用时，关键是`<symbol>`中的定义。只有普通路径和分组的SVG可以直接导入，但要作为符号库使用，还需要先建立符号定义。[^svg-structure][^inkscape-symbols]
+图1展示用户符号设置的位置，以及放入目标文件夹的库文件。
 
-图1对比独立对象与共享符号实例。两者外观可以相同，但修改时需要检查的引用关系不同。
+![首选项的系统页面中以金色框标出用户符号一行，下方文件夹中显示iconic.svg库文件，私人路径已裁去](/assets/img/posts/02000004/02000004-003.svg)
 
-![上方两台服务器是独立的图形组，仅右侧服务器改为绿色；下方一个服务器符号定义以虚线连接三个实例，各实例下方保留独立文字标签](/assets/img/posts/02000004/02000004-001.svg)
+_**图1｜用户符号位置与库文件。** **a.** Inkscape“首选项→系统”中的“用户符号”一行以金色框标出，路径区域已裁去。**b.** 目标文件夹中已放入`iconic.svg`。两部分均来自实际截图，完整目录与“打开”按钮未包含在截图范围内，操作时以本机首选项为准。_
 
-_**图1｜独立导入对象与共享符号实例。** **a.** 两个服务器图形组各自保留形状，右侧局部改色不改变左侧。**b.** 三个实例引用同一个`symbol`定义，虚线表示共享引用而非数据流，实例下方的标签是独立文字。蓝色与绿色用于区分原始样式和局部修改。图中符号定义及实例可在SVG中检查，画面是关系示意，不是Inkscape符号面板截图。_
+**第三步：重启并选择新库。**
 
-### 3. 安装为可反复选择的库
+保存图稿并退出所有Inkscape窗口，再重新启动。按`Ctrl+Shift+Y`打开符号面板，展开符号集列表，找到Open Iconic对应的库项。列表中的名称可能采用SVG内部的标题，不一定与`iconic.svg`文件名完全相同。选中后应能看到一组图标缩略图，再拖入一个图标确认可以放置。[^open-symbols][^inkscape-symbols][^inkscape-symbols-ui]
 
-需要让多个文档使用同一套符号时，可以采用以下步骤：
+图2展示实际符号面板。截图中选择的是“所有符号集”，需要限定到新安装的库时，再从顶部列表切换到对应库项。
 
-1. 先在一个测试文档中确认库文件可以打开、符号可以放置。
-2. 在Inkscape“首选项→系统”中使用“用户符号”的打开按钮，进入当前用户的符号目录。
-3. 将库文件复制到打开的目录，不覆盖软件自带文件。
-4. 重新启动Inkscape，在符号面板中查找并试放一个符号。
+![Inkscape符号面板顶部选择所有符号集，下方网格显示聊天、邮件、箭头、设备和文件夹等图标缩略图](/assets/img/posts/02000004/02000004-004.svg)
 
-用户目录会随系统和安装方式变化，应从本机设置读取，不照抄其他设备的固定路径。用户目录中的`symbols`用于存放自定义符号库，这与复制普通图片到任意文件夹不同。[^inkscape-customize]
+_**图2｜符号面板中的图标。** 顶部列表用于选择符号集，下方显示可供取用的图标缩略图。本图直接使用作者提供的符号面板截图，保留“所有符号集”的实际选择状态，不展示画布上的放置、改色或编辑过程。图标来源与许可按具体符号集分别核对，Open Iconic部分见项目说明与MIT许可。[^open-symbols][^open-iconic-license]_
 
-如果库没有出现，先检查文件是否确实包含`<symbol>`、保存位置是否属于当前使用的Inkscape，以及是否已重启。CLI导出成功只能确认文件可以渲染，不能代替符号面板的检查。
+### 3. 从素材库取用并编辑图形
 
-### 4. 为局部修改处理实例与引用
+安装完成后，可以在新的图稿中直接使用该库。下面用三个文件夹图标表示原始数据目录、结果目录和归档目录，练习取用、排版和局部修改。
 
-Inkscape中的克隆与符号实例涉及共享引用。需要把某个实例变成独立对象时，可使用“编辑→克隆→取消克隆关联”一类操作，再检查路径和分组。具体菜单名称以所用版本为准。[^inkscape-clones]
+1. **选择素材库。** 新建图稿，打开符号面板，在符号集列表中选择刚安装的Open Iconic，而不是“当前文档”（Current document）。
+2. **放置一个符号。** 在缩略图中找到文件夹图标，将它拖到画布上。符号面板支持从库中拖放符号，不需要先把整个库文件作为图稿打开。[^inkscape-symbols]
+3. **安排多个对象。** 选中图标，按住`Ctrl`拖动角部缩放手柄，保持宽高比例调整尺寸。按两次`Ctrl+D`得到三个实例，将它们水平排列，再通过“对象→对齐与分布”调整对齐和间距。[^inkscape-selector][^inkscape-duplicate][^inkscape-align]
+4. **添加文字标签。** 用文字工具在三个图标下分别添加“Raw data”“Results”“Archive”。标签保留为符号外的文字对象，便于分别修改。[^inkscape-text]
+5. **需要局部改色时，先解除引用。** 例如只修改中间的图标，选中它，执行“编辑→克隆→取消克隆链接”（Edit → Clone → Unlink Clone），快捷键为`Shift+Alt+D`。再按需取消组合，选中内部形状，通过“填充与描边”修改颜色，最后检查左右两个图标是否保持原样。不同中文界面的菜单译名可能略有差异。[^inkscape-clones][^inkscape-groups][^inkscape-fill]
+6. **保存实际图稿。** 将画布中的图标和文字另存为自己的SVG文件，不要覆盖安装目录中的`iconic.svg`。保留SVG原稿，另外按使用场景导出所需图片。[^inkscape-save]
 
-本文建议保留原符号，在副本中完成局部改色或结构修改。导入多份SVG后，还要检查ID是否冲突，以及填色、裁剪和引用是否仍然正常。SVG中的`href`和`url(#...)`引用需要指向正确对象。[^svg-structure]
+符号拖入画布后是引用符号定义的**实例（Instance）**，并不一定能立即逐个节点修改。SVG用`<symbol>`保存符号定义，用`<use>`放置实例。实例可以分别移动、缩放，但修改共享定义可能影响同一图稿中的多个实例。因此，只想修改其中一个图标内部的形状或颜色时，先取消该实例的克隆链接，再编辑内部对象。若直接给实例设置填色没有变化，也应先检查符号内部是否已经指定颜色。[^svg-structure][^inkscape-clones]
+
+### 4. 安装或使用异常时的检查顺序
+
+| 现象 | 优先检查 |
+| --- | --- |
+| 符号集列表里没有新库 | 是否已解压、复制的是SVG库文件、位置是否来自当前Inkscape的“用户符号”，以及是否关闭全部窗口后重新启动 |
+| 文件后缀是SVG，但库中没有可选图标 | 是否下载成了网页，或拿到了普通SVG而非包含`<symbol>`定义的库文件 |
+| 面板里只看到当前图稿中的符号 | 将符号集从“当前文档”切换到新安装的库 |
+| 图标可以移动，但无法修改内部形状或颜色 | 先检查是否仍是符号实例，再按需要取消克隆链接、取消组合并选中内部对象 |
+
+以上检查分别对应库文件、用户目录、面板选择和符号引用关系。新增库的安装与识别依据Inkscape的用户内容机制，实例编辑依据符号与克隆机制。[^inkscape-customize][^inkscape-symbols][^inkscape-clones]
 
 ## 四、其他工具使用素材库
 
@@ -199,11 +199,11 @@ Blender的资产浏览器（Asset Browser）用于复用对象、材质等数据
 
 比如制作仪器工作过程图，可以复用同一模型，在几个场景中调整部件或相机。本文建议统一相机视角和光照，再把渲染结果用于整体排版，同时保留`.blend`源文件。二维渲染图不能替代可编辑三维场景。
 
-图2将三种工具的接入方式与需要保留的源文件并列。素材库与实际图稿承担不同角色，不能只留下导出图片。
+图3将三种工具的接入方式与需要保留的源文件并列。素材库与实际图稿承担不同角色，不能只留下导出图片。
 
 ![三行流程分别将SVG符号文件接入Inkscape并保留edited.svg，将XML自定义库接入draw.io并保留diagram.drawio，将blend资产文件接入Blender资产浏览器并保留scene.blend](/assets/img/posts/02000004/02000004-002.svg)
 
-_**图2｜素材接入与可编辑源文件。** **a.** Inkscape使用SVG符号库，另存实际编辑图稿。**b.** draw.io的XML自定义库用于复用节点，图稿另存为`.drawio`。**c.** Blender从`.blend`资产文件中复用对象，并保留场景源文件及其所需依赖。箭头表示载入、复用与保存流程，不表示三类文件可以互换。窗口轮廓和三维部件均为概念示意，不是软件截图，也不代表已完成GUI安装验证。_
+_**图3｜素材接入与可编辑源文件。** **a.** Inkscape使用SVG符号库，另存实际编辑图稿。**b.** draw.io的XML自定义库用于复用节点，图稿另存为`.drawio`。**c.** Blender从`.blend`资产文件中复用对象，并保留场景源文件及其所需依赖。箭头表示载入、复用与保存流程，不表示三类文件可以互换。窗口轮廓和三维部件均为概念示意，不是软件截图，也不代表已完成GUI安装验证。_
 
 ## 五、让Codex CLI使用本地素材绘图
 
@@ -310,22 +310,31 @@ Blender提供Python应用程序接口（Application Programming Interface，API�
 
 ## 验证说明
 
-本文依据各工具官方文档和素材来源说明编写。已在Windows和Inkscape 1.4.4中对服务器SVG示例执行对象查询和PNG导出，并实际查看了960×560像素的预览，确认服务器和中文标签正常显示。该示例不依赖外部素材或脚本。
+安装说明依据Inkscape官方文档与Inkscape Open Symbols项目说明整理。图1和图2使用作者于2026年11月30日提供的三张真实截图制作：图1裁切并组合首选项与文件夹截图，去除私人路径区域并增加标注。图2直接保留符号面板截图，不补画界面或修改图标。两图均为嵌入截图的自包含SVG，截图内容仍是栅格图，图1的分面文字与标注可单独编辑。
 
-本次补充的图1与图2均为原创可编辑SVG，使用英文标签，不含第三方素材或软件截图。已用Inkscape 1.4.4重新打开文件并导出预览，检查了对象、文字和符号引用的显示。图1中的服务器实例实际引用同一符号定义，图2中的工具界面为概念示意。
+本次通过Inkscape 1.4.4的文件接口导出两图预览并实际查看，检查裁切、文字、标注和图标显示。截图可说明用户符号设置位置、文件放置情况与符号面板状态，但不能单独验证特定库的筛选、拖放和局部改色操作。这些GUI操作未在本次修订中重新实测。
 
-本次没有在GUI中验证符号面板安装、取消实例关联、draw.io自定义库或Blender资产浏览器，也没有完成Codex实时绘图调用。相关操作依据所列文档整理，不能由SVG导出成功推断全部可用。
+图3沿用已有的原创可编辑SVG，界面轮廓和部件是概念示意，本次没有重绘。draw.io自定义库、Blender资产浏览器和Codex实时绘图调用也未在本次修订中实测。
 
 ## 总结
 
 素材库解决的是重复绘制和对象复用。整张图的质量仍取决于对象关系、阅读顺序、统一样式和专业准确性。
 
-建议先建立少量可信素材和一份简单索引，在Inkscape中完成导入与编辑，再把反复使用的部件整理成符号库。结构图和三维图分别利用draw.io与Blender的原生机制。Codex CLI负责辅助选材、布局和修改，作者负责确认含义、许可和最终画面。
+建议先选择一套来源与许可明确的现成素材库，在Inkscape中完成安装、取用和局部编辑，再按需要扩充本地素材与索引。结构图和三维图分别利用draw.io与Blender的原生机制。Codex CLI负责辅助选材、布局和修改，作者负责确认含义、许可和最终画面。
 
 ## 参考资料
 
 [^inkscape-import]: Inkscape手册：[Importing Pictures into a Document](https://inkscape-manuals.readthedocs.io/en/latest/import-pictures.html)。
-[^inkscape-svg-import]: Inkscape Wiki：[Release notes/1.0](https://wiki.inkscape.org/wiki/Release_notes/1.0)，参见Linking and embedding SVG files。
+[^open-symbols]: Inkscape Open Symbols：[项目说明与安装步骤](https://github.com/PanderMusubi/inkscape-open-symbols#how-do-i-install-inkscape-open-symbols)，参见各符号集的许可说明。
+[^open-iconic-library]: Inkscape Open Symbols：[Open Iconic的iconic.svg库文件](https://github.com/PanderMusubi/inkscape-open-symbols/blob/master/iconic/iconic.svg)。
+[^open-iconic-license]: Open Iconic：[SVG图标的MIT许可与版权声明](https://github.com/iconic/open-iconic/blob/master/ICON-LICENSE)。
+[^inkscape-selector]: Inkscape手册：[Selector Tool](https://inkscape-manuals.readthedocs.io/en/latest/selector-tool.html)。
+[^inkscape-duplicate]: Inkscape手册：[Copying and Duplicating Objects](https://inkscape-manuals.readthedocs.io/en/latest/copy-and-duplicate.html)。
+[^inkscape-align]: Inkscape手册：[Align and Distribute](https://inkscape-manuals.readthedocs.io/en/latest/align-and-distribute.html)。
+[^inkscape-text]: Inkscape手册：[Writing Text](https://inkscape-manuals.readthedocs.io/en/latest/writing-text.html)。
+[^inkscape-groups]: Inkscape手册：[Grouping Objects](https://inkscape-manuals.readthedocs.io/en/latest/grouping.html)。
+[^inkscape-fill]: Inkscape手册：[Fill and Stroke Dialog](https://inkscape-manuals.readthedocs.io/en/latest/fill-and-stroke-dialog.html)。
+[^inkscape-save]: Inkscape手册：[Saving Your Work](https://inkscape-manuals.readthedocs.io/en/1.3/saving.html)。
 [^inkscape-symbols-ui]: Inkscape开发文档：[SymbolsDialog](https://inkscape.gitlab.io/inkscape/doxygen/classInkscape_1_1UI_1_1Dialog_1_1SymbolsDialog.html)。
 [^inkscape-symbols]: Inkscape Wiki：[SymbolsDialog](https://wiki.inkscape.org/wiki/SymbolsDialog)。
 [^inkscape-customize]: Inkscape Wiki：[Customizing Inkscape](https://wiki.inkscape.org/wiki/index.php/Customizing_Inkscape)，参见用户目录与`symbols`子目录。

@@ -5,7 +5,7 @@ title: Drawing Asset Libraries
 date: 2026-11-25 00:00:00 +0800
 categories: [Study Notes, Drawing Tools]
 tags: [Scientific Illustration, Asset Libraries, Inkscape, SVG, draw.io, Blender, Codex CLI]
-description: Sources and licensing checks for drawing assets, SVG import and symbol libraries in Inkscape, reuse in draw.io and Blender, and editable diagrams made with local assets and Codex CLI.
+description: Sources and licensing checks for drawing assets, installing and using symbol libraries in Inkscape, reuse in draw.io and Blender, and editable diagrams made with local assets and Codex CLI.
 toc: true
 math: false
 ---
@@ -91,84 +91,84 @@ asset_id,path,keywords,source_url,creator,license,attribution,modified
 
 A search for “server,” for example, should locate the relevant SVG and let the author find its original download page and license. Fill in sources and creators from the actual assets.
 
-## 3. Using Assets in Inkscape
+## 3. Installing and Using Asset Libraries in Inkscape
 
-### 3.1. Occasional Use: Import SVG Directly
+Inkscape supports installing asset libraries and browsing their contents in the Object → Symbols panel. These are called **symbol libraries**: one library file can contain multiple symbols, which can be selected and reused across drawings. Installation usually requires only copying a prepared library file to the user symbols directory and restarting Inkscape. No additional extension is needed.[^inkscape-customize][^inkscape-symbols]
 
-For a figure that uses only a few assets, direct import is a reasonable starting point. A symbol library is not required. For a server icon:
+### 3.1. The Usual Installation Procedure
 
-1. Download the SVG from its original source and retain its licensing information.
-2. Create an Inkscape document and use File → Import, or drag the file onto the canvas.
-3. If the import dialog offers different handling modes, choose one that retains graphic objects rather than rasterizing the whole SVG.
-4. Lock the aspect ratio while resizing and keep related components in a logical group.
-5. Keep labels as separate text objects and add the required connections.
+For assets distributed as SVG symbol libraries, the usual sequence is **download the library → locate the user symbols directory → copy the file → restart → select it in the Symbols panel**:
 
-The Inkscape manual describes importing, and the official release notes distinguish importing SVG objects from embedding or linking a whole image. For object-level editing, import the objects rather than merely embedding the SVG as an image. Exact option names vary by version and interface language.[^inkscape-import][^inkscape-svg-import]
+1. **Obtain a library file prepared for Inkscape.** Look for terms such as “Inkscape symbols” or “symbol library” in the asset project's instructions. If the download is a ZIP archive, extract it first, locate the SVG files intended for installation, and retain the source and licensing information.
+2. **Open the user symbols directory.** In Inkscape, go to Edit → Preferences → System, find “User symbols,” and click the adjacent “Open” button.
+3. **Copy the library file.** Copy the required SVG library into the directory you just opened. Do not put the ZIP archive there or copy the file into the extensions or templates directory.
+4. **Save your work, close all Inkscape windows, and restart the application.** The new library will be available in the Symbols panel after startup.
+5. **Check the Symbols panel.** Choose Object → Symbols, or press `Ctrl+Shift+Y`. Select the newly installed library from the symbol-set list, check that thumbnails appear, and try dragging a symbol onto the canvas.[^inkscape-customize][^open-symbols]
 
-After import, check whether you can select the server's outlines, change colors, edit text as text, and work without external files. SVG can contain vector shapes, text, images, and references. An `.svg` extension does not guarantee that every part is independently editable.[^svg-structure]
+On Windows, a common user symbols directory is `%APPDATA%\inkscape\symbols`. Portable versions, other installation methods, or different user configurations may use another location. **Use the directory opened from your own Preferences dialog** rather than modifying the application installation directory.[^open-symbols][^inkscape-customize]
 
-### 3.2. Repeated Use: Build a Symbol Library
+The download must be an SVG library containing symbol definitions, not just any SVG image. Placing an ordinary SVG drawing in this directory does not automatically turn it into a symbol library. A prepared library already contains the necessary symbol definitions, so users do not need to write SVG code.[^inkscape-symbols]
 
-A symbol is a reusable graphic definition. SVG defines a component with `<symbol>` and places its instances with `<use>`. Instances reference the same definition, so changing that definition may affect several instances.[^svg-structure]
+### 3.2. Installation Example: the Open Iconic Symbol Library
 
-For example, three servers in one figure can reference one server symbol. To adjust only an instance's position or size, modify the instance. To change the internal structure of one server, first make it independent. Avoid unintentionally changing every server by editing the shared definition.
+This example uses Inkscape 1.4 on Windows to install the **Open Iconic** library prepared by the [Inkscape Open Symbols](https://github.com/PanderMusubi/inkscape-open-symbols) project. The project collects multiple symbol libraries for Inkscape; only one is installed here. The project's installation instructions were checked on November 30, 2026. Menu wording may differ slightly in other versions.[^open-symbols]
 
-Inkscape's Object → Symbols panel can use symbols from the current document or external SVG files. A symbol-library file is essentially an SVG containing symbol definitions.[^inkscape-symbols]
+**Step 1: Download and locate the library file.**
 
-Existing artwork can also be organized through the interface: group the relevant components, choose the current document in the Symbols panel, add the selected group as a symbol, and save the SVG. The developer documentation confirms this mechanism. Check the actual button names and tooltips in your version.[^inkscape-symbols-ui]
+Open the project repository, choose Code → Download ZIP, and extract the download. Open the `iconic` folder in the extracted directory and locate `iconic.svg`. This is the library file to install. You do not need to run the repository's generation scripts or install an icon font.[^open-symbols][^open-iconic-library]
 
-The following **original minimal technical example** demonstrates only definitions and instances, not a complete publication-quality illustration. The test environment was Windows with Inkscape 1.4.4, without additional extensions. Save the code as UTF-8 in `server_symbols.svg`:
+Open Iconic's SVG icons use the MIT license. Retain the original author's copyright and license notices alongside the assets in the `licenses/` directory described in Section 2. Other libraries in this collection may use different licenses.[^open-iconic-license][^open-symbols]
 
-```xml
-<svg xmlns="http://www.w3.org/2000/svg"
-  width="240" height="140" viewBox="0 0 240 140">
-  <title>Server symbol library example</title>
-  <defs>
-    <symbol id="asset-server" viewBox="0 0 100 100">
-      <title>Server</title>
-      <g fill="#eef2f6" stroke="#334155" stroke-width="2">
-        <rect x="20" y="10" width="60" height="80" rx="3"/>
-        <path d="M20 36H80 M20 63H80" fill="none"/>
-        <circle cx="31" cy="23" r="3" fill="#334155"/>
-        <circle cx="31" cy="49" r="3" fill="#334155"/>
-        <circle cx="31" cy="76" r="3" fill="#334155"/>
-      </g>
-    </symbol>
-  </defs>
-  <use href="#asset-server" x="20" y="20" width="100" height="100"/>
-  <text x="140" y="76" font-size="18" fill="#334155"
-    font-family="sans-serif">Server</text>
-</svg>
+**Step 2: Copy the file to the user symbols directory.**
+
+In Inkscape, go to Edit → Preferences → System and click “Open” next to “User symbols.” Copy `iconic.svg` directly into that directory. With a common Windows configuration, the result looks like this:
+
+```text
+%APPDATA%\inkscape\symbols\
+  iconic.svg
 ```
 
-The expected result is a server on the left and an editable label on the right, translated here as “Server”. Open the Symbols panel and choose the current document; `Server` should be available to drag onto the canvas. The external label is not part of the symbol, so it can be named separately in different drawings.
+This is the directory structure after installation, not a command to execute. You can keep the extracted download, provenance records, and license files in your own asset directory for later reference.[^inkscape-customize][^open-symbols]
 
-This file contains both a definition and a display instance. For library use, the definition inside `<symbol>` is the important part. An SVG containing only ordinary paths and groups can be imported directly, but it needs a symbol definition before it can function as a symbol library.[^svg-structure][^inkscape-symbols]
+Figure 1 shows the user symbols setting and the library file placed in the destination folder.
 
-Figure 1 compares independent objects with shared symbol instances. Their appearances can match, but editing requires checking different reference relationships.
+![The User symbols row in System preferences is outlined in gold; below, the destination folder contains iconic.svg, with private paths cropped out](/assets/img/posts/02000004/02000004-003.svg)
 
-![Two server groups at the top have independent geometry, and only the right-hand server is recolored green; below, one server symbol definition connects by dashed lines to three instances with separate text labels](/assets/img/posts/02000004/02000004-001.svg)
+_**Figure 1. The user symbols setting and library file.** **a.** The “User symbols” row in Inkscape's Edit → Preferences → System dialog is outlined in gold; the path area has been cropped out. **b.** The destination folder contains `iconic.svg`. Both panels use actual screenshots. The full directory path and “Open” button are outside the captured area; use the settings on your own computer when following the procedure._
 
-_**Figure 1. Independent imported objects and shared symbol instances.** **a.** Each server group retains its own shapes, so recoloring the right-hand group does not change the left. **b.** Three instances reference one `symbol` definition. Dashed lines indicate shared references rather than data flow, and the labels below the instances are independent text. Blue and green distinguish the original style from a local change. The definition and instances can be inspected in the SVG. This is a relationship diagram, not a screenshot of Inkscape's Symbols panel._
+**Step 3: Restart and select the new library.**
 
-### 3.3. Install a Library for Repeated Selection
+Save the drawing, close all Inkscape windows, and restart. Press `Ctrl+Shift+Y` to open the Symbols panel, expand the symbol-set list, and find the entry for Open Iconic. The displayed name may come from the SVG's internal title and need not exactly match the filename `iconic.svg`. Select the entry, check that icon thumbnails appear, and drag an icon onto the canvas to confirm that it can be placed.[^open-symbols][^inkscape-symbols][^inkscape-symbols-ui]
 
-To use one symbol library across documents:
+Figure 2 shows the actual Symbols panel. “All symbol sets” is selected in the screenshot. To limit the display to the newly installed library, choose its entry from the list at the top.
 
-1. Confirm in a test document that the library opens and its symbols can be placed.
-2. In Inkscape's Preferences → System, use the button for opening the user symbols directory.
-3. Copy the library into that directory without replacing bundled files.
-4. Restart Inkscape, find the library in the Symbols panel, and try placing a symbol.
+![The Inkscape Symbols panel has All symbol sets selected above a grid of chat, mail, arrow, device, and folder icon thumbnails](/assets/img/posts/02000004/02000004-004.svg)
 
-User directories vary by system and installation method. Read the location from the local settings rather than copying another machine's path. The user directory's `symbols` subdirectory holds custom symbol libraries; this differs from copying ordinary pictures into an arbitrary folder.[^inkscape-customize]
+_**Figure 2. Icons in the Symbols panel.** The list at the top selects a symbol set; thumbnails below show icons available for use. This figure directly uses the author's Symbols-panel screenshot, retaining its actual “All symbol sets” selection. It does not show placement, recoloring, or editing on the canvas. Check sources and licenses separately for each symbol set; see the project information and MIT license for the Open Iconic icons.[^open-symbols][^open-iconic-license]_
 
-If the library does not appear, check that the file actually contains `<symbol>`, that the directory belongs to the current Inkscape installation, and that Inkscape has been restarted. A successful CLI export confirms rendering, not installation in the Symbols panel.
+### 3.3. Placing and Editing Graphics from the Library
 
-### 3.4. Handle Instances and References Before Local Changes
+After installation, the library can be used directly in a new drawing. The following exercise uses three folder icons to represent raw-data, results, and archive directories, demonstrating placement, layout, and local editing.
 
-Inkscape clones and symbol instances involve shared references. To make one independent, use an operation such as Edit → Clone → Unlink Clone, then inspect the resulting paths and groups. Menu names depend on the version.[^inkscape-clones]
+1. **Select the library.** Create a drawing, open the Symbols panel, and select the newly installed Open Iconic library rather than “Current document.”
+2. **Place a symbol.** Find a folder icon among the thumbnails and drag it onto the canvas. The Symbols panel supports dragging symbols from a library; you do not need to open the entire library file as a drawing first.[^inkscape-symbols]
+3. **Arrange multiple objects.** Select the icon and hold `Ctrl` while dragging a corner scaling handle to preserve its aspect ratio. Press `Ctrl+D` twice to obtain three instances, arrange them horizontally, and use Object → Align and Distribute to adjust alignment and spacing.[^inkscape-selector][^inkscape-duplicate][^inkscape-align]
+4. **Add text labels.** Use the Text tool to add “Raw data,” “Results,” and “Archive” below the three icons. Keep the labels as text objects outside the symbols so that they can be edited separately.[^inkscape-text]
+5. **Unlink the instance before changing its color locally.** To change only the middle icon, for example, select it and choose Edit → Clone → Unlink Clone, or press `Shift+Alt+D`. Ungroup as needed, select the internal shapes, and change their colors through Fill and Stroke. Finally, check that the icons on either side are unchanged. Menu translations may differ slightly between Chinese-language interfaces.[^inkscape-clones][^inkscape-groups][^inkscape-fill]
+6. **Save the working drawing.** Save the icons and text as your own SVG file rather than overwriting `iconic.svg` in the installation directory. Retain the SVG original and export additional images as required for their intended use.[^inkscape-save]
 
-Keep the original symbol and make local color or structural changes in a copy. When importing several SVGs, also check for ID collisions and intact fills, clips, and references. SVG `href` and `url(#...)` references must point to the correct objects.[^svg-structure]
+A symbol dragged onto the canvas is an **instance** that references a symbol definition; its individual nodes may not be immediately editable. SVG stores symbol definitions in `<symbol>` and places instances with `<use>`. Instances can be moved and scaled separately, but changing a shared definition may affect multiple instances in the same drawing. To change the internal shapes or colors of just one icon, unlink that instance first, then edit its internal objects. If setting a fill on the instance has no visible effect, also check whether colors are already specified inside the symbol.[^svg-structure][^inkscape-clones]
+
+### 3.4. Troubleshooting Installation and Use
+
+| Symptom | What to check first |
+| --- | --- |
+| The new library is missing from the symbol-set list | Check that the archive was extracted, the copied file is an SVG library, the destination came from “User symbols” in the current Inkscape installation, and all windows were closed before restarting. |
+| The file has an SVG extension, but the library has no selectable icons | Check whether a web page was downloaded instead, or whether the file is an ordinary SVG rather than a library containing `<symbol>` definitions. |
+| The panel shows only symbols from the current drawing | Switch the symbol set from “Current document” to the newly installed library. |
+| An icon can be moved, but its internal shapes or colors cannot be edited | Check whether it is still a symbol instance. Unlink the clone, ungroup as needed, and select the internal objects. |
+
+These checks address the library file, user directory, panel selection, and symbol references, respectively. Library installation and discovery follow Inkscape's user-content mechanism; editing instances follows its symbol and clone mechanisms.[^inkscape-customize][^inkscape-symbols][^inkscape-clones]
 
 ## 4. Asset Libraries in Other Tools
 
@@ -199,11 +199,11 @@ Marking assets, saving files, and configuring directories are separate steps. Im
 
 For an illustration of an instrument's operation, reuse the same model while adjusting parts or cameras across scenes. Keep camera angles and lighting consistent, use rendered views in the overall composition, and retain the `.blend` source. A 2D render does not replace an editable 3D scene.
 
-Figure 2 places the three tools' input routes beside the source files to retain. Libraries and working drawings serve different roles; exported images alone are insufficient.
+Figure 3 places the three tools' input routes beside the source files to retain. Libraries and working drawings serve different roles; exported images alone are insufficient.
 
 ![Three workflows take an SVG symbol file into Inkscape and retain edited.svg, an XML custom library into draw.io and retain diagram.drawio, and a blend asset file into Blender's Asset Browser and retain scene.blend](/assets/img/posts/02000004/02000004-002.svg)
 
-_**Figure 2. Asset inputs and editable source files.** **a.** Inkscape uses an SVG symbol library and saves the working drawing separately. **b.** A draw.io XML custom library reuses nodes, while the diagram is saved as `.drawio`. **c.** Blender reuses objects from `.blend` asset files and retains the scene source and its dependencies. Arrows indicate loading, reuse, and saving, not interchangeability between these formats. The interface outlines and 3D components are conceptual drawings, not software screenshots or evidence of GUI installation tests._
+_**Figure 3. Asset inputs and editable source files.** **a.** Inkscape uses an SVG symbol library and saves the working drawing separately. **b.** A draw.io XML custom library reuses nodes, while the diagram is saved as `.drawio`. **c.** Blender reuses objects from `.blend` asset files and retains the scene source and its dependencies. Arrows indicate loading, reuse, and saving, not interchangeability between these formats. The interface outlines and 3D components are conceptual drawings, not software screenshots or evidence of GUI installation tests._
 
 ## 5. Drawing with Local Assets and Codex CLI
 
@@ -315,22 +315,31 @@ Keeping a server's view and outline consistent across three stages makes it easi
 
 ## Verification Notes
 
-This article is based on official tool documentation and asset-source information. The server SVG example was previously queried and exported to PNG on Windows with Inkscape 1.4.4. Its 960 × 560 preview was inspected, confirming the server and Chinese label displayed correctly. It does not depend on external assets or scripts.
+The installation procedure follows official Inkscape documentation and the Inkscape Open Symbols project instructions. Figures 1 and 2 use three actual screenshots supplied by the author on November 30, 2026. Figure 1 crops and combines the Preferences and folder screenshots, removes private path areas, and adds annotations. Figure 2 retains the Symbols-panel screenshot directly, without reconstructing the interface or modifying icons. Both figures are self-contained SVGs with embedded screenshots. The screenshot content remains raster, while Figure 1's panel text and annotations can be edited separately.
 
-Figures 1 and 2 are original editable SVGs with English labels, without third-party assets or software screenshots. They were reopened and rendered with Inkscape 1.4.4, and the display of objects, text, and symbol references was inspected. The server instances in Figure 1 actually reference one definition; the interfaces in Figure 2 are conceptual.
+Previews of both figures were exported through Inkscape 1.4.4's file interface and visually inspected for cropping, text, annotations, and icon display. The screenshots show the user symbols setting, file placement, and Symbols-panel state, but do not by themselves verify filtering to a particular library, dragging symbols onto the canvas, or local recoloring. These GUI operations were not retested during this revision.
 
-Installing a Symbols-panel library, unlinking instances in the GUI, loading a draw.io custom library, and using Blender's Asset Browser were not tested in the GUI. Codex live drawing was not completed either. Those procedures follow the cited documentation; successful SVG export does not verify them all.
+Figure 3 reuses an existing original editable SVG. Its interface outlines and components are conceptual drawings and were not redrawn for this revision. Loading a draw.io custom library, using Blender's Asset Browser, and invoking Codex for live drawing were not tested during this revision either.
 
 ## Summary
 
 Asset libraries address repeated drawing and object reuse. Figure quality still depends on relationships, reading order, consistent style, and domain accuracy.
 
-Start with a small set of trusted assets and a simple index. Import and edit in Inkscape, then organize frequently reused components into symbol libraries. Use draw.io and Blender's native mechanisms for diagrams and 3D work. Codex CLI assists with asset selection, layout, and editing; the author confirms meaning, licensing, and the final appearance.
+Start with a prepared asset library whose source and license are clear. Install it in Inkscape, place its symbols, and make local edits, then expand your local assets and index as needed. Use draw.io and Blender's native mechanisms for diagrams and 3D work. Codex CLI assists with asset selection, layout, and editing; the author confirms meaning, licensing, and the final appearance.
 
 ## References
 
 [^inkscape-import]: Inkscape Manual. [Importing Pictures into a Document](https://inkscape-manuals.readthedocs.io/en/latest/import-pictures.html).
-[^inkscape-svg-import]: Inkscape Wiki. [Release notes/1.0](https://wiki.inkscape.org/wiki/Release_notes/1.0). See “Linking and embedding SVG files.”
+[^open-symbols]: Inkscape Open Symbols. [Project information and installation instructions](https://github.com/PanderMusubi/inkscape-open-symbols#how-do-i-install-inkscape-open-symbols). See the licensing information for each symbol set.
+[^open-iconic-library]: Inkscape Open Symbols. [Open Iconic's iconic.svg library file](https://github.com/PanderMusubi/inkscape-open-symbols/blob/master/iconic/iconic.svg).
+[^open-iconic-license]: Open Iconic. [MIT license and copyright notice for SVG icons](https://github.com/iconic/open-iconic/blob/master/ICON-LICENSE).
+[^inkscape-selector]: Inkscape Manual. [Selector Tool](https://inkscape-manuals.readthedocs.io/en/latest/selector-tool.html).
+[^inkscape-duplicate]: Inkscape Manual. [Copying and Duplicating Objects](https://inkscape-manuals.readthedocs.io/en/latest/copy-and-duplicate.html).
+[^inkscape-align]: Inkscape Manual. [Align and Distribute](https://inkscape-manuals.readthedocs.io/en/latest/align-and-distribute.html).
+[^inkscape-text]: Inkscape Manual. [Writing Text](https://inkscape-manuals.readthedocs.io/en/latest/writing-text.html).
+[^inkscape-groups]: Inkscape Manual. [Grouping Objects](https://inkscape-manuals.readthedocs.io/en/latest/grouping.html).
+[^inkscape-fill]: Inkscape Manual. [Fill and Stroke Dialog](https://inkscape-manuals.readthedocs.io/en/latest/fill-and-stroke-dialog.html).
+[^inkscape-save]: Inkscape Manual. [Saving Your Work](https://inkscape-manuals.readthedocs.io/en/1.3/saving.html).
 [^inkscape-symbols-ui]: Inkscape developer documentation. [SymbolsDialog](https://inkscape.gitlab.io/inkscape/doxygen/classInkscape_1_1UI_1_1Dialog_1_1SymbolsDialog.html).
 [^inkscape-symbols]: Inkscape Wiki. [SymbolsDialog](https://wiki.inkscape.org/wiki/SymbolsDialog).
 [^inkscape-customize]: Inkscape Wiki. [Customizing Inkscape](https://wiki.inkscape.org/wiki/index.php/Customizing_Inkscape). See the user directory and `symbols` subdirectory.
