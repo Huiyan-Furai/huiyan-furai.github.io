@@ -14,7 +14,7 @@ Docker是一套构建、分发和运行容器化应用的工具。它把程序�
 
 本文面向Docker初学者，先介绍安装，再分别说明命令行界面（Command-Line Interface，CLI）和图形用户界面（Graphical User Interface，GUI）的操作。GUI以Docker Desktop为例，示例围绕一个由Nginx提供服务的静态网页展开。
 
-**环境与核对范围：**安装说明按2026年11月30日查阅的官方文档整理。Windows采用Docker Desktop的WSL 2后端，macOS采用Docker Desktop，Linux命令行安装以Ubuntu 24.04长期支持版（Long-Term Support，LTS）为例。后文均使用Linux容器和现代的`docker compose`命令，不讨论Windows容器。本文未在这些系统上逐项安装或执行示例，文中输出均为预期现象，实际版本号与界面位置以本机为准。
+**环境与核对范围：**安装说明按2026年11月30日查阅的官方文档整理。Windows采用Docker Desktop的WSL 2后端，macOS采用Docker Desktop，Linux命令行安装以Ubuntu 24.04长期支持版（Long-Term Support，LTS）为例。后文均使用Linux容器和现代的`docker compose`命令，不讨论Windows容器。本文未在这些系统上逐项验证所有安装步骤和示例。文中截图为作者提供的实际界面，其余命令结果按预期现象说明，实际版本号与界面位置以本机为准。
 
 ## 一、Docker的基本组成
 
@@ -40,9 +40,23 @@ Docker Engine是管理容器、镜像、网络和存储的核心运行组件，�
 
 ![Docker CLI与Docker Desktop图形界面连接同一个Docker Engine，引擎管理本地镜像与容器；远程镜像仓库向本地提供镜像，一个镜像可以创建多个容器](/assets/img/posts/02000005/02000005-001.svg)
 
-_**图1｜Docker的操作入口与运行对象。** CLI和GUI向同一个引擎发送管理请求，引擎维护本地镜像和容器。虚线表示从远程仓库拉取镜像，实线表示管理或创建关系。图中省略了网络、存储及Desktop内部的虚拟化组件，是概念示意，不是软件截图。_
+_**图1｜Docker的操作入口与运行对象。** CLI和GUI向同一个引擎发送管理请求，引擎维护本地镜像和容器。虚线表示从远程仓库拉取镜像，实线表示管理或创建关系。图中省略了网络、存储及Desktop内部的虚拟化组件，仅作为概念示意。_
 
 容器也不等于完整的虚拟机（Virtual Machine，VM）。Linux容器共享其运行环境的Linux内核，而不是为每个容器启动一套独立内核。Windows和macOS上的Docker Desktop会提供运行Linux容器所需的Linux环境。容器减少了环境配置差异，但仍要考虑操作系统、处理器架构、外部文件和配置。[^container]
+
+### 3. Compose与镜像构建工具
+
+Docker Compose是定义和管理容器应用的工具。它读取`compose.yaml`这样的配置文件，通过Docker Engine创建、启动和停止其中定义的服务。服务（Service）描述一类容器应使用的镜像、端口和数据挂载等配置。例如，可以把网页服务和数据库服务写在同一份文件中，再用`docker compose up -d`一起启动。只有一个网页服务时，也可以用Compose保存运行配置。本文通过`docker compose`命令使用它，后文安装步骤中的“Compose插件”提供的就是这一入口。[^compose][^compose-spec][^engine-ubuntu]
+
+Dockerfile是描述镜像构建步骤的文本文件，例如指定以Nginx镜像为基础，再把网页文件复制进去。执行`docker build`时，Docker Buildx负责接收构建命令并提交请求，BuildKit负责实际执行构建步骤。后文安装的`docker-buildx-plugin`就是Buildx插件，Docker Desktop也已包含这套构建工具。[^dockerfile][^build-overview]
+
+以本文的网页为例，Dockerfile记录怎样把网页做成镜像，Compose文件记录用哪个镜像、发布哪个端口、挂载哪个目录。Compose还可以引用Dockerfile发起构建，然后交给Docker Engine运行容器。第六章会分别给出这两类文件的完整示例。[^dockerfile][^compose]
+
+图2以网页和数据库两个服务为例，展示Compose、构建工具与Docker Engine的关系。
+
+![Compose读取包含网页和数据库服务的配置，通过Docker Engine管理两个容器；网页服务的构建配置调用Buildx和BuildKit读取Dockerfile，生成用于创建网页容器的镜像](/assets/img/posts/02000005/02000005-002.svg)
+
+_**图2｜Compose、镜像构建与容器运行。** 左侧为配置读取和容器管理流程，右侧为网页镜像的构建流程。虚线表示配置了`build`时发起的构建。绿色区域表示同一Compose项目中的容器及其网络。图中配置仅示意服务关系，省略了数据库镜像的获取流程和详细运行参数。_
 
 ## 二、安装路径
 
@@ -56,39 +70,43 @@ _**图1｜Docker的操作入口与运行对象。** CLI和GUI向同一个引擎�
 | Linux桌面，需要Docker Desktop的图形功能 | 安装对应发行版的Docker Desktop |
 | Linux服务器，或只需要终端管理 | 安装Docker Engine、CLI和Compose插件 |
 
-**本章各系统的安装步骤是不同的可选路径，不需要依次全部执行。**Windows用户读完基本概念后，按本章第2节安装Docker Desktop与WSL 2，跳过第3至第5节的macOS、Ubuntu独立Engine和Linux Desktop安装，再从第6节“安装后的共同检查”继续，随后依次学习CLI、文件挂载、GUI、Dockerfile和Compose。
+**本章各系统的安装步骤是不同的可选路径，不需要依次全部执行。**Windows用户可以按照本章第2节安装Docker Desktop与WSL 2，再从第6节“安装后的共同检查”继续，随后依次学习CLI、文件挂载、GUI、Dockerfile和Compose。
 
 采用这条Windows路线时，不要再按Ubuntu安装章节向WSL发行版中重复安装独立Docker Engine。本文的Ubuntu Engine步骤面向独立Linux主机，不是Docker Desktop安装后的补充步骤。[^desktop-wsl]
 
-Docker Desktop有独立的订阅条款，不能把Docker Engine的开源许可直接等同于Desktop的使用许可。安装时应阅读当前协议，组织使用还应确认自身适用条件。本文不展开费用和许可判断。[^desktop-windows]
+Docker Desktop有独立的订阅条款，不能把Docker Engine的开源许可直接等同于Desktop的使用许可。安装时应阅读当前协议，组织使用还应确认自身适用条件。[^desktop-windows]
 
 ### 2. Windows：Docker Desktop与WSL 2
 
-Windows Subsystem for Linux（适用于Linux的Windows子系统，WSL）可在Windows中提供Linux运行环境。这里使用WSL 2作为Docker Desktop的后端。安装前，先在Docker官方Windows安装页核对系统版本、WSL版本、处理器架构和硬件虚拟化要求，不要只看“Windows 10或Windows 11”就判断支持。[^wsl-install][^desktop-windows]
+适用于Linux的Windows子系统（Windows Subsystem for Linux，WSL）可在Windows中提供Linux运行环境。这里使用WSL 2作为Docker Desktop的后端，电脑本身仍运行Windows。安装前，先在Docker官方Windows安装页核对系统版本、WSL版本、处理器架构和硬件虚拟化要求。[^desktop-windows]
 
-如果尚未安装WSL，在**管理员PowerShell**中执行：
+**先准备好WSL 2，再安装Docker Desktop。**安装、更新与检查方法见[《WSL的功能、适用场景与安装》]({% post_url 02000006 %})的“Windows中的安装方法”一节，按要求重启并确认WSL满足Docker Desktop要求后，再继续下面的步骤。已有符合要求的WSL的电脑不必重新安装。[^desktop-windows][^desktop-wsl]
 
-```powershell
-wsl --install
-```
+按以下顺序安装和配置Docker Desktop：[^desktop-windows][^desktop-wsl]
 
-按提示重启。如果默认安装了Ubuntu，首次打开时按提示建立Linux用户名和密码。已有WSL的机器不必重复安装，可更新并查看状态：[^wsl-install][^desktop-wsl]
+1. 从[官方Windows安装页](https://docs.docker.com/desktop/setup/install/windows-install/)下载与处理器架构匹配的安装程序。
+2. 按安装向导选择安装范围和WSL 2后端。若提示启用相关功能，按提示处理。
+3. 安装完成并按要求重启后，从开始菜单启动Docker Desktop，阅读协议，等待引擎就绪。
+4. 打开Docker Desktop的“设置 → 常规”，确认已勾选“使用基于WSL 2的引擎”。
+5. 只有还要在个人Ubuntu等WSL发行版内部运行`docker`时，才需要在Docker Desktop的“设置 → 资源 → WSL集成”中启用该发行版的集成。仅在Windows终端和GUI中使用Docker，不需要这一步。
 
-```powershell
-wsl --update
-wsl --version
-wsl --list --verbose
-```
+图3展示安装向导中的安装范围与后端选项。
 
-`wsl --version`查看WSL软件版本，`wsl --list --verbose`查看各发行版使用WSL 1还是WSL 2，两者含义不同。如果要使用的Ubuntu仍为版本1，可先备份重要数据，再按Microsoft文档转换。Docker Desktop本身不要求另外安装一个供用户操作的Ubuntu发行版，Ubuntu主要用于后续Linux终端开发。[^wsl-install][^desktop-wsl]
+![Docker Desktop安装向导选择仅为当前用户安装，并使用WSL 2后端，未勾选Windows容器选项](/assets/img/posts/02000005/02000005-003.png)
 
-接着安装Docker Desktop：[^desktop-windows][^desktop-wsl]
+_**图3｜Docker Desktop的Windows安装选项。** 截图中选择仅为当前用户安装及WSL 2后端，未启用Windows容器。此图为安装选项界面，不代表安装已完成。_
 
-1. 从官方Windows安装页下载与处理器架构匹配的安装程序。
-2. 按安装向导选择安装范围和后端。本文采用WSL 2，安装程序要求授权或重启时按提示处理。
-3. 安装完成后，从开始菜单启动Docker Desktop，阅读协议，等待引擎就绪。
-4. 在`Settings > General`检查WSL 2后端设置，选项是否显示取决于版本和安装方式。
-5. 如果还要在Ubuntu等WSL发行版内部运行`docker`，在`Settings > Resources > WSL Integration`中启用该发行版的集成。
+**Docker Desktop和个人使用的Ubuntu没有必然关系。**Docker Desktop使用自己管理的`docker-desktop`环境运行引擎。Ubuntu可以另外安装，用于Linux终端开发。启用WSL集成，是让Ubuntu中的Docker CLI连接由Docker Desktop管理的Docker Engine，不是把引擎重新装进Ubuntu。[^desktop-wsl]
+
+图4进一步区分了内核、发行版、镜像与容器：
+
+- **WSL 2中的Linux内核**提供进程、内存和文件访问等底层能力。同一WSL 2运行环境中的发行版共享这个内核。[^wsl-architecture]
+- **个人Ubuntu与`docker-desktop`**是并列的环境，各有自己的文件和用途。个人Ubuntu不是Docker容器所在环境的必经上层。[^desktop-wsl]
+- **镜像与容器**由Docker管理。比如根据`ubuntu:24.04`镜像创建的容器，使用镜像提供的Ubuntu用户空间（User space）文件，并通过共享内核运行进程，不会启动一套独立内核，也不等于先前安装的WSL Ubuntu。修改其中一个环境，不会自动同步另一个环境的软件和文件。[^container][^ubuntu-image]
+
+![Windows中的Docker Desktop通过WSL 2运行专用docker-desktop环境；可选的个人Ubuntu与其并列，共享WSL 2的Linux内核；Docker引擎根据Ubuntu镜像创建独立容器，个人Ubuntu中的CLI可通过WSL集成连接该引擎](/assets/img/posts/02000005/02000005-004.svg)
+
+_**图4｜WSL 2、发行版与Docker对象的关系。** 图中采用WSL 2后端，左侧为可选的个人Ubuntu，右侧为Docker管理的环境。虚线箭头表示按需启用的CLI集成，右侧实线箭头表示管理或由镜像创建容器的关系，底部向上的箭头表示共享内核提供运行支持。docker-desktop内实际上可以放多个镜像，图示仅展示一个。`ubuntu:24.04`仅为说明镜像与个人发行版区别的例子。_
 
 采用Desktop集成时，不要为了“补全Docker”又在同一个WSL发行版里重复安装独立Docker Engine。官方WSL说明要求先处理已有的直接安装，以免出现冲突。[^desktop-wsl]
 
@@ -172,7 +190,7 @@ docker compose version
 docker run --rm hello-world
 ```
 
-`docker version`应能显示客户端和服务端信息。只有客户端信息、同时出现连接错误时，不能据此认定引擎已经可用。`hello-world`正常退出则是预期行为，不是“容器没有保持运行”的故障。Desktop已包含Compose，Ubuntu按本文安装的`docker-compose-plugin`提供`docker compose`。[^engine][^desktop][^engine-ubuntu]
+`docker version`应能显示客户端和服务端信息。只有客户端信息、同时出现连接错误时，不能据此认定引擎已经可用。`hello-world`是Docker官方提供的最小测试镜像，专门用来验证Docker环境是否正常。Desktop已包含Compose，Ubuntu按本文安装的`docker-compose-plugin`提供`docker compose`。[^engine][^desktop][^engine-ubuntu]
 
 ## 三、CLI：运行并管理一个网页服务
 
@@ -242,7 +260,7 @@ docker stop web-demo
 docker rm web-demo
 ```
 
-`docker run`总是创建一个新容器。重复执行同一个`--name web-demo`，而旧容器还存在时，会出现名称冲突，即使旧容器已经停止。修改端口和挂载等创建配置，通常应重建容器，而不是重复执行`start`。
+`docker run`总是创建一个新容器。重复执行同一个`--name web-demo`，而旧容器还存在时，会出现名称冲突，即使旧容器已经停止。修改端口和挂载等创建配置，通常应重建容器，而不是重复执行`start`。这意味着可以使用一个镜像创建完全相同的容器来运行，注意容器虽然相同但容器名和主机端口不能重复。
 
 清理顺序也应明确：`docker rm`删除容器，`docker image rm`删除本地镜像，`docker volume rm`删除数据卷。这三个对象的生命周期不同，删除其中一个不能概括为“把Docker卸载了”。[^cli][^volumes]
 
@@ -251,6 +269,8 @@ docker rm web-demo
 ### 1. 用本地文件替换默认网页
 
 绑定挂载（Bind mount）把宿主机上的指定路径放到容器的某个路径中。它适合本地编辑源代码、配置和网页文件。这里建立一个独立练习目录，**不要直接在个人网站仓库根目录操作**：[^bind]
+
+这意味着容器可以直接读取自己电脑上的文件，**代码在宿主机，运行环境在容器**。例如可以本地用编辑器修改网页文件，保存后刷新浏览器便能看到网页变化，不用重建容器。假设你在自己电脑上创建了一个普通的联系文件夹——docker-demo。
 
 ```text
 docker-demo/
@@ -292,11 +312,11 @@ docker run -d --name web-demo -p 127.0.0.1:8080:80 --mount "type=bind,source=$(p
 
 再次访问`http://127.0.0.1:8080`，预期显示自定义网页。在宿主机编辑`site/index.html`并保存，刷新浏览器即可查看变化，无需重新构建镜像。
 
-![本机浏览器通过127.0.0.1的8080端口访问web-demo容器的80端口；宿主机site目录以只读方式挂载到容器内的Nginx网页目录](/assets/img/posts/02000005/02000005-002.svg)
+![本机浏览器通过127.0.0.1的8080端口访问web-demo容器的80端口；宿主机site目录以只读方式挂载到容器内的Nginx网页目录](/assets/img/posts/02000005/02000005-005.svg)
 
-_**图2｜网页示例的端口与目录映射。** 实线箭头表示请求经宿主机8080端口到达容器80端口，虚线表示`site`目录的只读挂载关系。容器通过挂载读取`index.html`，不是先把它复制进镜像。图中目录对应本机引擎；若切换到远程引擎，挂载源路径属于远程主机。_
+_**图5｜网页示例的端口与目录映射。** 实线箭头表示请求经宿主机8080端口到达容器80端口，虚线表示`site`目录的只读挂载关系。容器通过挂载读取`index.html`，不是先把它复制进镜像。图中目录对应本机引擎；若切换到远程引擎，挂载源路径属于远程主机。_
 
-图2中的目录映射会遮住容器路径下原有的默认网页。如果看到目录为空、403或404，应先检查宿主机的`site`目录是否确实包含`index.html`，而不是立即重装Docker。[^bind][^nginx]
+图5中的目录映射会遮住容器路径下原有的默认网页。如果看到目录为空、403或404，应先检查宿主机的`site`目录是否确实包含`index.html`，而不是立即重装Docker。[^bind][^nginx]
 
 ### 2. 数据卷适合独立于容器保留的数据
 
@@ -344,7 +364,11 @@ docker volume rm demo-data
 
 若已确认绑定地址和挂载权限符合预期，再选择`Run`。创建完成后，在`Containers`中查看`web-gui-demo`，本机浏览器访问`http://127.0.0.1:8081`，预期看到同一份自定义网页。[^desktop-containers][^nginx]
 
-> **配图预留01｜[截图]镜像运行配置**：截取Docker Desktop中Nginx镜像的Run设置区，展示名称、宿主机端口、容器端口和目录映射。遮盖真实用户名、其他项目路径及账号信息。需同时保留截图版本下可见的地址或权限设置，不能补画不存在的选项。
+图6展示镜像运行窗口中的名称、端口和挂载输入位置。
+
+![Docker Desktop运行Nginx镜像的配置窗口，容器名为web-gui-demo，宿主机端口为8081，容器路径为/usr/share/nginx/html，本机用户名已遮盖](/assets/img/posts/02000005/02000005-006.png)
+
+_**图6｜Nginx镜像的运行配置。** 截图展示`web-gui-demo`、8081到80的端口映射和挂载输入位置，本机用户名已遮盖。宿主机路径在输入框中未完整显示，实际应选择含`index.html`的`docker-demo/site`目录。图中没有显示回环地址和只读选项，不能据此认定它与CLI示例的限制相同。_
 
 ### 2. 查看日志、终端和运行资源
 
@@ -363,7 +387,11 @@ docker volume rm demo-data
 
 可以做一个交叉观察：在GUI中停止CLI创建的`web-demo`，再到终端执行`docker ps -a`，预期看到它处于停止状态。随后用`docker start web-demo`启动，回到GUI查看状态变化。这个练习展示的是两种入口管理同一个容器，而不是在两个界面里分别安装一次Nginx。
 
-> **配图预留02｜[截图]容器详情与日志**：截取`web-demo`的详情页，展示容器名称、状态、端口和Logs区域。可先在浏览器刷新练习网页，让日志中出现一次本地请求。不要截入其他容器的项目名、访问令牌或敏感日志。
+图7以`web-gui-demo`展示容器详情和启动日志。
+
+![Docker Desktop中web-gui-demo容器处于运行状态，显示nginx:stable-alpine镜像、8081:80端口映射，以及Nginx启动工作进程的日志](/assets/img/posts/02000005/02000005-007.png)
+
+_**图7｜容器详情与启动日志。** 顶部显示容器名称、镜像、端口和运行状态，下方为日志、检查、绑定挂载、执行、文件和统计等入口。当前日志记录Nginx工作进程的启动，不是浏览器访问记录。_
 
 ### 3. 在GUI中区分容器、镜像和卷
 
@@ -446,7 +474,21 @@ docker compose down
 
 `down`默认删除该项目的容器和网络，不会删除宿主机的`site/`。如果以后配置了命名卷，默认也会保留它们；加`--volumes`或`-v`则会删除Compose声明的命名卷和相关匿名卷，外部卷不在其删除范围内。不要把带`-v`的命令当作不加区分的常规停止操作。[^compose-down]
 
+### 3. 在Docker Desktop中使用这些文件
+
+**Dockerfile和`compose.yaml`的编写方法与CLI部分相同。**在本机编辑器中打开`docker-demo`，创建或修改前面两份文件即可。Dockerfile用于构建镜像，Compose文件用于创建和管理服务。本节的Compose示例使用现成的Nginx镜像和目录挂载，没有`build`配置，因此不会自动构建旁边的Dockerfile。[^dockerfile][^compose-spec]
+
+在Docker Desktop中，可以按以下流程配合图形界面操作：
+
+1. **准备文件和执行命令。**在本机终端进入`docker-demo`，执行前面的`docker build -t local-web:demo .`，或执行`docker compose config`与`docker compose up -d`。也可以在Docker Desktop的“设置 → 常规”中启用“集成终端”，在其宿主机终端进入同一目录后运行相同命令。这里使用的是本机终端，不是容器详情中的“执行”终端。[^desktop-settings][^desktop-containers]
+2. **查看构建和镜像。**执行构建后，在Docker Desktop的“构建”页面查看进度、历史记录和日志，在“镜像”页面找到`local-web:demo`。这些页面展示同一次构建的结果，不需要为GUI再构建一份。运行该镜像时，仍需按第五章检查端口绑定。[^desktop-builds][^desktop-images]
+3. **管理Compose项目。**执行`docker compose up -d`后，在Docker Desktop的“容器”页面找到`docker-demo`项目，展开查看`web`服务，也可以对整个项目启动、停止或查看详情。修改`compose.yaml`后，回到同一目录再次执行`docker compose up -d`应用变更。[^desktop-containers][^compose-up]
+
+本文采用“编辑器保存文件、终端执行构建或创建、GUI查看和管理”的流程。Docker Desktop的“构建”页面主要用于观察构建记录，其中的“导入构建”导入的是构建记录，不是选择Dockerfile后创建镜像的入口。[^desktop-builds]
+
 ## 七、常见问题与清理边界
+
+### 1. 常见问题定位
 
 | 现象 | 优先检查 |
 | --- | --- |
@@ -471,6 +513,89 @@ docker system df
 
 上下文（Context）保存CLI连接Docker服务的目标配置。列表中的当前项有标记，但`DOCKER_HOST`、`DOCKER_CONTEXT`等环境变量或命令行选项也可能影响实际连接目标。需要切换时，从本机列表确认名称和端点后再操作，不要照抄一个不存在的上下文名。[^contexts]
 
+### 2. 中国内地网络下的镜像加速配置
+
+这里的镜像加速器（Registry mirror）是协助获取Docker Hub镜像的仓库服务。配置`registry-mirrors`后，仍可使用`docker pull nginx:stable-alpine`这样的原始镜像名。它不负责加速容器内的`apt`、`pip`等软件下载，也不会自动替换`ghcr.io`等其他镜像仓库的访问地址。[^registry-mirror]
+
+#### 选择适用的服务
+
+先核对服务提供方的说明、访问范围和镜像覆盖情况。下面以DaoCloud公开项目列出的Docker Hub加速地址`https://docker.m.daocloud.io`为配置示例。该服务有白名单、限流和缓存更新规则，使用前应查看项目公告。本文只核对了文档，未在本机测试下载速度或可用性。[^daocloud-mirror]
+
+不要把旧教程里的地址视为通用可用列表。例如，腾讯云的`https://mirror.ccs.tencentyun.com`只支持内网访问，不能直接作为普通家庭电脑的公网加速源。阿里云当前文档则提示其ACR镜像加速已停止同步最新镜像。云厂商提供的地址应按各自的使用条件选择。[^tencent-mirror][^aliyun-mirror]
+
+如果只想先尝试拉取一个镜像，可以在PowerShell、macOS终端或Linux终端执行项目推荐的加前缀写法：
+
+```bash
+docker pull m.daocloud.io/docker.io/library/nginx:stable-alpine
+```
+
+此时镜像名包含加速服务的前缀，后续`docker run`也要使用这个完整名称。如果希望保留本文原来的`nginx:stable-alpine`写法，再按下面的方法配置引擎。[^daocloud-mirror]
+
+#### Docker Desktop：通过GUI配置
+
+Windows、macOS和Linux上的Docker Desktop均使用它自己的引擎设置。按照本文Windows安装路线使用WSL集成时，也在Docker Desktop中修改，**不要去个人Ubuntu中创建`/etc/docker/daemon.json`来配置Desktop**。[^desktop-settings][^desktop-wsl]
+
+1. 打开Docker Desktop的“设置 → Docker引擎”。这是Docker Desktop的设置，不是Windows系统设置或WSL设置。
+2. 先复制保存当前配置作为备份，再在现有JSON对象中添加或修改`registry-mirrors`。保留其他已有字段，注意字段之间的逗号，不要重复添加同名键。
+3. 选择“应用并重启”，等待引擎重新就绪。重启前先保存工作，运行中的容器可能中断。[^desktop-settings][^registry-mirror]
+
+只包含镜像加速配置的最小示例如下。已有其他设置时，只合并其中的`registry-mirrors`字段：
+
+```json
+{
+  "registry-mirrors": [
+    "https://docker.m.daocloud.io"
+  ]
+}
+```
+
+配置作用于当前Docker Desktop引擎。连接到它的CLI、GUI和Compose拉取Docker Hub镜像时共用这一设置。[^desktop-settings][^registry-mirror]
+
+#### 独立Linux引擎：通过命令行配置
+
+以下命令适用于第二章安装的独立Ubuntu主机及常规Docker服务。在终端创建配置目录，并用编辑器打开引擎配置文件：[^daemon-config]
+
+```bash
+sudo mkdir -p /etc/docker
+sudo nano /etc/docker/daemon.json
+```
+
+若文件已有内容，先备份，再把上面的`registry-mirrors`字段合并进原有JSON。若文件不存在或为空，可以写入上面的完整示例。使用nano时，按`Ctrl+O`后回车保存，再按`Ctrl+X`退出。
+
+先检查配置文件，确认成功后再重启服务：[^dockerd]
+
+```bash
+sudo dockerd --validate --config-file=/etc/docker/daemon.json
+```
+
+预期输出包含`configuration OK`。若报告JSON格式或配置项错误，先修正，不要继续重启。确认当前容器可以中断后执行：[^daemon-proxy]
+
+```bash
+sudo systemctl restart docker
+sudo systemctl status docker
+```
+
+这里只修改Docker配置，不需要重启整台电脑。无根模式的配置文件和服务管理方式不同，不直接套用这组路径与命令。[^daemon-config][^daemon-proxy]
+
+#### 检查结果与适用边界
+
+无论从GUI还是命令行配置，完成后都在连接目标引擎的终端执行：
+
+```bash
+docker info
+docker pull nginx:stable-alpine
+```
+
+独立Linux主机若尚未配置用户权限，给这两条命令加上`sudo`。在`docker info`输出的`Registry Mirrors`项核对地址，再观察镜像能否拉取成功。地址出现在列表中说明引擎已读到配置，不能单凭这一点证明加速服务可用。拉取成功也不证明每次都命中了加速器，还需结合服务端或引擎日志判断。[^system-info][^registry-mirror]
+
+若配置后持续失败，恢复备份，或只移除本次新增的加速地址，再应用并重启。不要为解决超时而关闭证书校验，也不要把不明来源的地址批量加入配置。
+
+镜像加速与网络代理（Network proxy）是不同设置。如果已有可用的HTTP/HTTPS代理，Docker Desktop应在它的“设置”中的“资源”或“虚拟机资源 → 代理”页面配置。若界面区分“Docker Desktop代理”和“容器代理”，还需检查镜像拉取使用的容器代理配置。独立Linux引擎则按守护进程代理文档设置。Docker Desktop会忽略写在`daemon.json`里的代理字段，因此不能把Linux引擎的代理配置原样搬过去。[^desktop-settings][^daemon-proxy]
+
+如果`docker pull`成功，但自定义Buildx构建器仍无法获取基础镜像，可先用`docker buildx ls`确认构建器。采用`docker-container`等驱动的独立BuildKit有自己的镜像加速配置，需要按BuildKit文档设置`buildkitd.toml`，不能假定它自动沿用引擎的配置。[^buildkit-config]
+
+### 3. 练习后的清理边界
+
 如果按本文依次完成练习，并且这些名称确实都是本次创建的，可以清理剩余的普通容器。只对仍存在的对象执行，已经删除的名称会报不存在：
 
 ```bash
@@ -494,13 +619,14 @@ CLI适合保存命令、定位问题和自动化操作，Docker Desktop适合直
 
 ## 参考资料
 
-以下均为Docker或Microsoft官方资料，查阅日期为2026年11月30日。安装支持范围和GUI可能随版本变化，执行前应再核对对应页面。
+以下为Docker、Microsoft及相关服务提供方的官方资料，主要查阅日期为2026年11月30日。Compose与构建工具的概念、Docker Desktop操作及镜像加速配置于2026年12月2日补充核对。安装支持范围和GUI可能随版本变化，执行前应再核对对应页面。
 
 [^container]: Docker. [What is a container?](https://docs.docker.com/learn/content/what-is-a-container/).
 [^engine]: Docker Docs. [Docker Engine](https://docs.docker.com/engine/).
 [^desktop]: Docker Docs. [Quick install Docker Desktop](https://docs.docker.com/get-docker/desktop/).
 [^desktop-windows]: Docker Docs. [Install Docker Desktop on Windows](https://docs.docker.com/desktop/setup/install/windows-install/).
-[^wsl-install]: Microsoft Learn. [Install WSL](https://learn.microsoft.com/en-us/windows/wsl/install).
+[^wsl-architecture]: Microsoft Learn. [Comparing WSL Versions](https://learn.microsoft.com/en-us/windows/wsl/compare-versions).
+[^ubuntu-image]: Docker Hub. [ubuntu — Docker Official Image](https://hub.docker.com/_/ubuntu).
 [^desktop-wsl]: Docker Docs. [Docker Desktop WSL 2 backend on Windows](https://docs.docker.com/desktop/features/wsl/).
 [^desktop-mac]: Docker Docs. [Install Docker Desktop on Mac](https://docs.docker.com/desktop/setup/install/mac-install/).
 [^engine-ubuntu]: Docker Docs. [Install Docker Engine on Ubuntu](https://docs.docker.com/engine/install/ubuntu/).
@@ -520,6 +646,7 @@ CLI适合保存命令、定位问题和自动化操作，Docker Desktop适合直
 [^desktop-containers]: Docker Docs. [Explore the Containers view in Docker Desktop](https://docs.docker.com/desktop/use-desktop/container/).
 [^desktop-volumes]: Docker Docs. [Explore the Volumes view in Docker Desktop](https://docs.docker.com/desktop/use-desktop/volumes/).
 [^dockerfile]: Docker Docs. [Dockerfile reference](https://docs.docker.com/reference/dockerfile/).
+[^build-overview]: Docker Docs. [Docker Build Overview](https://docs.docker.com/build/concepts/overview/).
 [^build-context]: Docker Docs. [Build context](https://docs.docker.com/build/concepts/context/).
 [^compose]: Docker Docs. [Docker Compose Quickstart](https://docs.docker.com/compose/gettingstarted/).
 [^compose-spec]: Docker Docs. [Compose file reference](https://docs.docker.com/reference/compose-file/).
@@ -530,3 +657,14 @@ CLI适合保存命令、定位问题和自动化操作，Docker Desktop适合直
 [^daemon-troubleshoot]: Docker Docs. [Troubleshoot the Docker daemon](https://docs.docker.com/engine/daemon/troubleshoot/).
 [^prune]: Docker Docs. [Prune unused Docker objects](https://docs.docker.com/engine/manage-resources/pruning/).
 [^security]: Docker Docs. [Docker security](https://docs.docker.com/engine/security/).
+[^desktop-settings]: Docker Docs. [Change your Docker Desktop settings](https://docs.docker.com/desktop/settings-and-maintenance/settings/).
+[^desktop-builds]: Docker Docs. [Explore the Builds view in Docker Desktop](https://docs.docker.com/desktop/use-desktop/builds/).
+[^registry-mirror]: Docker Docs. [Mirror the Docker Hub library](https://docs.docker.com/docker-hub/image-library/mirror/).
+[^daocloud-mirror]: DaoCloud. [public-image-mirror](https://github.com/DaoCloud/public-image-mirror).
+[^tencent-mirror]: 腾讯云. [腾讯云软件源加速软件包下载安装和更新](https://cloud.tencent.com/document/product/213/8623).
+[^aliyun-mirror]: 阿里云. [官方镜像加速](https://help.aliyun.com/zh/acr/user-guide/accelerate-the-pulls-of-docker-official-images).
+[^daemon-config]: Docker Docs. [Docker daemon configuration overview](https://docs.docker.com/engine/daemon/).
+[^dockerd]: Docker Docs. [dockerd](https://docs.docker.com/reference/cli/dockerd/).
+[^daemon-proxy]: Docker Docs. [Daemon proxy configuration](https://docs.docker.com/engine/daemon/proxy/).
+[^buildkit-config]: Docker Docs. [Configure BuildKit](https://docs.docker.com/build/buildkit/configure/).
+[^system-info]: Docker Docs. [docker system info](https://docs.docker.com/reference/cli/docker/system/info/).

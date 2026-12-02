@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="640" viewBox="0 0 800 640" role="img" aria-labelledby="figure-title figure-desc">
+  <title id="figure-title">Windows and a WSL 2 Linux environment</title>
+  <desc id="figure-desc">The Windows host contains desktop applications and a managed WSL 2 virtual machine. PowerShell invokes the Ubuntu environment through wsl.exe. Windows files can be accessed through /mnt/c, while Linux projects have their own home directory.</desc>
+  <metadata>Original illustration for article 02000006, created 2026-11-30. Editable vector geometry and text. No third-party assets, linked images, or external dependencies. Conceptual layout, not a screenshot or a complete virtualization architecture.</metadata>
+  <defs>
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1,1 L 9,5 L 1,9 Z" fill="#475569"/>
+    </marker>
+    <style>
+      text { font-family: 'Arial', 'Liberation Sans', sans-serif; fill: #172b4d; }
+      .heading { font-size: 26px; font-weight: 700; }
+      .label { font-size: 24px; }
+      .detail { font-size: 22px; }
+      .path { font-family: 'Consolas', 'Liberation Mono', monospace; font-size: 21px; }
+      .edge { fill: none; stroke: #475569; stroke-width: 2.5; marker-end: url(#arrow-slate); }
+    </style>
+  </defs>
+  <rect id="page-background" width="800" height="640" fill="#ffffff"/>
+  <g id="windows-host">
+    <rect x="20" y="20" width="760" height="600" rx="10" fill="#f7f9fc" stroke="#44627d" stroke-width="2.5"/>
+    <text class="heading" x="45" y="61">Windows host</text>
+    <g id="windows-desktop-tools">
+      <rect x="45" y="100" width="290" height="205" rx="5" fill="#edf4fb" stroke="#44627d" stroke-width="2"/>
+      <text class="heading" x="190" y="138" text-anchor="middle">Windows tools</text>
+      <text class="label" x="190" y="184" text-anchor="middle">Windows Terminal</text>
+      <text class="label" x="190" y="221" text-anchor="middle">PowerShell</text>
+      <text class="detail" x="190" y="274" text-anchor="middle">Editor / browser / Office</text>
+    </g>
+    <g id="wsl-managed-vm">
+      <rect x="445" y="100" width="310" height="405" rx="7" fill="#e6f3ed" stroke="#477862" stroke-width="2.5"/>
+      <text class="heading" x="600" y="138" text-anchor="middle">WSL 2 managed VM</text>
+      <rect x="465" y="158" width="270" height="62" rx="3" fill="#d4eade" stroke="#477862" stroke-width="2"/>
+      <text class="label" x="600" y="197" text-anchor="middle">Linux kernel</text>
+      <g id="ubuntu-distribution">
+        <rect x="465" y="243" width="270" height="239" rx="4" fill="#ffffff" stroke="#477862" stroke-width="2"/>
+        <text class="heading" x="600" y="281" text-anchor="middle">Ubuntu</text>
+        <text class="detail" x="600" y="321" text-anchor="middle">Bash / Linux tools</text>
+        <text class="detail" x="600" y="357" text-anchor="middle">Packages / Linux user</text>
+        <path d="M 485,397 V 382 H 541 L 555,392 H 715 V 456 H 485 Z" fill="#edf4fb" stroke="#44627d" stroke-width="2"/>
+        <text class="detail" x="600" y="421" text-anchor="middle">Linux project files</text>
+        <text class="path" x="600" y="449" text-anchor="middle">~/projects</text>
+      </g>
+    </g>
+    <g id="windows-launches-linux">
+      <path class="edge" d="M 335,217 H 389 V 312 H 461"/>
+      <text class="detail" x="389" y="196" text-anchor="middle">wsl.exe</text>
+    </g>
+    <g id="windows-files">
+      <path d="M 45,403 V 381 H 151 L 172,397 H 335 V 499 H 45 Z" fill="#edf4fb" stroke="#44627d" stroke-width="2"/>
+      <text class="heading" x="190" y="440" text-anchor="middle">Windows files</text>
+      <text class="path" x="190" y="478" text-anchor="middle">C:\Users\...</text>
+    </g>
+    <g id="mounted-file-access">
+      <path class="edge" d="M 335,445 H 391 V 367 H 461" stroke-dasharray="7 6"/>
+      <text class="detail" x="295" y="547">File access through /mnt/c/...</text>
+    </g>
+    <text class="detail" x="400" y="591" text-anchor="middle">Windows desktop + Linux development environment</text>
+  </g>
+</svg>

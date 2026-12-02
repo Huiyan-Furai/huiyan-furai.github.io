@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="710" viewBox="0 0 800 710" role="img" aria-labelledby="figure-title figure-desc">
+  <title id="figure-title">A local Nginx container: published port and read-only bind mount</title>
+  <desc id="figure-desc">A local browser reaches port 80 in web-demo through host loopback port 8080. The host site directory is mounted read-only at /usr/share/nginx/html in the container.</desc>
+  <metadata>Original vector illustration for article 02000005. Created 2026-11-30. All labels and geometry are editable. No third-party assets or external dependencies.</metadata>
+  <defs>
+    <marker id="arrow-solid" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1,1 L 9,5 L 1,9 Z" fill="#475569"/>
+    </marker>
+    <style>
+      text { font-family: 'Arial', 'Liberation Sans', sans-serif; fill: #172b4d; }
+      .label { font-size: 25px; font-weight: 700; }
+      .detail { font-size: 22px; }
+      .path { font-family: 'Consolas', 'Liberation Mono', monospace; font-size: 21px; }
+      .edge { fill: none; stroke: #475569; stroke-width: 2.5; marker-end: url(#arrow-solid); }
+    </style>
+  </defs>
+  <rect id="background" width="800" height="710" fill="#ffffff"/>
+  <g id="local-browser">
+    <rect x="45" y="30" width="710" height="112" rx="5" fill="#edf4fb" stroke="#44627d" stroke-width="2"/>
+    <path d="M 45,65 H 755" fill="none" stroke="#44627d" stroke-width="2"/>
+    <circle cx="65" cy="48" r="4" fill="#44627d"/>
+    <circle cx="81" cy="48" r="4" fill="#44627d"/>
+    <text class="detail" x="400" y="55" text-anchor="middle">Local browser</text>
+    <text class="label" x="400" y="112" text-anchor="middle">http://127.0.0.1:8080</text>
+    <path class="edge" d="M 400,142 V 183"/>
+  </g>
+  <g id="port-publishing">
+    <text class="label" x="400" y="215" text-anchor="middle">Host loopback :8080</text>
+    <path class="edge" d="M 400,235 V 312"/>
+    <text class="detail" x="420" y="278">published to container :80</text>
+  </g>
+  <g id="nginx-container">
+    <rect x="45" y="318" width="710" height="190" rx="8" fill="#e6f3ed" stroke="#477862" stroke-width="2.5"/>
+    <text class="label" x="400" y="357" text-anchor="middle">web-demo</text>
+    <text class="detail" x="400" y="392" text-anchor="middle">Nginx listening on port 80</text>
+    <path d="M 114,415 H 686 V 480 H 114 Z" fill="#ffffff" stroke="#477862" stroke-width="2"/>
+    <text class="path" x="400" y="456" text-anchor="middle">/usr/share/nginx/html/index.html</text>
+  </g>
+  <g id="read-only-mount">
+    <path class="edge" d="M 400,602 V 485" stroke-dasharray="7 6"/>
+    <text class="detail" x="423" y="551">bind mount</text>
+    <text class="detail" x="423" y="582">read-only for container</text>
+  </g>
+  <g id="host-files">
+    <path d="M 170,622 V 599 H 300 L 321,616 H 630 V 686 H 170 Z" fill="#edf4fb" stroke="#44627d" stroke-width="2"/>
+    <text class="label" x="400" y="650" text-anchor="middle">Host files: site/index.html</text>
+    <text class="detail" x="400" y="679" text-anchor="middle">edit locally, then refresh the browser</text>
+  </g>
+</svg>

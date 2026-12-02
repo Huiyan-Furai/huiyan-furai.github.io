@@ -1,50 +1,393 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="800" height="710" viewBox="0 0 800 710" role="img" aria-labelledby="figure-title figure-desc">
-  <title id="figure-title">A local Nginx container: published port and read-only bind mount</title>
-  <desc id="figure-desc">A local browser reaches port 80 in web-demo through host loopback port 8080. The host site directory is mounted read-only at /usr/share/nginx/html in the container.</desc>
-  <metadata>Original vector illustration for article 02000005. Created 2026-11-30. All labels and geometry are editable. No third-party assets or external dependencies.</metadata>
-  <defs>
-    <marker id="arrow-solid" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M 1,1 L 9,5 L 1,9 Z" fill="#475569"/>
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   width="800"
+   height="950"
+   viewBox="0 0 800 950"
+   role="img"
+   aria-labelledby="figure-title figure-desc"
+   version="1.1"
+   id="svg1"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <title
+     id="figure-title">Compose configuration, image building and running containers</title>
+  <desc
+     id="figure-desc">Compose reads a configuration with web and database services and asks Docker Engine to manage their containers. For the web service with build configured, Buildx and BuildKit build an image from a Dockerfile. The web container is created from that image. Both containers join the project network. The database image and detailed configuration are omitted.</desc>
+  <metadata
+     id="metadata1">Original illustration for article 02000005, created 2026-12-02. Editable vector geometry and English text. No third-party artwork, embedded rasters or external dependencies. Conceptual example based on the article's Compose and build-tool explanations.</metadata>
+  <defs
+     id="defs1">
+    <marker
+       id="arrow-slate"
+       viewBox="0 0 10 10"
+       refX="9"
+       refY="5"
+       markerWidth="7"
+       markerHeight="7"
+       orient="auto">
+      <path
+         d="M 1,1 L 9,5 L 1,9 Z"
+         fill="#475569"
+         id="path1" />
     </marker>
-    <style>
+    <style
+       id="style1">
       text { font-family: 'Arial', 'Liberation Sans', sans-serif; fill: #172b4d; }
-      .label { font-size: 25px; font-weight: 700; }
-      .detail { font-size: 22px; }
-      .path { font-family: 'Consolas', 'Liberation Mono', monospace; font-size: 21px; }
-      .edge { fill: none; stroke: #475569; stroke-width: 2.5; marker-end: url(#arrow-solid); }
+      .heading { font-size: 27px; font-weight: 700; }
+      .detail { font-size: 23px; }
+      .code { font-family: 'Consolas', 'Liberation Mono', monospace; font-size: 24px; }
+      .edge { fill: none; stroke: #475569; stroke-width: 2.5; marker-end: url(#arrow-slate); }
+      .outline { stroke: #44627d; stroke-width: 2; stroke-linejoin: round; }
     </style>
   </defs>
-  <rect id="background" width="800" height="710" fill="#ffffff"/>
-  <g id="local-browser">
-    <rect x="45" y="30" width="710" height="112" rx="5" fill="#edf4fb" stroke="#44627d" stroke-width="2"/>
-    <path d="M 45,65 H 755" fill="none" stroke="#44627d" stroke-width="2"/>
-    <circle cx="65" cy="48" r="4" fill="#44627d"/>
-    <circle cx="81" cy="48" r="4" fill="#44627d"/>
-    <text class="detail" x="400" y="55" text-anchor="middle">Local browser</text>
-    <text class="label" x="400" y="112" text-anchor="middle">http://127.0.0.1:8080</text>
-    <path class="edge" d="M 400,142 V 183"/>
+  <rect
+     id="page-background"
+     width="800"
+     height="950"
+     fill="#ffffff" />
+  <g
+     id="compose-file">
+    <path
+       id="compose-paper"
+       class="outline"
+       d="M 45,30 H 310 L 350,70 V 255 H 45 Z"
+       fill="#f3f6fa" />
+    <path
+       id="compose-fold"
+       class="outline"
+       d="M 310,30 V 70 H 350"
+       fill="none" />
+    <text
+       id="compose-filename"
+       class="heading"
+       x="65"
+       y="76">compose.yaml</text>
+    <text
+       id="compose-services"
+       class="code"
+       x="65"
+       y="119">services:</text>
+    <text
+       id="compose-web"
+       class="code"
+       x="94"
+       y="149">web:</text>
+    <text
+       id="compose-build"
+       class="code"
+       x="123"
+       y="179">build: .</text>
+    <text
+       id="compose-db"
+       class="code"
+       x="94"
+       y="209">db:</text>
+    <text
+       id="compose-db-image"
+       class="code"
+       x="123"
+       y="239">image: postgres</text>
   </g>
-  <g id="port-publishing">
-    <text class="label" x="400" y="215" text-anchor="middle">Host loopback :8080</text>
-    <path class="edge" d="M 400,235 V 312"/>
-    <text class="detail" x="420" y="278">published to container :80</text>
+  <g
+     id="dockerfile-source">
+    <path
+       id="dockerfile-paper"
+       class="outline"
+       d="M 475,30 H 710 L 750,70 V 255 H 475 Z"
+       fill="#f3f6fa" />
+    <path
+       id="dockerfile-fold"
+       class="outline"
+       d="M 710,30 V 70 H 750"
+       fill="none" />
+    <text
+       id="dockerfile-name"
+       class="heading"
+       x="495"
+       y="76">Dockerfile</text>
+    <text
+       id="dockerfile-base-label"
+       class="detail"
+       x="495"
+       y="129">Base image:</text>
+    <text
+       id="dockerfile-base"
+       class="code"
+       x="520"
+       y="163">Nginx</text>
+    <text
+       id="dockerfile-copy-label"
+       class="detail"
+       x="495"
+       y="202">Copy into image:</text>
+    <text
+       id="dockerfile-copy"
+       class="code"
+       x="520"
+       y="236">site/</text>
   </g>
-  <g id="nginx-container">
-    <rect x="45" y="318" width="710" height="190" rx="8" fill="#e6f3ed" stroke="#477862" stroke-width="2.5"/>
-    <text class="label" x="400" y="357" text-anchor="middle">web-demo</text>
-    <text class="detail" x="400" y="392" text-anchor="middle">Nginx listening on port 80</text>
-    <path d="M 114,415 H 686 V 480 H 114 Z" fill="#ffffff" stroke="#477862" stroke-width="2"/>
-    <text class="path" x="400" y="456" text-anchor="middle">/usr/share/nginx/html/index.html</text>
+  <g
+     id="file-inputs">
+    <path
+       id="config-read-arrow"
+       class="edge"
+       d="M 198,255 V 325" />
+    <text
+       id="config-read-label"
+       class="detail"
+       x="217"
+       y="294">read</text>
+    <path
+       id="recipe-input-arrow"
+       class="edge"
+       d="M 613,255 V 325" />
+    <text
+       id="recipe-input-label"
+       class="detail"
+       x="631"
+       y="294">read</text>
   </g>
-  <g id="read-only-mount">
-    <path class="edge" d="M 400,602 V 485" stroke-dasharray="7 6"/>
-    <text class="detail" x="423" y="551">bind mount</text>
-    <text class="detail" x="423" y="582">read-only for container</text>
+  <g
+     id="compose-tool">
+    <rect
+       id="compose-body"
+       class="outline"
+       x="45"
+       y="330"
+       width="305"
+       height="100"
+       rx="6"
+       fill="#dfeaf6" />
+    <text
+       id="compose-tool-name"
+       class="heading"
+       x="198"
+       y="370"
+       text-anchor="middle">Docker Compose</text>
+    <text
+       id="compose-command"
+       class="code"
+       x="198"
+       y="408"
+       text-anchor="middle">docker compose up</text>
   </g>
-  <g id="host-files">
-    <path d="M 170,622 V 599 H 300 L 321,616 H 630 V 686 H 170 Z" fill="#edf4fb" stroke="#44627d" stroke-width="2"/>
-    <text class="label" x="400" y="650" text-anchor="middle">Host files: site/index.html</text>
-    <text class="detail" x="400" y="679" text-anchor="middle">edit locally, then refresh the browser</text>
+  <g
+     id="build-tools">
+    <rect
+       id="build-body"
+       class="outline"
+       x="475"
+       y="330"
+       width="275"
+       height="100"
+       rx="6"
+       fill="#edf4fb" />
+    <text
+       id="buildx-name"
+       class="heading"
+       x="613"
+       y="366"
+       text-anchor="middle">Buildx</text>
+    <path
+       id="build-request-arrow"
+       class="edge"
+       d="M 613,372 V 388" />
+    <text
+       id="buildkit-name"
+       class="heading"
+       x="613"
+       y="418"
+       text-anchor="middle">BuildKit</text>
+  </g>
+  <g
+     id="optional-build">
+    <path
+       id="compose-build-arrow"
+       class="edge"
+       d="M 350,380 H 470"
+       stroke-dasharray="7 6" />
+    <text
+       id="compose-build-label"
+       class="detail"
+       x="412"
+       y="359"
+       text-anchor="middle">build</text>
+  </g>
+  <g
+     id="runtime-request">
+    <path
+       id="engine-request-arrow"
+       class="edge"
+       d="M 198,430 V 515" />
+    <text
+       id="engine-request-label"
+       class="detail"
+       x="217"
+       y="480">requests</text>
+    <rect
+       id="engine-body"
+       class="outline"
+       x="45"
+       y="520"
+       width="305"
+       height="70"
+       rx="6"
+       fill="#dfeaf6" />
+    <text
+       id="engine-name"
+       class="heading"
+       x="198"
+       y="564"
+       text-anchor="middle">Docker Engine</text>
+  </g>
+  <g
+     id="built-image">
+    <path
+       id="build-output-arrow"
+       class="edge"
+       d="M 613,430 V 515" />
+    <text
+       id="build-output-label"
+       class="detail"
+       x="631"
+       y="480">build</text>
+    <rect
+       id="image-back"
+       class="outline"
+       x="485"
+       y="520"
+       width="265"
+       height="70"
+       fill="#edf4fb" />
+    <rect
+       id="image-front"
+       class="outline"
+       x="475"
+       y="530"
+       width="265"
+       height="70"
+       fill="#edf4fb" />
+    <text
+       id="image-name"
+       class="heading"
+       x="608"
+       y="573"
+       text-anchor="middle">Web image</text>
+  </g>
+  <g
+     id="compose-project">
+    <rect
+       id="project-boundary"
+       x="30"
+       y="700"
+       width="740"
+       height="220"
+       rx="6"
+       fill="#f8fbf9"
+       stroke="#477862"
+       stroke-width="2" />
+    <text
+       id="project-label"
+       class="detail"
+       x="50"
+       y="733">Compose project</text>
+    <g
+       id="database-container">
+      <path
+         id="database-top"
+         d="M 75,778 L 95,762 H 320 L 300,778 Z"
+         fill="#d5e9de"
+         stroke="#477862"
+         stroke-width="2" />
+      <path
+         id="database-side"
+         d="M 300,778 L 320,762 V 828 L 300,844 Z"
+         fill="#c3ddce"
+         stroke="#477862"
+         stroke-width="2" />
+      <rect
+         id="database-front"
+         x="75"
+         y="778"
+         width="225"
+         height="66"
+         fill="#e6f3ed"
+         stroke="#477862"
+         stroke-width="2" />
+      <text
+         id="database-label"
+         class="heading"
+         x="188"
+         y="819"
+         text-anchor="middle">db container</text>
+    </g>
+    <g
+       id="web-container">
+      <path
+         id="web-top"
+         d="M 480,778 L 500,762 H 725 L 705,778 Z"
+         fill="#d5e9de"
+         stroke="#477862"
+         stroke-width="2" />
+      <path
+         id="web-side"
+         d="M 705,778 L 725,762 V 828 L 705,844 Z"
+         fill="#c3ddce"
+         stroke="#477862"
+         stroke-width="2" />
+      <rect
+         id="web-front"
+         x="480"
+         y="778"
+         width="225"
+         height="66"
+         fill="#e6f3ed"
+         stroke="#477862"
+         stroke-width="2" />
+      <text
+         id="web-label"
+         class="heading"
+         x="593"
+         y="819"
+         text-anchor="middle">web container</text>
+    </g>
+    <path
+       id="network-link"
+       d="M 188,844 V 875 H 593 V 844"
+       fill="none"
+       stroke="#477862"
+       stroke-width="2.5" />
+    <text
+       id="network-label"
+       class="detail"
+       x="390"
+       y="904"
+       text-anchor="middle">project network</text>
+  </g>
+  <g
+     id="runtime-relations">
+    <path
+       id="engine-management-arrow"
+       class="edge"
+       d="M 198,590 V 694" />
+    <text
+       id="engine-management-label"
+       class="detail"
+       x="217"
+       y="645">create / start</text>
+    <path
+       id="image-container-arrow"
+       class="edge"
+       d="M 608,600 V 756" />
+    <text
+       id="image-container-label"
+       class="detail"
+       x="626"
+       y="650">from</text>
+    <text
+       id="image-container-label-second"
+       class="detail"
+       x="626"
+       y="678">image</text>
   </g>
 </svg>

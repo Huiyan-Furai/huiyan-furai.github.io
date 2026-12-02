@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="900" viewBox="0 0 800 900" role="img" aria-labelledby="figure-title figure-desc">
+  <title id="figure-title">WSL 2 distributions, the shared Linux kernel, and Docker objects</title>
+  <desc id="figure-desc">On a Windows host, Docker Desktop uses its own docker-desktop distribution in a WSL 2 managed virtual machine. An optional personal Ubuntu distribution sits alongside it. Docker Engine manages an Ubuntu image and creates two containers from it. Both distributions and the container processes rely on the shared WSL 2 Linux kernel. Optional WSL integration lets the personal Ubuntu CLI connect to the Docker Engine.</desc>
+  <metadata>Original editable vector illustration for article 02000005, created 2026-11-30. Conceptual WSL 2 backend only. Sources: Docker Docs, Docker Desktop WSL 2 backend on Windows; Microsoft Learn, Comparing WSL Versions. No third-party artwork, external resources, or embedded raster images.</metadata>
+  <defs>
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1,1 L 9,5 L 1,9 Z" fill="#475569"/>
+    </marker>
+    <style>
+      text { font-family: 'Arial', 'Liberation Sans', sans-serif; fill: #172b4d; }
+      .heading { font-size: 26px; font-weight: 700; }
+      .label { font-size: 24px; }
+      .detail { font-size: 22px; }
+      .code { font-family: 'Consolas', 'Liberation Mono', monospace; font-size: 22px; }
+      .edge { fill: none; stroke: #475569; stroke-width: 2.5; marker-end: url(#arrow-slate); }
+    </style>
+  </defs>
+  <rect id="page-background" width="800" height="900" fill="#ffffff"/>
+  <g id="windows-host">
+    <rect x="15" y="15" width="770" height="870" rx="9" fill="#f7f9fc" stroke="#44627d" stroke-width="2.5"/>
+    <text class="heading" x="40" y="55">Windows host</text>
+    <g id="windows-interfaces">
+      <rect x="65" y="80" width="670" height="70" rx="5" fill="#edf4fb" stroke="#44627d" stroke-width="2"/>
+      <text class="label" x="400" y="123" text-anchor="middle">PowerShell: docker ... / Docker Desktop GUI</text>
+    </g>
+    <g id="wsl-managed-vm">
+      <rect x="35" y="210" width="730" height="650" rx="8" fill="#ffffff" stroke="#64748b" stroke-width="2.5"/>
+      <text class="heading" x="60" y="247">WSL 2 managed VM</text>
+      <g id="personal-ubuntu-distribution">
+        <rect x="60" y="275" width="250" height="385" rx="5" fill="#edf4fb" stroke="#44627d" stroke-width="2"/>
+        <text class="heading" x="185" y="315" text-anchor="middle">Ubuntu</text>
+        <text class="detail" x="185" y="348" text-anchor="middle">optional user distro</text>
+        <text class="detail" x="185" y="379" text-anchor="middle">WSL integration</text>
+        <text class="label" x="185" y="412" text-anchor="middle">Docker CLI</text>
+        <text class="detail" x="185" y="454" text-anchor="middle">Bash / apt / tools</text>
+        <path d="M 80,515 V 498 H 147 L 163,510 H 290 V 598 H 80 Z" fill="#ffffff" stroke="#44627d" stroke-width="2"/>
+        <text class="detail" x="185" y="547" text-anchor="middle">User projects</text>
+        <text class="code" x="185" y="582" text-anchor="middle">~/projects</text>
+        <text class="detail" x="185" y="638" text-anchor="middle">Own users and files</text>
+      </g>
+      <g id="docker-desktop-distribution">
+        <rect x="355" y="275" width="380" height="385" rx="5" fill="#e6f3ed" stroke="#477862" stroke-width="2"/>
+        <text class="heading" x="545" y="315" text-anchor="middle">docker-desktop</text>
+        <text class="detail" x="545" y="346" text-anchor="middle">Docker-managed distro</text>
+        <g id="docker-engine">
+          <rect x="375" y="370" width="340" height="62" rx="5" fill="#d4eade" stroke="#477862" stroke-width="2"/>
+          <text class="label" x="545" y="409" text-anchor="middle">Docker Engine</text>
+        </g>
+        <g id="docker-image">
+          <path d="M 375,472 H 715 V 534 H 375 Z" fill="#ffffff" stroke="#477862" stroke-width="2"/>
+          <text class="label" x="545" y="510" text-anchor="middle">Image: ubuntu:24.04</text>
+        </g>
+        <path class="edge" d="M 545,432 V 468"/>
+        <g id="docker-containers">
+          <rect x="375" y="584" width="160" height="57" rx="4" fill="#ffffff" stroke="#477862" stroke-width="2"/>
+          <text class="detail" x="455" y="619" text-anchor="middle">Container A</text>
+          <rect x="555" y="584" width="160" height="57" rx="4" fill="#ffffff" stroke="#477862" stroke-width="2"/>
+          <text class="detail" x="635" y="619" text-anchor="middle">Container B</text>
+          <path class="edge" d="M 495,534 V 555 H 455 V 580"/>
+          <path class="edge" d="M 595,534 V 555 H 635 V 580"/>
+          <text class="detail" x="545" y="564" text-anchor="middle">run</text>
+        </g>
+      </g>
+      <g id="optional-wsl-integration">
+        <path class="edge" d="M 310,401 H 371" stroke-dasharray="6 5"/>
+      </g>
+      <g id="shared-kernel">
+        <rect x="60" y="790" width="675" height="50" rx="4" fill="#dfe7ef" stroke="#44627d" stroke-width="2"/>
+        <text class="label" x="397" y="823" text-anchor="middle">Shared Linux kernel provided by WSL 2</text>
+        <path class="edge" d="M 185,790 V 664"/>
+        <path class="edge" d="M 545,790 V 664"/>
+        <rect x="65" y="723" width="665" height="35" fill="#ffffff"/>
+        <text class="detail" x="400" y="748" text-anchor="middle">Kernel support for Linux processes in both environments</text>
+      </g>
+    </g>
+    <g id="windows-to-engine">
+      <path class="edge" d="M 600,150 V 180 H 750 V 401 H 719"/>
+      <text class="detail" x="645" y="174">manage</text>
+    </g>
+  </g>
+</svg>
