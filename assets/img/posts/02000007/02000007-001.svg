@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="550" viewBox="0 0 800 550" role="img" aria-labelledby="figure-title figure-desc">
+  <title id="figure-title">Two prompt rounds and GIF export</title>
+  <desc id="figure-desc">Describe the process, generate a reusable prompt in round one, review physics, layout and export requirements, generate HTML in round two, preview it in a browser, then export and inspect the animated GIF.</desc>
+  <metadata>Original vector illustration for article 02000007. Created 2026-12-06. Editable geometry and text, no external assets or fonts. Document and browser symbols are conceptual illustrations, not screenshots. Arrows indicate workflow order, not data volume or elapsed time.</metadata>
+  <defs>
+    <style>
+      text { font-family: Arial, 'Liberation Sans', sans-serif; fill: #263341; }
+      .step { font-size: 24px; font-weight: 700; text-anchor: middle; }
+      .detail { font-size: 19px; text-anchor: middle; }
+      .symbol { fill: #ffffff; stroke: #526575; stroke-width: 2.5; stroke-linejoin: round; }
+      .line { fill: none; stroke: #82909a; stroke-width: 2; stroke-linecap: round; }
+      .flow { fill: none; stroke: #526575; stroke-width: 2.5; stroke-linejoin: round; marker-end: url(#flow-arrow); }
+    </style>
+    <marker id="flow-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 1,1 L 9,5 L 1,9 Z" fill="#526575"/>
+    </marker>
+  </defs>
+  <rect id="background" width="800" height="550" fill="#fbfaf6"/>
+  <g id="process-description">
+    <path id="description-page" class="symbol" d="M 87,35 H 165 L 193,63 V 151 H 87 Z"/>
+    <path id="description-fold" class="line" d="M 165,35 V 63 H 193"/>
+    <circle id="description-object" cx="109" cy="82" r="6" fill="#27678b"/>
+    <path id="description-lines" class="line" d="M 127,82 H 174 M 105,108 H 174 M 105,128 H 154"/>
+    <text id="description-heading" class="step" x="140" y="188">1  Describe</text>
+    <text id="description-detail" class="detail" x="140" y="217">Objects + motion</text>
+  </g>
+  <g id="round-one-prompt">
+    <path id="prompt-page" class="symbol" d="M 347,35 H 425 L 453,63 V 151 H 347 Z"/>
+    <path id="prompt-fold" class="line" d="M 425,35 V 63 H 453"/>
+    <text id="prompt-round" x="400" y="87" text-anchor="middle" font-size="20" font-weight="700">Round 1</text>
+    <path id="prompt-lines" class="line" d="M 366,109 H 434 M 366,129 H 420"/>
+    <text id="prompt-heading" class="step" x="400" y="188">2  Prompt</text>
+    <text id="prompt-detail" class="detail" x="400" y="217">Reusable instructions</text>
+  </g>
+  <g id="human-review">
+    <path id="review-sheet" class="symbol" d="M 584,35 H 736 V 151 H 584 Z"/>
+    <path id="review-checks" fill="none" stroke="#27678b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M 596,62 l 5,5 9,-12 M 596,96 l 5,5 9,-12 M 596,130 l 5,5 9,-12"/>
+    <text id="review-physics" x="621" y="67" font-size="19">Physics</text>
+    <text id="review-layout" x="621" y="101" font-size="19">Layout</text>
+    <text id="review-export" x="621" y="135" font-size="19">Export</text>
+    <text id="review-heading" class="step" x="660" y="188">3  Review</text>
+    <text id="review-detail" class="detail" x="660" y="217">Confirm requirements</text>
+  </g>
+  <g id="workflow-connections">
+    <path id="describe-to-prompt" class="flow" d="M 218,94 H 320"/>
+    <path id="prompt-to-review" class="flow" d="M 478,94 H 557"/>
+    <path id="review-to-html" class="flow" d="M 660,234 V 264 H 140 V 299"/>
+    <path id="html-to-preview" class="flow" d="M 218,370 H 300"/>
+    <path id="preview-to-gif" class="flow" d="M 500,370 H 560"/>
+  </g>
+  <g id="round-two-html">
+    <path id="html-page" class="symbol" d="M 87,311 H 165 L 193,339 V 428 H 87 Z"/>
+    <path id="html-fold" class="line" d="M 165,311 V 339 H 193"/>
+    <text id="html-code" x="140" y="378" text-anchor="middle" font-family="Consolas, monospace" font-size="30">&lt;/&gt;</text>
+    <text id="html-round" x="140" y="407" text-anchor="middle" font-size="19">Round 2</text>
+    <text id="html-heading" class="step" x="140" y="466">4  HTML</text>
+    <text id="html-detail" class="detail" x="140" y="495">Tool + encoder</text>
+  </g>
+  <g id="browser-preview">
+    <rect id="browser-outline" class="symbol" x="317" y="311" width="166" height="117" rx="3"/>
+    <path id="browser-chrome" class="line" d="M 317,331 H 483"/>
+    <circle id="browser-dot-one" cx="329" cy="321" r="2.5" fill="#82909a"/>
+    <circle id="browser-dot-two" cx="339" cy="321" r="2.5" fill="#82909a"/>
+    <path id="preview-axes" class="line" d="M 337,344 V 395 H 463"/>
+    <path id="preview-path" fill="none" stroke="#27678b" stroke-width="2.5" stroke-dasharray="5 4" d="M 337,381 Q 390,330 440,366"/>
+    <circle id="preview-projectile" cx="440" cy="366" r="4" fill="#27678b"/>
+    <rect id="preview-control" x="337" y="405" width="126" height="11" rx="2" fill="#dce2e4"/>
+    <path id="preview-play" d="M 344,407 L 350,411 344,415 Z" fill="#526575"/>
+    <text id="preview-heading" class="step" x="400" y="466">5  Preview</text>
+    <text id="preview-detail" class="detail" x="400" y="495">Adjust + inspect</text>
+  </g>
+  <g id="exported-gif">
+    <rect id="gif-back-frame" x="595" y="311" width="130" height="90" fill="#e8eef0" stroke="#82909a" stroke-width="2"/>
+    <rect id="gif-middle-frame" x="585" y="323" width="130" height="90" fill="#e8eef0" stroke="#82909a" stroke-width="2"/>
+    <rect id="gif-front-frame" class="symbol" x="575" y="335" width="130" height="93"/>
+    <path id="gif-axes" class="line" d="M 589,347 V 405 H 692"/>
+    <path id="gif-path" fill="none" stroke="#27678b" stroke-width="2.5" stroke-dasharray="5 4" d="M 589,388 Q 637,338 686,405"/>
+    <circle id="gif-projectile" cx="686" cy="405" r="4" fill="#27678b"/>
+    <text id="gif-heading" class="step" x="660" y="466">6  GIF</text>
+    <text id="gif-detail" class="detail" x="660" y="495">Export + inspect</text>
+  </g>
+</svg>
