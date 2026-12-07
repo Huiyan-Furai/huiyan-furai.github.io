@@ -5,14 +5,14 @@ title: LLM生成HTML动画与GIF导出
 date: 2026-12-06 00:00:00 +0800
 categories: [学习笔记, 绘图工具]
 tags: [LLM, HTML, JavaScript, GIF, 动画制作, 提示词]
-description: 以抛物线运动为例，先让LLM编写生成HTML的提示词，再用提示词生成临时动画页面，介绍本地运行、GIF导出、问题反馈与素材保存流程。
+description: 以抛物线运动为例，介绍LLM生成临时HTML、GIF导出与问题反馈，并将动画工具拆成可嵌入Markdown文章的交互组件。
 toc: true
 math: false
 ---
 
 制作教学或技术文章时，有些过程适合用动图表达，例如物体沿轨迹运动、排序时交换元素、数据在节点之间传递。本文介绍一种素材制作流程：先让大语言模型（Large Language Model，LLM）把想法整理成生成网页的提示词，再用这份提示词生成临时动画页面，最后在浏览器里导出图形交换格式（Graphics Interchange Format，GIF）动图。
 
-这里的超文本标记语言（HyperText Markup Language，HTML）文件是动画制作工具。文章或演示文稿使用导出的GIF，HTML源码则保留，用于后续调整画面和重新导出。本文以“大炮发射后，炮弹沿抛物线运动”为贯穿示例，重点讨论两轮提示词的衔接。
+这里的超文本标记语言（HyperText Markup Language，HTML）文件是动画制作工具。文章或演示文稿可以使用导出的GIF，也可以把工具拆成文章内的交互组件，让读者调整参数和观察结果。本文以“大炮发射后，炮弹沿抛物线运动”为贯穿示例，先讨论两轮提示词的衔接，再说明本地导出与文章内交互这两种用法。
 
 ## 一、从过程描述到动图文件
 
@@ -225,7 +225,7 @@ animation-demo/
 
 这是一种运行目录示例。具体文件应来自生成方案标明的固定版本，不能混用不同版本的主脚本和辅助脚本。若使用内嵌或联网加载方案，则以实际交付说明为准。
 
-本文配图使用的临时HTML将样式、动画逻辑和omggif 1.0.10编码库内嵌在一个文件中，源码保留了MIT许可声明。它采用内嵌方案，不需要按上面的gif.js目录示例另外准备脚本。临时HTML与提示词TXT不随文章发布，可参考第三节中的提示词示例。
+本文配图使用的临时HTML将样式、动画逻辑和omggif 1.0.10编码库内嵌在一个文件中，源码保留了MIT许可声明。它采用内嵌方案，不需要按上面的gif.js目录示例另外准备脚本。临时HTML与提示词TXT不随文章发布，第三节保留提示词示例，第六节将原工具的界面与逻辑拆为文章内的交互组件。
 
 ### 2. 按交付方式打开
 
@@ -300,7 +300,72 @@ _**图3｜导出的理想抛体运动GIF。** 本例采用图2中的参数，重
 
 GIF支持动画，但每个调色板最多256色，也不支持半透明像素。[^gif-format] 对本例，建议保留纯色背景、清晰轮廓和少量颜色。如果文件太大，可以先缩小尺寸或缩短停留，再评估降低帧率后的可读性。复杂渐变和长时间动画应另行评估输出格式。
 
-## 六、复用提示词与保存素材
+## 六、Markdown文章与交互组件
+
+### 1. 文章格式与交互功能
+
+GIF适合展示固定参数下的过程。如果希望读者自己改变发射角度、比较射程或重新导出结果，就需要保留交互界面。文章仍可使用`.md`文件：本站使用的kramdown支持在Markdown中嵌入HTML块，但滑块控制动画所需的计算和绘制仍由JavaScript完成。[^kramdown-html]
+
+可以把实现拆成四部分：Markdown组织正文和图注，HTML提供滑块、按钮与画布，层叠样式表（Cascading Style Sheets，CSS）控制外观，JavaScript处理输入、运动计算、播放和导出。本例把HTML片段放入Jekyll的`_includes`目录，在正文中通过Liquid模板语言的`include`标签插入。Jekyll构建时会将片段内容合并到文章中。[^jekyll-includes]
+
+这是一种文件组织方式，不需要引入额外的前端框架。对于本例，原有文章布局已经提供标题、正文、目录和语言切换器，只需增加局部组件及其资源，无需替换全站文章模板。
+
+### 2. 抛体运动交互示例
+
+图4使用前面临时HTML的运动模型和绘图方式，初始值与第三节提示词一致。可以拖动四个滑块，再点击“预览”。调整参数会暂停并回到起点，同时重新确定坐标范围。一次播放期间视角固定。关闭“循环预览”后，画面停在落地状态。
+
+| 参数 | 初始值 | 调整范围 | 步长 |
+| --- | --- | --- | --- |
+| 初速度v₀ | 20米/秒 | 1–50米/秒 | 0.5米/秒 |
+| 发射仰角θ | 45° | 5–85° | 1° |
+| 炮口高度h | 1.5米 | 0–10米 | 0.1米 |
+| 重力加速度g | 9.81米/秒² | 1–20米/秒² | 0.01米/秒² |
+
+{% include posts/02000007/02000007-001.html id="article-projectile" figure="4" %}
+
+图2和图3使用调整后的数值，图4则从默认值开始。需要复现图3时，将初速度、仰角和炮口高度分别设为24.5米/秒、16°和7.8米，重力加速度保持9.81米/秒²。
+
+### 3. 从完整HTML拆为局部组件
+
+本例的个人网站的文件关系如下。组件中的`.html`是插入正文的片段，不包含整页的`<!doctype html>`、`html`、`head`或`body`外壳。
+
+```text
+_posts/xxxxxxxx-html-gif-animation.md       正文与组件调用
+_includes/posts/xxxxxxxx/xxxxxxxx-001.html  画布、图注、滑块和按钮
+assets/css/posts/xxxxxxxx/xxxxxxxx-001.css  演示区域样式
+assets/js/posts/xxxxxxxx/xxxxxxxx-001.js    参数、播放、绘图和导出逻辑
+assets/js/lib/omggif-1.0.10.js              共享的固定版本GIF编码库
+```
+
+文章专用组件按文章编号归档，同一组件的HTML、CSS和JavaScript使用相同的文件名主体。这里的`001`是组件编号，与图片和附件编号相互独立。通用编码库仍保留在共享目录，供组件引用，避免每篇文章重复保存一份。
+
+文章插入组件只需一行，使用时同样将占位符替换为实际文章编号：
+
+{% raw %}
+```liquid
+{% include posts/xxxxxxxx/xxxxxxxx-001.html id="article-projectile" figure="4" %}
+```
+{% endraw %}
+
+`id`为这一实例提供唯一标识，避免滑块标签和图注的标识冲突；`figure`指定图号。如果同一页重复使用组件，应分别指定不同的`id`和相应图号，并在第二次及后续调用中增加`assets=false`，复用第一次加载的样式与脚本。
+
+拆分时需要调整原HTML中面向整个页面的代码。本例将`body`、`button`等全局样式改为以`.projectile-demo`为前缀的局部样式，控件区域沿用站点颜色，画布和导出的GIF保持浅色不透明背景。脚本在每个组件根节点内查找`data-role`属性对应的元素，各实例分别保存参数、播放进度和下载地址，避免与正文或其他组件互相影响。
+
+样式和脚本由组件引用，只有包含该组件的页面才会加载这些资源。资源路径使用`relative_url`过滤器，适配站点配置的路径前缀。编码库脚本在动画脚本之前声明，两者均使用`defer`，在文档解析完成后按声明顺序执行。[^script-defer]
+
+保留的核心逻辑是同一套物理计算和绘图函数：`makeModel()`根据参数计算飞行时间、射程与显示比例，`physicalTime()`把帧号映射到物理时间，`drawFrame()`绘制该帧。预览根据经过的播放时间选取帧号，导出则依次调用第0至99帧。前10帧和后10帧分别用于停留，中间80帧使用`t=T*j/79`，同时包含起点和终点，因此运动段边界会与相邻停留帧重复。
+
+GIF编码沿用omggif 1.0.10，作者为Dean McNamee，采用MIT许可，版权与许可声明保留在本地库源码中。该库提供GIF89a编码和解码，本例用`GifWriter`写入每帧像素、50毫秒延迟和无限循环标记，再用`GifReader`核对尺寸、帧数与延迟。[^omggif] 库随站点资源一起提供，页面运行不向第三方CDN获取脚本；这与之前将所有内容内嵌在单个HTML中的交付形式不同。
+
+### 4. 发布与检查范围
+
+新增交互组件不意味着每次都要修改模板或验证脚本。本例通过文章布局输出完整页面，组件只成为正文的一部分，因此沿用现有语言切换器和双语检查。`_includes`中的片段由Jekyll合并，不作为独立工具页面发布。[^jekyll-includes]
+
+此前将完整HTML放在附件目录时，本站的`tools/test_bilingual.rb`递归检查了这份HTML，并要求它包含站点语言切换器，于是出现`Missing language switch`。这反映的是独立工具与站点页面的检查范围不同。若以后确实要发布独立工具，应明确区分这两类页面并保留资源检查；采用本节的文章内组件时，无需为附件添加例外。
+
+本节组件面向桌面版Chrome和Edge，不自动播放。当前完成了源码拆分与引用审阅，尚未执行站点构建、组件在主题中的浏览器交互检查或本轮GIF导出验证。图3是此前提供的导出文件，不能代替对组件版本的运行检查。发布前应检查滑块与播放按钮、暂停继续、参数边界、导出进度与下载结果，以及手机布局和深色模式；禁用JavaScript时仍可阅读正文并查看图3。
+
+## 七、复用提示词与保存素材
 
 更换主题时，第一轮主要替换对象、变化规则和时间安排。例如排序动画要交代输入序列、当前比较项、交换顺序和结束条件。数据传递动画要说明发送端、接收端、箭头方向和事件先后。对算法或科学过程，应提供依据和输入，不能让模型仅凭画面效果补全逻辑。
 
@@ -308,7 +373,7 @@ GIF支持动画，但每个调色板最多256色，也不支持半透明像素�
 
 放入本站时，文章图片和HTML附件应遵循仓库的文章资源命名规范。动图仍需配上中文替代文本和可见图注，说明图中过程、模型假设与时间缩放。制作工具不必与每篇文章一起公开，但应保留可重新生成素材的源文件。
 
-这套流程的重点是让每一轮都有明确产物：第一轮得到可核对的需求，第二轮得到可运行的工具，最后通过独立检查确认导出的动图。提示词负责描述目标，运行和检查负责确认结果。
+这套流程的重点是让每一轮都有明确产物：第一轮得到可核对的需求，第二轮得到动画工具，随后检查导出的动图。需要读者参与操作时，再将工具整理为文章内的交互组件，并检查其与站点模板、资源和验证规则的衔接。提示词负责描述目标，运行和检查负责确认结果。
 
 ## 参考资料
 
@@ -319,3 +384,7 @@ GIF支持动画，但每个调色板最多256色，也不支持半透明像素�
 [^modules]: MDN Web Docs：[Using modules on the web](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Modules/Modules_on_the_web)，包括本地测试模块时的服务器与访问限制。
 [^python-server]: Python官方文档：[http.server](https://docs.python.org/3/library/http.server.html)，命令行启动、目录服务与地址绑定选项。
 [^gif-format]: MDN Web Docs：[Image file type and format guide](https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Formats/Image_types#gif_graphics_interchange_format)，GIF的调色板、透明度与动画支持。
+[^kramdown-html]: kramdown：[Syntax—HTML Blocks](https://kramdown.gettalong.org/syntax.html#html-blocks)，Markdown中的HTML块处理规则。
+[^jekyll-includes]: Jekyll：[Includes](https://jekyllrb.com/docs/includes/)，从`_includes`插入片段及传递参数。
+[^script-defer]: MDN Web Docs：[The Script element](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/script#defer)，外部脚本的延迟执行与声明顺序。
+[^omggif]: Dean McNamee：[omggif](https://github.com/deanm/omggif)与[1.0.10版本源码](https://cdn.jsdelivr.net/npm/omggif@1.0.10/omggif.js)，GIF89a编码、解码接口和源码中的MIT许可声明。

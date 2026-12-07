@@ -1,0 +1,56 @@
+{% assign demo_id = include.id | default: 'projectile-demo' %}
+{% assign demo_lang = page.lang | default: site.lang | default: 'zh-CN' %}
+{% assign demo_text = site.data.i18n[demo_lang].projectile_demo | default: site.data.i18n['zh-CN'].projectile_demo %}
+{% unless include.assets == false %}
+<link rel="stylesheet" href="{{ '/assets/css/posts/02000007/02000007-001.css' | relative_url }}">
+<script defer src="{{ '/assets/js/lib/omggif-1.0.10.js' | relative_url }}"></script>
+<script defer src="{{ '/assets/js/posts/02000007/02000007-001.js' | relative_url }}"></script>
+{% endunless %}
+<div id="{{ demo_id | escape }}" class="projectile-demo" data-projectile-demo data-messages="{{ demo_text | jsonify | escape }}" data-init-error="{{ demo_text.init_failed | escape }}">
+  <figure class="projectile-demo__figure">
+    <canvas data-role="canvas" width="640" height="360" role="img" aria-label="{{ demo_text.canvas_label | escape }}" aria-describedby="{{ demo_id | escape }}-caption">{{ demo_text.canvas_fallback | escape }}</canvas>
+    <figcaption id="{{ demo_id | escape }}-caption"><em><strong>{{ demo_text.figure_prefix | escape }}{{ include.figure | default: '4' | escape }}{{ demo_text.figure_title | escape }}</strong> {{ demo_text.caption | escape }}</em></figcaption>
+  </figure>
+  <fieldset data-role="parameters" disabled>
+    <legend>{{ demo_text.parameters | escape }}</legend>
+    <div class="projectile-demo__parameters">
+      <div>
+        <label for="{{ demo_id | escape }}-speed">{{ demo_text.speed | escape }} <output data-role="speed-value" for="{{ demo_id | escape }}-speed">20.0 m/s</output></label>
+        <input id="{{ demo_id | escape }}-speed" data-role="speed" type="range" min="1" max="50" step="0.5" value="20">
+        <div class="projectile-demo__limits"><span>1 m/s</span><span>50 m/s</span></div>
+      </div>
+      <div>
+        <label for="{{ demo_id | escape }}-angle">{{ demo_text.angle | escape }} <output data-role="angle-value" for="{{ demo_id | escape }}-angle">45°</output></label>
+        <input id="{{ demo_id | escape }}-angle" data-role="angle" type="range" min="5" max="85" step="1" value="45">
+        <div class="projectile-demo__limits"><span>5°</span><span>85°</span></div>
+      </div>
+      <div>
+        <label for="{{ demo_id | escape }}-height">{{ demo_text.height | escape }} <output data-role="height-value" for="{{ demo_id | escape }}-height">1.5 m</output></label>
+        <input id="{{ demo_id | escape }}-height" data-role="height" type="range" min="0" max="10" step="0.1" value="1.5">
+        <div class="projectile-demo__limits"><span>0 m</span><span>10 m</span></div>
+      </div>
+      <div>
+        <label for="{{ demo_id | escape }}-gravity">{{ demo_text.gravity | escape }} <output data-role="gravity-value" for="{{ demo_id | escape }}-gravity">9.81 m/s²</output></label>
+        <input id="{{ demo_id | escape }}-gravity" data-role="gravity" type="range" min="1" max="20" step="0.01" value="9.81">
+        <div class="projectile-demo__limits"><span>1 m/s²</span><span>20 m/s²</span></div>
+      </div>
+    </div>
+  </fieldset>
+  <p data-role="summary" class="projectile-demo__summary"></p>
+  <p data-role="mapping" class="projectile-demo__summary">{{ demo_text.format | escape }}</p>
+  <div class="projectile-demo__actions">
+    <button data-role="play" type="button" disabled>{{ demo_text.play | escape }}</button>
+    <button data-role="pause" type="button" disabled>{{ demo_text.pause | escape }}</button>
+    <button data-role="replay" type="button" disabled>{{ demo_text.replay | escape }}</button>
+    <button data-role="export" type="button" disabled>{{ demo_text.export | escape }}</button>
+    <label class="projectile-demo__loop"><input data-role="loop" type="checkbox" checked disabled>{{ demo_text.loop | escape }}</label>
+  </div>
+  <p data-role="status" class="projectile-demo__status" role="status" aria-live="polite">{{ demo_text.loading | escape }}</p>
+  <progress data-role="progress" max="100" value="0" aria-label="{{ demo_text.progress | escape }}" hidden></progress>
+  <p data-role="error" class="projectile-demo__error" role="alert" hidden></p>
+  <div data-role="result" class="projectile-demo__result" hidden>
+    <div data-role="download"></div>
+    <div data-role="result-preview"></div>
+  </div>
+  <noscript><p>{{ demo_text.noscript | escape }}</p></noscript>
+</div>
