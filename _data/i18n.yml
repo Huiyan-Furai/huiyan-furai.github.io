@@ -7,6 +7,139 @@ zh-CN:
   qq_toggle: "显示或收起QQ好友二维码"
   qq_alt: "Huiyan Furai的QQ个人名片二维码，使用QQ扫码添加好友"
   translation_unavailable: "本文暂无英文版本"
+  knockback_demo:
+    canvas_label: "矩形攻击框和受击框演示命中、停顿、击退、浮空与落地，具体状态和数值列在画布下方。"
+    fallback: "浏览器需要支持Canvas才能显示矩形判定框演示。"
+    figure_prefix: "图"
+    figure_title: "｜可配置的击退与击飞。"
+    caption: "蓝色实线矩形为受击框（Hurtbox），红色矩形为攻击框（Hitbox），灰色虚线矩形为占位框（Pushbox），窄矩形为场地边界。框体与参数均为教学设定。按每秒60个逻辑帧更新，播放速度只改变观看速度。"
+    controls: "击退演示控制"
+    loading: "演示正在加载。资源加载失败或未启用JavaScript时控件保持不可用。"
+    preset: "效果预设"
+    custom: "自定义参数"
+    presets:
+      - { key: "standing", label: "站立受击（Grounded Hit）" }
+      - { key: "launch", label: "斜向击飞（Launch）" }
+      - { key: "bounce", label: "向下砸地后弹起（Ground Bounce）" }
+      - { key: "juggle", label: "浮空连击（Juggle）" }
+      - { key: "wall", label: "弹墙（Wall Bounce）" }
+      - { key: "splat", label: "贴墙（Wall Splat）" }
+      - { key: "crumple", label: "崩倒与滑行（Crumple / Slide）" }
+    play: "播放"
+    pause: "暂停"
+    step: "前进1帧"
+    reset: "重置"
+    speed: "播放速度"
+    enable: "启用此可选效果"
+    combo: "可选：浮空追击（Juggle）"
+    combo_headings: ["启用", "间隔／帧", "击飞初速／单位·秒⁻¹", "击飞角度／°", "硬直／帧"]
+    combo_defaults:
+      - { enabled: true, delay: 30, speed: 400, angle: 65, stun: 40 }
+      - { enabled: true, delay: 38, speed: 320, angle: 35, stun: 30 }
+      - { enabled: false, delay: 22, speed: 380, angle: 110, stun: 36 }
+      - { enabled: false, delay: 32, speed: 520, angle: -65, stun: 30 }
+    hit: "追加攻击"
+    history: "阶段与命中记录"
+    noscript: "启用JavaScript后可调整参数并播放；阶段关系也可查看图1。"
+    readouts:
+      - { key: "stage", label: "当前阶段" }
+      - { key: "frame", label: "逻辑帧／时间" }
+      - { key: "position", label: "位置 x / y（单位）" }
+      - { key: "velocity", label: "速度 vx / vy（单位/秒）" }
+      - { key: "stun", label: "剩余受击硬直／帧" }
+      - { key: "hits", label: "命中／弹地／弹墙次数" }
+    groups:
+      - title: "必要：命中与初始状态"
+        fields:
+          - { key: "startX", label: "起始横坐标（单位）", min: 80, max: 740, value: 240 }
+          - { key: "hitstun", label: "受击硬直（帧）", min: 0, max: 180, value: 30 }
+          - { key: "vx", label: "初始横速（单位/秒）", min: -600, max: 600, step: 10, value: 240 }
+          - { key: "friction", label: "地面减速度（单位/秒²）", min: 100, max: 3000, step: 50, value: 1200 }
+          - { key: "gravity", label: "重力大小（单位/秒²）", min: 300, max: 3000, step: 50, value: 1200 }
+      - title: "可选：命中停顿（Hitstop）"
+        toggle: "stopEnabled"
+        enabled: true
+        fields:
+          - { key: "stopFrames", label: "双方停顿（帧）", min: 0, max: 30, value: 6 }
+      - title: "可选：崩倒前置（Crumple）"
+        toggle: "crumpleEnabled"
+        fields:
+          - { key: "crumpleFrames", label: "原地等待（帧）", min: 0, max: 120, value: 18 }
+      - title: "可选：首次空中运动（Launch）"
+        toggle: "airEnabled"
+        fields:
+          - { key: "startY", label: "初始脚底高度（单位）", min: 0, max: 240, value: 0 }
+          - { key: "vy", label: "初始竖速（单位/秒）", min: -700, max: 700, step: 10, value: 480 }
+      - title: "可选：最高点悬停（Hang Time）"
+        toggle: "hangEnabled"
+        fields:
+          - { key: "hangFrames", label: "每次上抛的悬停（帧）", min: 0, max: 120, value: 12 }
+      - title: "可选：弹地（Ground Bounce）"
+        toggle: "bounceEnabled"
+        fields:
+          - { key: "bounceCount", label: "整段反弹上限（次）", min: 1, max: 5, value: 1 }
+          - { key: "bounceVy", label: "弹起竖速（单位/秒）", min: 60, max: 700, step: 10, value: 360 }
+          - { key: "bounceKeep", label: "横速保留（%）", min: 0, max: 100, value: 70 }
+      - title: "可选：墙边特殊反应"
+        toggle: "wallEnabled"
+        fields:
+          - key: "wallMode"
+            label: "反应类型"
+            options:
+              - { key: "bounce", label: "弹墙（Wall Bounce）" }
+              - { key: "splat", label: "贴墙（Wall Splat）" }
+          - { key: "wallCount", label: "整段触发上限（次）", min: 1, max: 5, value: 1 }
+          - { key: "wallVx", label: "反向横速（单位/秒）", min: 50, max: 600, step: 10, value: 240 }
+          - { key: "wallVy", label: "反弹竖速（单位/秒）", min: 0, max: 700, step: 10, value: 240 }
+          - { key: "wallFrames", label: "贴墙等待（帧）", min: 0, max: 120, value: 18 }
+      - title: "可选：倒地滑行（Ground Slide）"
+        toggle: "slideEnabled"
+        fields:
+          - { key: "slideFrames", label: "滑行时长（帧）", min: 0, max: 180, value: 24 }
+          - { key: "slideVx", label: "滑行初速（单位/秒）", min: -600, max: 600, step: 10, value: 160 }
+      - title: "可选：倒地与起身（Knockdown）"
+        toggle: "downEnabled"
+        fields:
+          - { key: "downFrames", label: "倒地等待（帧）", min: 0, max: 180, value: 18 }
+          - { key: "wakeFrames", label: "起身过程（帧）", min: 0, max: 120, value: 12 }
+      - title: "可选：空中受身（Air Tech）"
+        toggle: "techEnabled"
+        fields:
+          - { key: "techFrames", label: "命中后不可受身（帧）", min: 0, max: 180, value: 30 }
+    messages:
+      ready: "参数已应用，已重置到首次接触。"
+      playing: "正在播放。"
+      paused: "已暂停，可继续播放或逐帧推进。"
+      stepped: "已前进1个逻辑帧。"
+      complete: "已恢复控制；保留最终状态。"
+      limit: "已达到60秒演示上限，已暂停。可重置或调整参数。"
+      invalid: "参数无效，请检查高亮字段的范围与步长。"
+      failed: "演示初始化或运行失败，请刷新页面重试。"
+      canvas_failed: "浏览器无法创建画布。"
+      background: "页面进入后台，播放已暂停。"
+      hit: "有效命中"
+      initialize: "3 初始化受击状态与初速度"
+      landing: "5 触地，选择落地反应"
+      missed: "追加攻击未命中：目标不在可追击的空中受击状态"
+      wall_contact: "接触场地边界，截断越界位移"
+      ground_bounce: "触地，消耗一次弹地资格"
+      wall_bounce: "碰墙，消耗一次弹墙资格"
+      wall_splat: "碰墙，进入贴墙等待"
+      tech: "满足空中受身条件，归还控制权"
+      stage_prefix: "阶段"
+      stages:
+        ready: "1 接触与命中"
+        hitstop: "2 命中停顿"
+        crumple: "3 崩倒前置"
+        grounded: "4 地面受击"
+        airborne: "4 空中受击"
+        hang: "4 最高点悬停"
+        splat: "5 贴墙等待"
+        slide: "5 倒地滑行"
+        down: "6 倒地等待"
+        wake: "6 起身"
+        done: "6 已恢复控制"
+      frame: "帧"
   projectile_demo:
     canvas_label: "炮弹从炮口出发，沿逐渐显现的抛物线轨迹落至水平地面，坐标单位为米。"
     canvas_fallback: "浏览器需要支持Canvas才能显示交互演示。"
@@ -61,6 +194,139 @@ en:
   qq_toggle: "Show or hide the QQ contact QR code"
   qq_alt: "Huiyan Furai's QQ contact QR code. Scan it with QQ to add me."
   translation_unavailable: "This article is not available in Chinese yet."
+  knockback_demo:
+    canvas_label: "Attack and hurt rectangles show contact, hitstop, knockback, airborne motion, and landing. State and values appear below the canvas."
+    fallback: "The rectangle demo uses Canvas."
+    figure_prefix: "Figure "
+    figure_title: ". Configurable knockback and launch."
+    caption: "Solid blue is the hurtbox, red is the hitbox, dashed gray is the pushbox, and narrow rectangles mark stage boundaries. The demonstration uses 60 logic frames per second. Playback speed only changes viewing speed."
+    controls: "Knockback demonstration controls"
+    loading: "Loading the demonstration. Controls activate when it is ready."
+    preset: "Reaction preset"
+    custom: "Custom settings"
+    presets:
+      - { key: "standing", label: "Standing hit" }
+      - { key: "launch", label: "Diagonal launch" }
+      - { key: "bounce", label: "Ground slam and bounce" }
+      - { key: "juggle", label: "Juggle" }
+      - { key: "wall", label: "Wall bounce" }
+      - { key: "splat", label: "Wall splat" }
+      - { key: "crumple", label: "Crumple and slide" }
+    play: "Play"
+    pause: "Pause"
+    step: "Step one frame"
+    reset: "Reset"
+    speed: "Playback speed"
+    enable: "Enable this effect"
+    combo: "Optional: Juggle follow-ups"
+    combo_headings: ["Enable", "Delay (frames)", "Launch speed (units/s)", "Launch angle (°)", "Hitstun (frames)"]
+    combo_defaults:
+      - { enabled: true, delay: 30, speed: 400, angle: 65, stun: 40 }
+      - { enabled: true, delay: 38, speed: 320, angle: 35, stun: 30 }
+      - { enabled: false, delay: 22, speed: 380, angle: 110, stun: 36 }
+      - { enabled: false, delay: 32, speed: 520, angle: -65, stun: 30 }
+    hit: "Follow-up"
+    history: "Stages and hits"
+    noscript: "Enable JavaScript to adjust and play the demonstration. Figure 1 shows the stages."
+    readouts:
+      - { key: "stage", label: "Current stage" }
+      - { key: "frame", label: "Logic frame / time" }
+      - { key: "position", label: "Position x / y (units)" }
+      - { key: "velocity", label: "Velocity vx / vy (units/s)" }
+      - { key: "stun", label: "Hitstun remaining (frames)" }
+      - { key: "hits", label: "Hits / ground bounces / wall bounces" }
+    groups:
+      - title: "Required: Hit and initial state"
+        fields:
+          - { key: "startX", label: "Starting x (units)", min: 80, max: 740, value: 240 }
+          - { key: "hitstun", label: "Hitstun (frames)", min: 0, max: 180, value: 30 }
+          - { key: "vx", label: "Initial horizontal speed (units/s)", min: -600, max: 600, step: 10, value: 240 }
+          - { key: "friction", label: "Ground deceleration (units/s²)", min: 100, max: 3000, step: 50, value: 1200 }
+          - { key: "gravity", label: "Gravity (units/s²)", min: 300, max: 3000, step: 50, value: 1200 }
+      - title: "Optional: Hitstop"
+        toggle: "stopEnabled"
+        enabled: true
+        fields:
+          - { key: "stopFrames", label: "Hitstop for both fighters (frames)", min: 0, max: 30, value: 6 }
+      - title: "Optional: Crumple"
+        toggle: "crumpleEnabled"
+        fields:
+          - { key: "crumpleFrames", label: "Crumple hold (frames)", min: 0, max: 120, value: 18 }
+      - title: "Optional: Initial airborne motion"
+        toggle: "airEnabled"
+        fields:
+          - { key: "startY", label: "Starting foot height (units)", min: 0, max: 240, value: 0 }
+          - { key: "vy", label: "Initial vertical speed (units/s)", min: -700, max: 700, step: 10, value: 480 }
+      - title: "Optional: Apex hang time"
+        toggle: "hangEnabled"
+        fields:
+          - { key: "hangFrames", label: "Hang time per rise (frames)", min: 0, max: 120, value: 12 }
+      - title: "Optional: Ground bounce"
+        toggle: "bounceEnabled"
+        fields:
+          - { key: "bounceCount", label: "Ground bounce limit", min: 1, max: 5, value: 1 }
+          - { key: "bounceVy", label: "Upward rebound speed (units/s)", min: 60, max: 700, step: 10, value: 360 }
+          - { key: "bounceKeep", label: "Horizontal speed retained (%)", min: 0, max: 100, value: 70 }
+      - title: "Optional: Wall reaction"
+        toggle: "wallEnabled"
+        fields:
+          - key: "wallMode"
+            label: "Reaction type"
+            options:
+              - { key: "bounce", label: "Wall bounce" }
+              - { key: "splat", label: "Wall splat" }
+          - { key: "wallCount", label: "Wall reaction limit", min: 1, max: 5, value: 1 }
+          - { key: "wallVx", label: "Inward rebound speed (units/s)", min: 50, max: 600, step: 10, value: 240 }
+          - { key: "wallVy", label: "Vertical rebound speed (units/s)", min: 0, max: 700, step: 10, value: 240 }
+          - { key: "wallFrames", label: "Wall splat hold (frames)", min: 0, max: 120, value: 18 }
+      - title: "Optional: Ground slide"
+        toggle: "slideEnabled"
+        fields:
+          - { key: "slideFrames", label: "Slide duration (frames)", min: 0, max: 180, value: 24 }
+          - { key: "slideVx", label: "Initial slide speed (units/s)", min: -600, max: 600, step: 10, value: 160 }
+      - title: "Optional: Knockdown and wake-up"
+        toggle: "downEnabled"
+        fields:
+          - { key: "downFrames", label: "Down time (frames)", min: 0, max: 180, value: 18 }
+          - { key: "wakeFrames", label: "Wake-up time (frames)", min: 0, max: 120, value: 12 }
+      - title: "Optional: Air tech"
+        toggle: "techEnabled"
+        fields:
+          - { key: "techFrames", label: "Untechable time after hit (frames)", min: 0, max: 180, value: 30 }
+    messages:
+      ready: "Settings applied. Reset to first contact."
+      playing: "Playing."
+      paused: "Paused. Resume or step one frame."
+      stepped: "Advanced one logic frame."
+      complete: "Control restored. Showing the final state."
+      limit: "Paused at the 60-second limit. Reset or adjust the settings."
+      invalid: "Check the allowed ranges and increments in the highlighted fields."
+      failed: "The demonstration failed. Reload the page to try again."
+      canvas_failed: "The browser could not create the canvas."
+      background: "Paused when the page moved to the background."
+      hit: "Valid hit"
+      initialize: "3 Initialize hit state and velocity"
+      landing: "5 Floor contact: choose a landing response"
+      missed: "Follow-up missed: target is outside the juggle state"
+      wall_contact: "Stage boundary reached: clamp outward movement"
+      ground_bounce: "Floor contact: use one ground bounce"
+      wall_bounce: "Wall contact: use one wall bounce"
+      wall_splat: "Wall contact: enter the splat hold"
+      tech: "Air tech successful: restore control"
+      stage_prefix: "Stage"
+      stages:
+        ready: "1 Contact and hit"
+        hitstop: "2 Hitstop"
+        crumple: "3 Crumple"
+        grounded: "4 Grounded hit"
+        airborne: "4 Airborne hitstun"
+        hang: "4 Apex hang"
+        splat: "5 Wall splat hold"
+        slide: "5 Ground slide"
+        down: "6 Knockdown hold"
+        wake: "6 Wake-up"
+        done: "6 Control restored"
+      frame: "(frame)"
   projectile_demo:
     canvas_label: "A projectile leaves the cannon muzzle and follows a gradually revealed parabolic path to level ground. Coordinates are in meters."
     canvas_fallback: "Your browser must support Canvas to display this interactive demonstration."

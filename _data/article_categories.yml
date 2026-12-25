@@ -5,7 +5,7 @@
   name: "专业理论知识学习"
   description: "计算机、数学及相关专业领域的概念、原理、算法、论文和课程学习。"
   # Author-approved numbering reset: tool posts moved to category 02.
-  last_sequence: 4
+  last_sequence: 5
 "02":
   name: "专业工具安装与使用学习"
   description: "服务于编程、科研和专业学习的软件、开发环境、绘图工具的安装、配置与使用。"
@@ -37,7 +37,7 @@
 "21":
   name: "非专业知识学习"
   description: "专业范围之外的知识整理，如马文化、叙事、推理方法、游戏机制和其他兴趣知识。"
-  last_sequence: 0
+  last_sequence: 1
 "22":
   name: "非专业工具安装与使用学习"
   description: "面向日常生活或兴趣活动的软件、设备和工具的安装、设置与使用。"

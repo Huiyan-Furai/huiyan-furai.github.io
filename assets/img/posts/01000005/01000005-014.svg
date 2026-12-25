@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="710" viewBox="0 0 640 710" role="img" aria-labelledby="figure-title figure-description">
+  <title id="figure-title">Evidence-driven hyperparameter tuning</title>
+  <desc id="figure-description">Fix data, metric and budget. Check numerical stability, then training fit and validation gap. Compare candidate configurations with validation, repeat seeds and reserve test data for final evaluation.</desc>
+  <metadata>Original editable vector illustration for article 01000005. Labels remain text. No external assets. Curves are illustrative unless the description specifies an analytic formula.</metadata>
+  <defs>
+    <marker id="arrow-head" markerWidth="9" markerHeight="9" refX="7" refY="3.5" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L7,3.5 L0,7 Z" fill="#435366"/></marker>
+    <style>
+      text { font-family: Arial, 'Liberation Sans', sans-serif; font-size: 21px; fill: #182b3d; }
+      .heading { font-size: 24px; font-weight: 700; }
+      .small { font-size: 19px; }
+      .axis { fill: none; stroke: #435366; stroke-width: 2; }
+      .flow { fill: none; stroke: #435366; stroke-width: 2.5; marker-end: url(#arrow-head); }
+      .train { fill: none; stroke: #246b9e; stroke-width: 4; }
+      .valid { fill: none; stroke: #b66524; stroke-width: 4; stroke-dasharray: 9 6; }
+    </style>
+  </defs>
+  <rect width="640" height="710" fill="#ffffff"/>
+  <g id="baseline"><rect x="120" y="23" width="400" height="78" rx="5" fill="#eaf1f6"/><text x="320" y="55" text-anchor="middle" class="heading">Fix data, metric and budget</text><text x="320" y="84" text-anchor="middle">Check labels and preprocessing</text></g><line x1="320" y1="102" x2="320" y2="141" class="flow"/><g id="stability"><path d="M320 145 L490 208 L320 271 L150 208 Z" fill="#f5f0e8" stroke="#b4a28b" stroke-width="2"/><text x="320" y="202" text-anchor="middle" class="heading">Stable training?</text><text x="320" y="232" text-anchor="middle" class="small">Finite loss and gradients</text></g><path d="M490 208 H568 V250" class="flow"/><path d="M568 319 H620 V62 H522" class="flow"/><text x="552" y="196" text-anchor="middle">No</text><text x="553" y="279" text-anchor="middle" class="small">Check LR</text><text x="553" y="304" text-anchor="middle" class="small">and numerics</text><line x1="320" y1="272" x2="320" y2="316" class="flow"/><text x="342" y="299" class="small">Yes</text><text x="320" y="347" text-anchor="middle" class="heading">Read train + validation results</text><path d="M320 360 V381 H165 V410" class="flow"/><path d="M320 381 H475 V410" class="flow"/><g id="fit-branch"><rect x="35" y="416" width="270" height="138" rx="5" fill="#eaf1f6"/><text x="170" y="449" class="heading" text-anchor="middle">Poor training fit</text><text x="170" y="484" text-anchor="middle">Optimization · capacity</text><text x="170" y="519" text-anchor="middle">Inputs · training length</text></g><g id="gap-branch"><rect x="335" y="416" width="270" height="138" rx="5" fill="#f6efe7"/><text x="470" y="449" class="heading" text-anchor="middle">Large validation gap</text><text x="470" y="484" text-anchor="middle">Split · regularization</text><text x="470" y="519" text-anchor="middle" class="small">Augmentation · stopping</text></g><path d="M170 555 V583 H320 V613" class="flow"/><path d="M470 555 V583 H320" fill="none" stroke="#435366" stroke-width="2.5"/><text x="320" y="648" text-anchor="middle">Compare candidates and repeat seeds</text><text x="320" y="681" text-anchor="middle">Select with validation · then final test</text>
+</svg>
+

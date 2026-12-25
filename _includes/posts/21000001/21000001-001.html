@@ -1,0 +1,74 @@
+{% assign kb_id = include.id | default: 'knockback-demo' %}
+{% assign kb_lang = page.lang | default: 'zh-CN' %}
+{% assign kb_text = site.data.i18n[kb_lang].knockback_demo | default: site.data.i18n['zh-CN'].knockback_demo %}
+{% unless include.assets == false %}
+<link rel="stylesheet" href="{{ '/assets/css/posts/21000001/21000001-001.css' | relative_url }}">
+<script defer src="{{ '/assets/js/posts/21000001/21000001-001.js' | relative_url }}"></script>
+{% endunless %}
+<div id="{{ kb_id | escape }}" class="knockback-demo" data-knockback-demo data-messages="{{ kb_text.messages | jsonify | escape }}">
+  <canvas width="960" height="540" role="img" aria-label="{{ kb_text.canvas_label | escape }}" aria-describedby="{{ kb_id | escape }}-caption">{{ kb_text.fallback | escape }}</canvas>
+  <p id="{{ kb_id | escape }}-caption" class="knockback-demo__caption"><em><strong>{{ kb_text.figure_prefix }}{{ include.figure | default: '2' }}{{ kb_text.figure_title }}</strong> {{ kb_text.caption }}</em></p>
+  <p data-role="status" role="status" aria-live="polite">{{ kb_text.loading | escape }}</p>
+  <p data-role="error" role="alert" hidden></p>
+  <fieldset data-role="controls" disabled>
+    <legend class="knockback-demo__sr">{{ kb_text.controls }}</legend>
+    <div class="knockback-demo__toolbar">
+      <label for="{{ kb_id }}-preset">{{ kb_text.preset }}</label>
+      <select id="{{ kb_id }}-preset" data-role="preset">
+        {% for preset in kb_text.presets %}<option value="{{ preset.key }}">{{ preset.label | escape }}</option>{% endfor %}
+        <option value="custom" disabled>{{ kb_text.custom }}</option>
+      </select>
+      <button type="button" data-action="play">{{ kb_text.play }}</button>
+      <button type="button" data-action="pause" disabled>{{ kb_text.pause }}</button>
+      <button type="button" data-action="step">{{ kb_text.step }}</button>
+      <button type="button" data-action="reset">{{ kb_text.reset }}</button>
+      <label for="{{ kb_id }}-speed">{{ kb_text.speed }}</label>
+      <select id="{{ kb_id }}-speed" data-role="speed"><option value="0.25">0.25×</option><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select>
+    </div>
+    <dl class="knockback-demo__readouts" aria-live="off">
+      {% for item in kb_text.readouts %}<div><dt>{{ item.label }}</dt><dd data-readout="{{ item.key }}">—</dd></div>{% endfor %}
+    </dl>
+    <div class="knockback-demo__groups">
+      {% for group in kb_text.groups %}
+      <fieldset class="knockback-demo__group">
+        <legend>{{ group.title | escape }}</legend>
+        {% if group.toggle %}<label class="knockback-demo__toggle"><input type="checkbox" data-param="{{ group.toggle }}" {% if group.enabled %}checked{% endif %}>{{ kb_text.enable }}</label>{% endif %}
+        <div class="knockback-demo__fields" {% if group.toggle %}data-dependent="{{ group.toggle }}"{% endif %}>
+          {% for field in group.fields %}
+          <label for="{{ kb_id }}-{{ field.key }}">{{ field.label | escape }}
+            {% if field.options %}
+            <select id="{{ kb_id }}-{{ field.key }}" data-param="{{ field.key }}">{% for option in field.options %}<option value="{{ option.key }}">{{ option.label }}</option>{% endfor %}</select>
+            {% else %}
+            <input id="{{ kb_id }}-{{ field.key }}" data-param="{{ field.key }}" type="number" min="{{ field.min }}" max="{{ field.max }}" step="{{ field.step | default: 1 }}" value="{{ field.value }}" required>
+            {% endif %}
+          </label>
+          {% endfor %}
+        </div>
+      </fieldset>
+      {% endfor %}
+      <fieldset class="knockback-demo__group knockback-demo__combo">
+        <legend>{{ kb_text.combo }}</legend>
+        <label class="knockback-demo__toggle"><input type="checkbox" data-param="comboEnabled">{{ kb_text.enable }}</label>
+        <div data-dependent="comboEnabled">
+          <div class="knockback-demo__scroll"><table>
+            <thead><tr>{% for heading in kb_text.combo_headings %}<th scope="col">{{ heading }}</th>{% endfor %}</tr></thead>
+            <tbody>
+              {% for hit in kb_text.combo_defaults %}
+              {% assign index = forloop.index %}
+              <tr data-hit-row>
+                <td><label><input type="checkbox" data-hit="enabled" {% if hit.enabled %}checked{% endif %}><span class="knockback-demo__sr">{{ kb_text.hit }}</span>{{ index }}</label></td>
+                <td><input type="number" data-hit="delay" value="{{ hit.delay }}" min="1" max="180" step="1" required aria-label="{{ kb_text.combo_headings[1] }} {{ index }}"></td>
+                <td><input type="number" data-hit="speed" value="{{ hit.speed }}" min="0" max="800" step="10" required aria-label="{{ kb_text.combo_headings[2] }} {{ index }}"></td>
+                <td><input type="number" data-hit="angle" value="{{ hit.angle }}" min="-180" max="180" step="1" required aria-label="{{ kb_text.combo_headings[3] }} {{ index }}"></td>
+                <td><input type="number" data-hit="stun" value="{{ hit.stun }}" min="0" max="180" step="1" required aria-label="{{ kb_text.combo_headings[4] }} {{ index }}"></td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table></div>
+        </div>
+      </fieldset>
+    </div>
+  </fieldset>
+  <details class="knockback-demo__history"><summary>{{ kb_text.history }}</summary><ol data-role="history"></ol></details>
+  <noscript><p>{{ kb_text.noscript }}</p></noscript>
+</div>

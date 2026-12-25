@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="790" viewBox="0 0 640 790" role="img" aria-labelledby="figure-title figure-description">
+  <title id="figure-title">Training and validation losses</title>
+  <desc id="figure-description">Three illustrative, non-measured examples. Both losses stay high, both improve, or training improves while validation rises. A validation checkpoint is marked in the final panel.</desc>
+  <metadata>Original editable vector illustration for article 01000005. Labels remain text. No external assets. Curves are illustrative unless the description specifies an analytic formula.</metadata>
+  <defs>
+    <marker id="arrow-head" markerWidth="9" markerHeight="9" refX="7" refY="3.5" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L7,3.5 L0,7 Z" fill="#435366"/></marker>
+    <style>
+      text { font-family: Arial, 'Liberation Sans', sans-serif; font-size: 21px; fill: #182b3d; }
+      .heading { font-size: 24px; font-weight: 700; }
+      .small { font-size: 19px; }
+      .axis { fill: none; stroke: #435366; stroke-width: 2; }
+      .flow { fill: none; stroke: #435366; stroke-width: 2.5; marker-end: url(#arrow-head); }
+      .train { fill: none; stroke: #246b9e; stroke-width: 4; }
+      .valid { fill: none; stroke: #b66524; stroke-width: 4; stroke-dasharray: 9 6; }
+    </style>
+  </defs>
+  <rect width="640" height="790" fill="#ffffff"/>
+  <g id="panel-a"><text x="28" y="53" class="heading">a.</text><text x="72" y="53" class="heading">Both losses remain high</text><line x1="80" y1="75" x2="80" y2="233" class="axis"/><line x1="80" y1="233" x2="598" y2="233" class="axis"/><text x="33" y="155" text-anchor="middle" transform="rotate(-90 33 155)">Loss</text><path d="M90 96 C145 139 205 149 310 151 S490 155 590 155" class="train"/><path d="M90 85 C150 117 225 131 310 132 S490 136 590 136" class="valid"/></g><g id="panel-b"><text x="28" y="278" class="heading">b.</text><text x="72" y="278" class="heading">Both losses improve</text><line x1="80" y1="300" x2="80" y2="458" class="axis"/><line x1="80" y1="458" x2="598" y2="458" class="axis"/><text x="33" y="380" text-anchor="middle" transform="rotate(-90 33 380)">Loss</text><path d="M90 320 C160 398 250 413 350 419 S520 427 590 429" class="train"/><path d="M90 310 C155 365 245 395 350 405 S515 413 590 416" class="valid"/></g><g id="panel-c"><text x="28" y="503" class="heading">c.</text><text x="72" y="503" class="heading">Validation loss rises later</text><line x1="80" y1="525" x2="80" y2="683" class="axis"/><line x1="80" y1="683" x2="598" y2="683" class="axis"/><text x="340" y="712" text-anchor="middle" class="small">Training progress</text><text x="33" y="605" text-anchor="middle" transform="rotate(-90 33 605)">Loss</text><path d="M90 548 C155 624 245 646 350 658 S515 668 590 669" class="train"/><path d="M90 538 C155 586 210 629 280 631 S400 599 590 582" class="valid"/><line x1="278" y1="570" x2="278" y2="683" stroke="#435366" stroke-width="2" stroke-dasharray="4 5"/><text x="294" y="566" class="small">Keep checkpoint</text></g><line x1="120" y1="757" x2="170" y2="757" class="train"/><text x="182" y="764" >Train</text><line x1="322" y1="757" x2="372" y2="757" class="valid"/><text x="384" y="764" >Validation</text>
+</svg>
+

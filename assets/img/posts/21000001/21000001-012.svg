@@ -1,0 +1,292 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   width="960"
+   height="530"
+   viewBox="0 0 960 530"
+   role="img"
+   aria-labelledby="contact-title contact-desc"
+   version="1.1"
+   id="svg20"
+   sodipodi:docname="21000001-012.svg"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <sodipodi:namedview
+     id="namedview20"
+     pagecolor="#ffffff"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1" />
+  <title
+     id="contact-title">Floor and wall contact for a rectangular body</title>
+  <desc
+     id="contact-desc">Panel a shows a predicted box penetrating the floor and the corrected box resting on its bottom edge. Panel b shows a predicted box penetrating the right wall and its corrected center at right minus half width. Collision response then changes velocity.</desc>
+  <metadata
+     id="metadata1">Original rectangle-only teaching diagram for article 21000001. No game assets. Editable labels; Inkscape alignment and rendering.</metadata>
+  <defs
+     id="defs1">
+    <marker
+       id="contact-arrow"
+       markerWidth="9"
+       markerHeight="9"
+       refX="8"
+       refY="4.5"
+       orient="auto-start-reverse"
+       markerUnits="userSpaceOnUse">
+      <path
+         d="M0,0 L9,4.5 L0,9 Z"
+         fill="#32434f"
+         id="path1" />
+    </marker>
+    <style
+       id="style1">
+      text { font-family: Arial, sans-serif; fill: #20303c; font-size: 21px; }
+      .panel { font-size: 26px; font-weight: bold; }
+      .label { font-size: 23px; font-weight: bold; }
+      .small { font-size: 18px; }
+      .predicted { fill: none; stroke: #7c8890; stroke-width: 2; stroke-dasharray: 7 5; }
+      .resolved { fill: #dfedf5; fill-opacity: .7; stroke: #2b617d; stroke-width: 3; }
+      .arrow { fill: none; stroke: #32434f; stroke-width: 2; marker-end: url(#contact-arrow); }
+      .leader { fill: none; stroke: #6e7d87; stroke-width: 1.5; }
+    </style>
+  </defs>
+  <rect
+     id="contact-background"
+     width="960"
+     height="530"
+     fill="#fff" />
+  <g
+     id="floor-panel">
+    <text
+       id="floor-letter"
+       class="panel"
+       x="32"
+       y="42">a.</text>
+    <text
+       class="label"
+       x="72"
+       y="42"
+       id="text1">Floor contact</text>
+    <rect
+       id="floor-boundary"
+       x="38"
+       y="330"
+       width="390"
+       height="12"
+       fill="#566570" />
+    <text
+       x="40"
+       y="375"
+       id="text2">floorY</text>
+    <rect
+       id="floor-predicted"
+       class="predicted"
+       x="200"
+       y="252"
+       width="82"
+       height="128" />
+    <rect
+       id="floor-resolved"
+       class="resolved"
+       x="200"
+       y="202"
+       width="82"
+       height="128" />
+    <path
+       id="floor-incoming"
+       class="arrow"
+       d="M241,100 V181" />
+    <text
+       x="45"
+       y="126"
+       id="text3">Incoming</text>
+    <text
+       x="45"
+       y="153"
+       id="text4">vy &lt; 0</text>
+    <path
+       id="floor-outgoing"
+       class="arrow"
+       d="M311,278 V194" />
+    <text
+       class="small"
+       x="323"
+       y="210"
+       id="text5">Bounce</text>
+    <text
+       class="small"
+       x="323"
+       y="238"
+       id="text6">vy &gt; 0</text>
+    <path
+       class="leader"
+       d="M70,275 H167 L200,330"
+       id="path6" />
+    <text
+       class="small"
+       x="42"
+       y="251"
+       id="text7">Bottom edge</text>
+    <rect
+       x="237"
+       y="326"
+       width="8"
+       height="8"
+       fill="#20303c"
+       id="rect7" />
+    <text
+       class="small"
+       x="293"
+       y="366"
+       id="text8">Predicted</text>
+    <path
+       class="leader"
+       d="M291,360 H283"
+       id="path8" />
+    <text
+       id="floor-formula"
+       x="38"
+       y="423">y = floorY</text>
+    <text
+       class="small"
+       x="38"
+       y="455"
+       id="text9">Then: knockdown or bounce</text>
+  </g>
+  <g
+     id="wall-panel">
+    <text
+       id="wall-letter"
+       class="panel"
+       x="492"
+       y="46.824219">b.</text>
+    <text
+       class="label"
+       x="532"
+       y="46"
+       id="text10">Right-wall contact</text>
+    <rect
+       id="wall-boundary"
+       x="820"
+       y="100"
+       width="12"
+       height="268"
+       fill="#566570" />
+    <text
+       x="841"
+       y="123"
+       id="text11">right</text>
+    <rect
+       id="wall-predicted"
+       class="predicted"
+       x="774"
+       y="202"
+       width="82"
+       height="128" />
+    <rect
+       id="wall-resolved"
+       class="resolved"
+       x="738"
+       y="202"
+       width="82"
+       height="128" />
+    <path
+       id="wall-incoming"
+       class="arrow"
+       d="M545,259 H717" />
+    <text
+       x="520"
+       y="199"
+       id="text12">Incoming</text>
+    <text
+       x="520"
+       y="227"
+       id="text13">vx &gt; 0</text>
+    <path
+       id="wall-outgoing"
+       class="arrow"
+       d="M778,167 H680" />
+    <text
+       class="small"
+       x="520"
+       y="149"
+       id="text14">Bounce: vx &lt; 0</text>
+    <path
+       class="leader"
+       d="M842,343 H895 V285 H857"
+       id="path14" />
+    <text
+       class="small"
+       x="835"
+       y="367"
+       id="text15">Predicted</text>
+    <rect
+       x="775"
+       y="326"
+       width="8"
+       height="8"
+       fill="#20303c"
+       id="rect15" />
+    <path
+       class="leader"
+       d="M779,343 V387 M820,343 V387 M779,379 H820"
+       id="path15" />
+    <text
+       class="small"
+       x="675"
+       y="367"
+       id="text16">halfWidth</text>
+    <text
+       id="wall-formula"
+       x="500"
+       y="423">x = right − halfWidth</text>
+    <text
+       class="small"
+       x="500"
+       y="455"
+       id="text17">Then: vx = 0 or bounce inward</text>
+  </g>
+  <g
+     id="contact-legend">
+    <rect
+       class="resolved"
+       x="38"
+       y="490"
+       width="28"
+       height="18"
+       id="rect17" />
+    <text
+       class="small"
+       x="78"
+       y="506"
+       id="text18">Resolved body</text>
+    <rect
+       class="predicted"
+       x="278"
+       y="490"
+       width="28"
+       height="18"
+       id="rect18" />
+    <text
+       class="small"
+       x="318"
+       y="506"
+       id="text19">Predicted body</text>
+    <rect
+       x="536"
+       y="495"
+       width="8"
+       height="8"
+       fill="#20303c"
+       id="rect19" />
+    <text
+       class="small"
+       x="558"
+       y="506"
+       id="text20">Position: bottom center (x, y)</text>
+  </g>
+</svg>

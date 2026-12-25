@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="565" viewBox="0 0 640 565" role="img" aria-labelledby="figure-title figure-description">
+  <title id="figure-title">Lookback window and forecast horizon</title>
+  <desc id="figure-description">Three examples on one linear time scale with a shared forecast origin: past 24 to next 24 hours, past 168 to next 24 hours, and past 168 to next 1 hour. The one-hour target is intentionally narrow.</desc>
+  <metadata>Original editable vector illustration for article 01000005. Labels remain text. No external assets. Curves are illustrative unless the description specifies an analytic formula.</metadata>
+  <defs>
+    <marker id="arrow-head" markerWidth="9" markerHeight="9" refX="7" refY="3.5" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L7,3.5 L0,7 Z" fill="#435366"/></marker>
+    <style>
+      text { font-family: Arial, 'Liberation Sans', sans-serif; font-size: 21px; fill: #182b3d; }
+      .heading { font-size: 24px; font-weight: 700; }
+      .small { font-size: 19px; }
+      .axis { fill: none; stroke: #435366; stroke-width: 2; }
+      .flow { fill: none; stroke: #435366; stroke-width: 2.5; marker-end: url(#arrow-head); }
+      .train { fill: none; stroke: #246b9e; stroke-width: 4; }
+      .valid { fill: none; stroke: #b66524; stroke-width: 4; stroke-dasharray: 9 6; }
+    </style>
+  </defs>
+  <rect width="640" height="565" fill="#ffffff"/>
+  <g id="window-a"><text x="28" y="64" class="heading">a.</text><text x="73" y="64" class="heading">Lookback 24 h · horizon 24 h</text><line x1="100" y1="113" x2="580" y2="113" stroke="#cbd7e0" stroke-width="2"/><rect x="460" y="93" width="60" height="40" fill="#4b91bc"/><rect x="520" y="93" width="60" height="40" fill="#c77b36"/></g><g id="window-b"><text x="28" y="186" class="heading">b.</text><text x="73" y="186" class="heading">Lookback 168 h · horizon 24 h</text><line x1="100" y1="235" x2="580" y2="235" stroke="#cbd7e0" stroke-width="2"/><rect x="100" y="215" width="420" height="40" fill="#4b91bc"/><rect x="520" y="215" width="60" height="40" fill="#c77b36"/></g><g id="window-c"><text x="28" y="308" class="heading">c.</text><text x="73" y="308" class="heading">Lookback 168 h · horizon 1 h</text><line x1="100" y1="357" x2="580" y2="357" stroke="#cbd7e0" stroke-width="2"/><rect x="100" y="337" width="420" height="40" fill="#4b91bc"/><rect x="520" y="337" width="2.5" height="40" fill="#c77b36"/></g><line x1="520" y1="80" x2="520" y2="395" stroke="#435366" stroke-width="2" stroke-dasharray="6 5"/><line x1="100" y1="402" x2="580" y2="402" class="axis"/><line x1="100" y1="397" x2="100" y2="410" class="axis"/><text x="100" y="437" text-anchor="middle" class="small">−168</text><line x1="460" y1="397" x2="460" y2="410" class="axis"/><text x="460" y="437" text-anchor="middle" class="small">−24</text><line x1="520" y1="397" x2="520" y2="410" class="axis"/><text x="520" y="437" text-anchor="middle" class="small">0</text><line x1="580" y1="397" x2="580" y2="410" class="axis"/><text x="580" y="437" text-anchor="middle" class="small">+24</text><text x="338" y="477" text-anchor="middle">Hours relative to forecast origin</text><rect x="115" y="513" width="24" height="20" fill="#4b91bc"/><text x="151" y="531" >History</text><rect x="335" y="513" width="24" height="20" fill="#c77b36"/><text x="371" y="531" >Target</text>
+</svg>
+
