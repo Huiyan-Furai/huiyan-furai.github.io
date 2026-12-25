@@ -43,7 +43,7 @@ $$
 
 Here $\theta_t$ is the parameter vector before update $t$, $\mathcal{B}_t$ is a batch of $B$ samples, $\ell_i$ is the loss for sample $i$, $g_t$ is the batch gradient estimate, and $\eta_t$ is the learning rate. This basic update isolates the effect of the gradient and learning rate.
 
-![Training samples are batched and augmented before prediction. The loss supplies gradients, the optimizer updates the parameters, and validation guides configuration choices.]({{ '/assets/img/posts/01000005/01000005-001.svg' | relative_url }})
+![Training samples are batched and augmented before prediction. The loss supplies gradients, the optimizer updates the parameters, and validation guides configuration choices.](/assets/img/posts/01000005/01000005-001.svg)
 
 _**Figure 1. Hyperparameters act at different points in training.** Solid arrows show the flow of computation in one update. The dashed arrow feeds the updated parameters back into the model. Validation guides configuration and checkpoint selection._
 
@@ -88,9 +88,9 @@ $$
 
 For $w_0\ne0$, $0<\eta<1$ approaches zero from one side, $\eta=1$ reaches it in one step, and $1<\eta<2$ alternates sides while the loss falls. At $\eta=2$ the loss stays constant, and above 2 it grows. **An oscillating parameter can still have a steadily falling loss.**
 
-![Static comparison of normalized quadratic losses for three learning rates.]({{ '/assets/img/posts/01000005/01000005-002.svg' | relative_url }})
+![Static comparison of normalized quadratic losses for three learning rates.](/assets/img/posts/01000005/01000005-002.svg)
 
-![A parameter moves along a quadratic loss surface while a second plot tracks normalized loss for four learning rates.]({{ '/assets/img/posts/01000005/01000005-002.gif' | relative_url }})
+![A parameter moves along a quadratic loss surface while a second plot tracks normalized loss for four learning rates.](/assets/img/posts/01000005/01000005-002.gif)
 
 _**Figure 2. Learning rates on a quadratic loss.** All runs start at $w_0=1$. The loss plot shows $L_t/L_0$. The animation adds 1.8 to the static comparison: the parameter alternates around zero while the loss falls. At 2.1 the trajectory leaves the fixed plot range._
 
@@ -100,7 +100,7 @@ For a small convolutional neural network (CNN) trained from scratch, compare lea
 
 At fixed parameters with approximately independent samples, variance in the batch mean gradient falls roughly as $1/B$. Smaller batches usually use less memory per computation and make more updates per epoch; larger batches yield steadier gradient estimates and can improve throughput. Compare generalization separately from the noise in the loss of the current sampled batch.[^dl][^large-batch]
 
-![Mean gradients for batches of 8, 32, and 128 samples, followed by batch and fixed-validation losses against samples processed.]({{ '/assets/img/posts/01000005/01000005-003.gif' | relative_url }})
+![Mean gradients for batches of 8, 32, and 128 samples, followed by batch and fixed-validation losses against samples processed.](/assets/img/posts/01000005/01000005-003.gif)
 
 _**Figure 3. Batch size changes gradient noise and update frequency.** The animation first samples repeatedly at fixed parameters, then compares three independently trained linear regressions on synthetic data. The horizontal axis counts samples processed, and the legend shows the updates made at each batch size._
 
@@ -129,7 +129,7 @@ A schedule changes the learning rate over training. Warmup starts low and increa
 
 Common schedules use steps, cosine decay, or reductions triggered by a validation plateau. The cosine describes the learning rate itself.[^schedulers]
 
-![A shared update marker moves through learning rate schedules above and training and validation losses below.]({{ '/assets/img/posts/01000005/01000005-004.gif' | relative_url }})
+![A shared update marker moves through learning rate schedules above and training and validation losses below.](/assets/img/posts/01000005/01000005-004.gif)
 
 _**Figure 4. Warmup, decay, and loss response.** Four schedules share a peak rate and an update budget. The first comparison varies warmup length and the second varies the start of decay. Constructed loss curves illustrate a possible early spike and a possible early plateau._
 
@@ -139,7 +139,7 @@ _**Figure 4. Warmup, decay, and loss response.** Four schedules share a peak rat
 
 Underfitting leaves useful structure unlearned. Overfitting improves the fit to training data without a corresponding gain on new data.[^dl]
 
-![Training and validation losses stay high, improve together, or diverge after a validation minimum.]({{ '/assets/img/posts/01000005/01000005-005.svg' | relative_url }})
+![Training and validation losses stay high, improve together, or diverge after a validation minimum.](/assets/img/posts/01000005/01000005-005.svg)
 
 _**Figure 5. Training and validation losses are read together.** **a.** High losses invite checks of optimization, inputs, and capacity. **b.** Both improve. **c.** Training loss keeps falling while validation loss rebounds; the validation metric identifies a checkpoint to keep. Solid lines show training and dashed lines show validation. The curves are schematic._
 
@@ -159,7 +159,7 @@ where $\lambda$ is the decay coefficient and $u_t$ is Adam's adaptive update dir
 
 Dropout randomly masks activations during training. In common implementations, $p$ is the drop probability and retained activations are rescaled to preserve their expectation. Evaluation disables the mask. Small $p$ barely disrupts the representation, an intermediate value can reduce dependence on a few features, and a large value may remove too much information. For a small tabular classifier, $p=0$, 0.1, and 0.3 are example search candidates.[^dropout]
 
-![Noisy regression points and fitted curves beside training and validation errors for different L2 and dropout settings.]({{ '/assets/img/posts/01000005/01000005-006.gif' | relative_url }})
+![Noisy regression points and fitted curves beside training and validation errors for different L2 and dropout settings.](/assets/img/posts/01000005/01000005-006.gif)
 
 _**Figure 6. Regularization strength and fitted shape.** The synthetic regression varies explicit L2 first and feature dropout probability second. Each run starts from the same initialization. Mean squared error is evaluated with dropout off, and the L2 penalty is listed separately._
 
@@ -173,7 +173,7 @@ Capacity is the range of functions a model can represent. Architecture and const
 | Hidden width | Fewer features, possible bottleneck | More complex fits, potentially including noise | Widening a tabular layer from 64 to 128 units |
 | Embedding dimension | Compact representation, possible loss of distinctions | More relationships, higher memory and data needs | Longer vectors for users and items |
 
-![Classifiers of widths 3, 12, and 36 form decision boundaries while training and validation error are plotted.]({{ '/assets/img/posts/01000005/01000005-007.gif' | relative_url }})
+![Classifiers of widths 3, 12, and 36 form decision boundaries while training and validation error are plotted.](/assets/img/posts/01000005/01000005-007.gif)
 
 _**Figure 7. Width and decision boundaries.** Three single-hidden-layer models share synthetic data, Adam settings, and an update budget. Circles and squares identify training classes, and the right panel tracks training and validation classification error._
 
@@ -185,7 +185,7 @@ Data augmentation varies training inputs through operations such as cropping, fl
 
 For a cat-versus-dog classifier, a crop that still shows the animal is useful; a crop containing only lawn has lost the evidence. Arbitrary rotations can also change the meaning of a digit.
 
-![A diamond under light, medium, and heavy occlusion beside loss curves from three independent training runs.]({{ '/assets/img/posts/01000005/01000005-008.gif' | relative_url }})
+![A diamond under light, medium, and heavy occlusion beside loss curves from three independent training runs.](/assets/img/posts/01000005/01000005-008.gif)
 
 _**Figure 8. Occlusion changes the information available to the model.** The square's side is 15%, 42%, or 82% of the image width. The runs train independently and share the same unmasked validation set. The corner marker often matches the class in training but is independent of it in validation, so validation loss can rise while training loss falls._
 
@@ -195,7 +195,7 @@ Object detection predicts categories and locations; semantic segmentation assign
 
 Lower resolution usually saves memory and computation, but can reduce small objects to a few pixels. Higher resolution can preserve boundaries and small targets, often at the cost of a smaller batch. Upsampling a low-resolution source enlarges the pixels already available. Doubling width and height quadruples the pixel count and can roughly quadruple the size of many convolutional activations. Global attention can scale more steeply, depending on the implementation.
 
-![Equal-size views of a resampled synthetic scene, with magnified insets showing thin lines and small objects blending into the background.]({{ '/assets/img/posts/01000005/01000005-009.gif' | relative_url }})
+![Equal-size views of a resampled synthetic scene, with magnified insets showing thin lines and small objects blending into the background.](/assets/img/posts/01000005/01000005-009.gif)
 
 _**Figure 9. Input resolution and small objects.** The scene is sampled from 192 × 192 down to 12 × 12 and displayed at the same size. Insets show thin lines and small squares mixing with the background within individual pixels._
 
@@ -213,7 +213,7 @@ For small-lesion segmentation, use recall, precision, and overlap as well as ove
 
 A larger focal loss exponent $\gamma$ reduces easy examples' relative contribution. This differs from class weighting, and emphasizing hard examples can amplify label errors. Detection also has relative weights for classification and localization losses.[^focal]
 
-![Decision regions for three foreground weights at a fixed threshold, with missed positives and false alarms marked and precision and recall plotted.]({{ '/assets/img/posts/01000005/01000005-010.gif' | relative_url }})
+![Decision regions for three foreground weights at a fixed threshold, with missed positives and false alarms marked and precision and recall plotted.](/assets/img/posts/01000005/01000005-010.gif)
 
 _**Figure 10. Foreground weight, misses, and false alarms.** Three classifiers train independently and share a validation set and a 0.5 threshold. Red rings mark false negatives, purple slashes mark false positives, and the right panel tracks precision and recall._
 
@@ -236,7 +236,7 @@ A token is a unit produced by a tokenizer. The maximum sequence length controls 
 
 Standard dense self-attention has $T^2$ possible token pairs at length $T$. Implementations can reduce storage or execution cost, so measure the cost of increasing the context in the actual setup.[^transformer]
 
-![Longer retained prefixes reveal the review's negative ending, and the grid grows with the number of retained tokens.]({{ '/assets/img/posts/01000005/01000005-011.gif' | relative_url }})
+![Longer retained prefixes reveal the review's negative ending, and the grid grows with the number of retained tokens.](/assets/img/posts/01000005/01000005-011.gif)
 
 _**Figure 11. Truncation and evidence at the end of a review.** One tokenization rule is used throughout. The longest setting retains “not come back.” The grid counts $T^2$ possible attention pairs._
 
@@ -257,7 +257,7 @@ For 32 sequences, mean valid lengths of 128 and 512 differ by a factor of four i
 
 The lookback window sets how much history the model sees; the forecast horizon sets how far ahead it predicts.[^time-series] In hourly electricity forecasting, 24 hours cover one day, while 168 hours can capture weekday and weekend patterns. Forecasts one and 24 hours ahead define different tasks. Longer windows may include outdated patterns and change how many examples can be formed; use common evaluation times when comparing.
 
-![Three aligned timelines show 24 hours of history for a 24-hour forecast, 168 for 24, and 168 for one, with all inputs before the forecast origin.]({{ '/assets/img/posts/01000005/01000005-012.svg' | relative_url }})
+![Three aligned timelines show 24 hours of history for a 24-hour forecast, 168 for 24, and 168 for one, with all inputs before the forecast origin.](/assets/img/posts/01000005/01000005-012.svg)
 
 _**Figure 12. Lookback and forecast horizon change different parts of the example.** **a.** Use 24 past hours to forecast 24 future hours. **b.** Extend the history to 168 hours. **c.** Keep that history and shorten the horizon to one hour. The shared scale uses blue for history, orange for targets, and a dashed line for the forecast origin._
 
@@ -275,7 +275,7 @@ The threshold $c$ is positive; a zero gradient stays zero. Smaller thresholds re
 
 For a long short-term memory network (LSTM) trained on long sequences, inspect gradient norms and clipping frequency to see whether the rule catches occasional spikes or shrinks almost every update.[^clipping]
 
-![The same gradient norms are replayed at four thresholds, and arrows show shorter gradients retaining their direction.]({{ '/assets/img/posts/01000005/01000005-013.gif' | relative_url }})
+![The same gradient norms are replayed at four thresholds, and arrows show shorter gradients retaining their direction.](/assets/img/posts/01000005/01000005-013.gif)
 
 _**Figure 13. Thresholds change the clipped gradient norm.** Dashed gray is the original norm, solid green the clipped norm, and dashed orange the threshold. The same constructed record is replayed four times. Arrows compare magnitude and direction before and after clipping._
 
@@ -322,7 +322,7 @@ Use these priorities as starting points after checking the data and implementati
 
 One-factor comparisons help explain effects; the best combination can depend on interactions. Random search samples from chosen ranges and can cover useful values more efficiently than a fixed grid under a limited budget. Search positive scale parameters logarithmically and decide separately whether to include zero.[^random-search]
 
-![A tuning flowchart checks data and stability, then uses poor fit or a generalization gap to choose the next experiment before a final test.]({{ '/assets/img/posts/01000005/01000005-014.svg' | relative_url }})
+![A tuning flowchart checks data and stability, then uses poor fit or a generalization gap to choose the next experiment before a final test.](/assets/img/posts/01000005/01000005-014.svg)
 
 _**Figure 14. Evidence guides the next experiment.** Arrows indicate diagnostic priorities. Validation selects the configuration, and the test set is reserved for the final evaluation._
 

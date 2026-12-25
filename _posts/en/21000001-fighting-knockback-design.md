@@ -104,7 +104,7 @@ This design separates responsibilities that public engines expose through pause,
 | 5. Boundary response | On floor or wall contact | Valid position and any bounce, splat, slide, or knockdown |
 | 6. Recovery and exit | Required; specific recovery sequence is optional | Control, collision properties, cleanup |
 
-![A flow diagram separates required hit resolution, initialization, updates, and recovery from optional effects and from boundary handling on contact.]({{ '/assets/img/posts/21000001/21000001-011.svg' | relative_url }})
+![A flow diagram separates required hit resolution, initialization, updates, and recovery from optional effects and from boundary handling on contact.](/assets/img/posts/21000001/21000001-011.svg)
 
 _**Figure 1. Required processing and optional reactions.** Blue solid boxes are required responsibilities, yellow dashed boxes are optional effects, and gray solid boxes handle boundaries when contact occurs. Solid arrows show the main sequence; dashed arrows show optional branches and return paths. A juggle returns to hit resolution, and a bounce returns to motion._
 
@@ -232,7 +232,7 @@ A ground bounce sets upward velocity and reuses airborne movement. A juggle rese
 
 M.U.G.E.N illustrates separate hit eligibility rules, and physics engines can report scene contact and surface information.[^mugen-hitdef][^godot-movement] A stable scene collision rectangle can keep the feet grounded while animated hurtboxes shift. Figure 2 combines some rectangles for display. If `x` is the horizontal center and `y` is the bottom, then `x-halfWidth` and `x+halfWidth` are the sides. Falling onto `floorY` generates a landing event. Test outward velocity at a wall so resting contact or a move back toward center leaves the wall response inactive. With a center-based vertical coordinate, the bottom is `centerY-height/2`.
 
-![A falling box is corrected to floor level, while a moving box at the right boundary is corrected inward before the response is chosen.]({{ '/assets/img/posts/21000001/21000001-012.svg' | relative_url }})
+![A falling box is corrected to floor level, while a moving box at the right boundary is corrected inward before the response is chosen.](/assets/img/posts/21000001/21000001-012.svg)
 
 _**Figure 3. Floor and wall contact.** **a.** Test the bottom edge, correct to the floor, and choose knockdown or bounce. **b.** Check the right edge, move the center to `right-halfWidth`, and stop or reflect inward. Solid blue is the corrected box; dashed gray is the predicted position. Arrows show incoming motion or the response._
 
