@@ -238,6 +238,7 @@ exclude:
   - "*.gemspec"
   - docs
   - tools
+  - assets/temp
   - README.md
   - AGENTS.md
   - _site

@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="756" height="272" viewBox="0 0 756 272" role="img" aria-labelledby="jump-title jump-desc">
+  <title id="jump-title">Key poses of a jump in place</title>
+  <desc id="jump-desc">The same figure crouches, pushes off at its toes, tucks its legs in the air, contacts the ground, absorbs the landing and returns to standing.</desc>
+  <rect width="756" height="272" fill="#f6fafb"/>
+  <path id="ground-lines" d="M23 199H103 M149 199H229 M275 199H355 M401 199H481 M527 199H607 M653 199H733" fill="none" stroke="#536770" stroke-width="2"/>
+  <g id="pose-drawings" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <g id="crouch" transform="translate(63 0)">
+      <path d="M-9 150L12 166L-1 193L11 196 M6 119L-16 131L-35 151" stroke="#809ca4" stroke-width="5"/>
+      <path d="M-11 148Q-4 129 9 116L20 120Q8 140 4 156Z" fill="#a8e5de" stroke="#155954" stroke-width="2.5"/>
+      <path d="M-4 152L21 168L5 195H23 M11 122L-8 141L-27 159" stroke="#155954" stroke-width="6"/>
+      <circle cx="20" cy="104" r="13" fill="#d6f2ee" stroke="#155954" stroke-width="2.5"/>
+      <circle cx="25" cy="103" r="1.7" fill="#155954"/>
+    </g>
+    <g id="push-off" transform="translate(189 0)">
+      <path d="M-9 130L-13 159L-7 186L1 197 M0 96L-14 76L-2 58" stroke="#809ca4" stroke-width="5"/>
+      <path d="M-12 133Q-8 115-5 93L9 94Q7 119 1 135Z" fill="#a8e5de" stroke="#155954" stroke-width="2.5"/>
+      <path d="M-6 131L-2 156L1 183L12 196 M3 98L19 80L23 60" stroke="#155954" stroke-width="6"/>
+      <circle cx="6" cy="80" r="13" fill="#d6f2ee" stroke="#155954" stroke-width="2.5"/>
+      <circle cx="11" cy="79" r="1.7" fill="#155954"/>
+    </g>
+    <g id="airborne" transform="translate(315 0)">
+      <path d="M-10 107L-29 124L-23 150L-12 152 M5 76L-12 61L-4 45" stroke="#809ca4" stroke-width="5"/>
+      <path d="M-13 106Q-6 88 5 73L18 80Q8 96 3 112Z" fill="#a8e5de" stroke="#155954" stroke-width="2.5"/>
+      <path d="M-5 107L18 121L1 146L15 150 M10 79L31 69L42 53" stroke="#155954" stroke-width="6"/>
+      <circle cx="17" cy="64" r="13" fill="#d6f2ee" stroke="#155954" stroke-width="2.5"/>
+      <circle cx="22" cy="63" r="1.7" fill="#155954"/>
+    </g>
+    <g id="contact" transform="translate(441 0)">
+      <path d="M-10 132L-17 162L-5 193L6 196 M0 100L-17 110L-30 107" stroke="#809ca4" stroke-width="5"/>
+      <path d="M-14 132Q-10 114-4 95L9 98Q6 117 2 135Z" fill="#a8e5de" stroke="#155954" stroke-width="2.5"/>
+      <path d="M-6 131L6 163L5 196H23 M2 101L15 114L34 108" stroke="#155954" stroke-width="6"/>
+      <circle cx="7" cy="84" r="13" fill="#d6f2ee" stroke="#155954" stroke-width="2.5"/>
+      <circle cx="12" cy="83" r="1.7" fill="#155954"/>
+    </g>
+    <g id="compress" transform="translate(567 0)">
+      <path d="M-12 156L8 174L-5 193L6 196 M9 126L-9 133L-25 124" stroke="#809ca4" stroke-width="5"/>
+      <path d="M-16 156Q-9 139 9 121L22 127Q9 141 0 161Z" fill="#a8e5de" stroke="#155954" stroke-width="2.5"/>
+      <path d="M-8 157L20 174L5 196H23 M13 127L24 141L41 145" stroke="#155954" stroke-width="6"/>
+      <circle cx="22" cy="112" r="13" fill="#d6f2ee" stroke="#155954" stroke-width="2.5"/>
+      <circle cx="27" cy="111" r="1.7" fill="#155954"/>
+    </g>
+    <g id="settle" transform="translate(693 0)">
+      <path d="M-9 132L-13 162L-5 193L6 196 M-5 102L-11 123L-8 145" stroke="#809ca4" stroke-width="5"/>
+      <path d="M-12 133L-10 96L5 96L3 135Z" fill="#a8e5de" stroke="#155954" stroke-width="2.5"/>
+      <path d="M-5 132L2 163L5 196H23 M0 102L7 123L11 143" stroke="#155954" stroke-width="6"/>
+      <circle cx="0" cy="83" r="13" fill="#d6f2ee" stroke="#155954" stroke-width="2.5"/>
+      <circle cx="5" cy="82" r="1.7" fill="#155954"/>
+    </g>
+  </g>
+  <g id="pose-labels" fill="#203740" font-family="DejaVu Sans, sans-serif" font-size="22" text-anchor="middle">
+    <text x="63" y="231">09</text><text x="63" y="256">Crouch</text>
+    <text x="189" y="231">11</text><text x="189" y="256">Push off</text>
+    <text x="315" y="231">17</text><text x="315" y="256">Airborne</text>
+    <text x="441" y="231">23</text><text x="441" y="256">Contact</text>
+    <text x="567" y="231">25</text><text x="567" y="256">Compress</text>
+    <text x="693" y="231">33</text><text x="693" y="256">Settle</text>
+  </g>
+</svg>

@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="527" viewBox="0 0 560 527" role="img" aria-labelledby="production-title production-desc">
+  <title id="production-title">Production order for a two-second jump shot</title>
+  <desc id="production-desc">Pre-production covers action design, storyboard and animatic, and layout. Animation covers key poses and the rough test, breakdowns and inbetweens with follow-through, and clean-up and coloring. Post-production covers compositing, export, and review.</desc>
+  <defs>
+    <marker id="production-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0L8 4L0 8Z" fill="#52737b"/>
+    </marker>
+  </defs>
+  <rect width="560" height="527" fill="#f6fafb"/>
+  <g id="phase-brackets" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M180 22H188V166H180" stroke="#155954"/>
+    <path d="M180 211H188V355H180" stroke="#315d86"/>
+    <path d="M180 400H188V492H180" stroke="#92611e"/>
+  </g>
+  <g id="production-connectors" fill="none" stroke="#52737b" stroke-width="2" marker-end="url(#production-arrow)">
+    <path d="M219 55V73"/><path d="M219 111V129"/><path d="M219 167V206"/>
+    <path d="M219 244V262"/><path d="M219 300V328"/><path d="M219 366V395"/>
+    <path d="M219 433V451"/>
+  </g>
+  <g font-family="DejaVu Sans, sans-serif" fill="#203740">
+    <g id="pre-production">
+      <g fill="none" stroke="#155954" stroke-width="2.5" stroke-linejoin="round">
+        <path d="M25 58H83V85H25ZM44 58V85M64 58V85" fill="#d6f2ee"/>
+        <path d="M28 80L34 72L41 80M49 74L54 64L60 74M69 80L73 72L79 80"/>
+      </g>
+      <text x="22" y="113" font-size="16" font-weight="bold">Pre-production</text>
+      <g text-anchor="middle" font-size="19" font-weight="bold" fill="#16343b">
+        <circle cx="219" cy="37" r="16" fill="#d6f2ee" stroke="#155954" stroke-width="2"/><text x="219" y="44">1</text>
+        <circle cx="219" cy="93" r="16" fill="#d6f2ee" stroke="#155954" stroke-width="2"/><text x="219" y="100">2</text>
+        <circle cx="219" cy="149" r="16" fill="#d6f2ee" stroke="#155954" stroke-width="2"/><text x="219" y="156">3</text>
+      </g>
+      <g font-size="21" font-weight="bold">
+        <text x="250" y="45">Action design</text>
+        <text x="250" y="101">Storyboard &amp; animatic</text>
+        <text x="250" y="157">Layout</text>
+      </g>
+    </g>
+    <g id="animation">
+      <g fill="none" stroke="#315d86" stroke-width="2.5" stroke-linejoin="round">
+        <path d="M25 282H82"/>
+        <path d="M33 266L40 273L33 280L26 273ZM55 266L62 273L55 280L48 273ZM77 266L84 273L77 280L70 273Z" fill="#e2edf8"/>
+      </g>
+      <text x="22" y="312" font-size="16" font-weight="bold">Animation</text>
+      <g text-anchor="middle" font-size="19" font-weight="bold" fill="#16343b">
+        <circle cx="219" cy="226" r="16" fill="#e2edf8" stroke="#315d86" stroke-width="2"/><text x="219" y="233">4</text>
+        <circle cx="219" cy="282" r="16" fill="#e2edf8" stroke="#315d86" stroke-width="2"/><text x="219" y="289">5</text>
+        <circle cx="219" cy="348" r="16" fill="#e2edf8" stroke="#315d86" stroke-width="2"/><text x="219" y="355">6</text>
+      </g>
+      <g font-size="21" font-weight="bold">
+        <text x="250" y="234">Key poses &amp; rough test</text>
+        <text x="250" y="284">Breakdowns, inbetweens</text>
+        <text x="250" y="356">Clean-up &amp; coloring</text>
+      </g>
+      <text x="251" y="310" font-size="20">Add follow-through</text>
+    </g>
+    <g id="post-production">
+      <g fill="none" stroke="#92611e" stroke-width="2.5" stroke-linejoin="round">
+        <path d="M27 435L52 445L78 435M27 442L52 452L78 442"/>
+        <path d="M27 428L52 418L78 428L52 438Z" fill="#f7ecd7"/>
+      </g>
+      <text x="22" y="477" font-size="16" font-weight="bold">Post-production</text>
+      <g text-anchor="middle" font-size="19" font-weight="bold" fill="#16343b">
+        <circle cx="219" cy="415" r="16" fill="#f7ecd7" stroke="#92611e" stroke-width="2"/><text x="219" y="422">7</text>
+        <circle cx="219" cy="471" r="16" fill="#f7ecd7" stroke="#92611e" stroke-width="2"/><text x="219" y="478">8</text>
+      </g>
+      <g font-size="21" font-weight="bold">
+        <text x="250" y="423">Compositing</text>
+        <text x="250" y="479">Export &amp; review</text>
+      </g>
+    </g>
+  </g>
+</svg>

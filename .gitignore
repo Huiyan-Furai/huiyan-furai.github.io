@@ -25,7 +25,6 @@ package-lock.json
 # Misc
 _sass/vendors
 assets/js/dist
-assets/temp
 
 # Hidden system files
 *~
